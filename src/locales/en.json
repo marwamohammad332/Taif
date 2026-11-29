@@ -33,6 +33,24 @@
     "description": "Natural linen designs for relaxed style across the whole family.",
     "button": "Shop women's wear"
   },
+  "heroBar": {
+    "guaranteed": {
+      "title": "100% Guaranteed",
+      "subtitle": "Original Authentic Brands"
+    },
+    "delivery": {
+      "title": "Express Delivery",
+      "subtitle": "24-48h Jerusalem & WB"
+    },
+    "cash": {
+      "title": "Cash on Delivery",
+      "subtitle": "Pay when you inspect goods"
+    },
+    "returns": {
+      "title": "Effortless Returns",
+      "subtitle": "Doorstep exchange in 7 days"
+    }
+  },
   "footer": {
     "taif": "Taif",
     "tagline": "Everything for your family",

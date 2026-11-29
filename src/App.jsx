@@ -20,6 +20,8 @@ import { Toaster, toast } from 'sonner';
 
 
 const queryClient = new QueryClient()
+const cacheRtl = createCache({ key: 'muirtl', stylisPlugins: [prefixer, rtlPlugin] });
+const cacheLtr = createCache({ key: 'muiltr' });
 
 export default function App() {
   const mode = useThemeStore((state) => state.mode);
@@ -35,6 +37,7 @@ export default function App() {
 
   return (
     <>
+      <CacheProvider value={direction === 'rtl' ? cacheRtl : cacheLtr}>
         <ThemeProvider theme={theme}>
           <QueryClientProvider client={queryClient}>
             <CssBaseline />
@@ -43,7 +46,7 @@ export default function App() {
             <Toaster position="bottom-right" richColors />
           </QueryClientProvider>
         </ThemeProvider>
-      
+      </CacheProvider>
     </>
   )
 }

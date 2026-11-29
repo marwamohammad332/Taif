@@ -4,7 +4,9 @@ import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
 import SwapHorizOutlinedIcon from '@mui/icons-material/SwapHorizOutlined';
+import { useTranslation } from 'react-i18next';
 export default function HeroBar() {
+     const { t } = useTranslation();
     return (
         <>
             <Box sx={{
@@ -48,14 +50,14 @@ export default function HeroBar() {
                                 letterSpacing: '0.14px',
                                 color: 'primary.darker'
                             }}>
-                                100% Guaranteed
+                                {t("heroBar.guaranteed.title")}
                             </Typography>
                             <Typography variant='body2' sx={{
                             
                                 letterSpacing: '0.24px',
                                 color: 'tertiary.main'
                             }}>
-                                Original Authentic Brands
+                                {t("heroBar.guaranteed.subtitle")}
                             </Typography>
                         </Box>
                     </Box>
@@ -84,13 +86,13 @@ export default function HeroBar() {
                                 letterSpacing: '0.14px',
                                 color: 'primary.darker'
                             }}>
-                                Express Delivery
+                                {t("heroBar.delivery.title")}
                             </Typography>
                             <Typography variant='body2' sx={{
                                 letterSpacing: '0.24px',
                                 color: 'tertiary.main'
                             }}>
-                                24-48h Jerusalem & WB
+                               {t("heroBar.delivery.subtitle")}
                             </Typography>
                         </Box>
                     </Box>
@@ -119,13 +121,13 @@ export default function HeroBar() {
                                 letterSpacing: '0.14px',
                                 color: 'primary.darker'
                             }}>
-                                Cash on Delivery
+                               {t("heroBar.cash.title")}
                             </Typography>
                             <Typography variant='body2' sx={{
                                 letterSpacing: '0.24px',
                                 color: 'tertiary.main'
                             }}>
-                                Pay when you inspect goods
+                                {t("heroBar.cash.subtitle")}
                             </Typography>
                         </Box>
                     </Box>
@@ -153,13 +155,13 @@ export default function HeroBar() {
                                 letterSpacing: '0.14px',
                                 color: 'primary.darker'
                             }}>
-                                Effortless Returns
+                               {t("heroBar.returns.title")}
                             </Typography>
                             <Typography variant='body2' sx={{
                                 letterSpacing: '0.24px',
                                 color: 'tertiary.main'
                             }}>
-                                Doorstep exchange in 7 days
+                                {t("heroBar.returns.subtitle")}
                             </Typography>
                         </Box>
                     </Box>

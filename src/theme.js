@@ -46,7 +46,7 @@ const lightPalette = {
         light: '#CBE5DC'
     },
     background: {
-        default: '#f9f2f2'
+        default: '#ffffff'
     },
     text: {
         primary: '#42474D',

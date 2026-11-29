@@ -16,6 +16,7 @@ import SearchResult from "./pages/SearchResult/SearchResult";
 import SendCode from "./pages/SendCode/SendCode";
 import Mainlayout from "./layOuts/MainLayOut";
 import AuthLayout from "./layOuts/AuthLayout";
+import ProtectedRouter from "./ProtectedRouter";
 
 
 
@@ -27,12 +28,7 @@ const router = createBrowserRouter([
             {
                 index: true,
                 element: <Home />
-            },
-            {
-                path: 'Cart',
-                element: <Cart />
-            },
-             {
+            }, {
                 path: 'Category/:id',
                 element: <Category />
             }, {
@@ -51,31 +47,36 @@ const router = createBrowserRouter([
                 path: 'Products/:id',
                 element: <ProductDetails />
             }, {
-                path: 'ProfileInfo',
-                element: <ProfileInfo />
-            }, {
-                path: 'ProfileMyOrder',
-                element: <ProfileMyOrder />
-            }, {
                 path: 'SearchResult',
                 element: <SearchResult />
+            }, {
+                element: <ProtectedRouter />,
+                children: [
+                    {
+                        path: 'Cart',
+                        element: <Cart />,
+                    }, {
+                        path: 'ProfileInfo',
+                        element: <ProfileInfo />
+                    },
+                ]
             }
         ]
     },
     {
         element: <AuthLayout />,
-        children:[
+        children: [
             {
-                path:'/Login',
+                path: '/Login',
                 element: <Login />
-            },{
-                path:'/Register',
+            }, {
+                path: '/Register',
                 element: <Register />
-            },{
-                path:'/SendCode',
+            }, {
+                path: '/SendCode',
                 element: <SendCode />
-            },{
-                path:'/ResetPassword',
+            }, {
+                path: '/ResetPassword',
                 element: <ResetPassword />
             }
         ]

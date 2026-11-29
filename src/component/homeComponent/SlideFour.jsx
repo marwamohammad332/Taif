@@ -2,8 +2,16 @@ import React from 'react'
 import women from '../../imges/women.webp'
 import { Box, Button, Typography } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { useLanguageStore } from '../../store/languageStore';
+import { useTranslation } from 'react-i18next';
 
 export default function SlideFour() {
+
+    const language = useLanguageStore((state) => state.language);
+    const { t } = useTranslation();
+    const isRtl = language === 'ar';
+    const angle = isRtl ? 270 : 90;
+
     return (
         <>
             <Box sx={{
@@ -13,7 +21,7 @@ export default function SlideFour() {
                 px: 8,
                 color: 'white',
                 borderRadius: '24px',
-                backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0) 80%), url(${women})`,
+                backgroundImage: `linear-gradient(${angle}deg, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0) 80%), url(${women})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 py: '24px'
@@ -29,7 +37,7 @@ export default function SlideFour() {
                     }}>
 
                         <Typography variant='body2'>
-                            WOMEN'S COLLECTION
+                            {t("slideFour.badge")}
                         </Typography>
                     </Box>
                     <Typography variant="h2" sx={{
@@ -38,7 +46,7 @@ export default function SlideFour() {
                         fontWeight: '700',
                         color: 'primary.lighter'
                     }}>
-                        Breezy Linen, Everyday Elegance
+                        {t("slideFour.title")}
 
                     </Typography>
                     <Typography variant='body1' sx={{
@@ -46,8 +54,7 @@ export default function SlideFour() {
                         letterSpacing: '0.21px',
                         color: 'primary.lighter',
                     }}>
-                        Natural linen designs for relaxed style across the whole family.
-
+                       {t("slideFour.description")}
                     </Typography>
                     <Button variant="contained" sx={{
                         mt: 3,
@@ -63,8 +70,11 @@ export default function SlideFour() {
                         '&:hover': { backgroundColor: 'primary.dark' },
                         transition: 'transform 0.5s',
                     }}>
-                        Shop women's wear
-                        <ArrowForwardIcon fontSize="small" />
+                        {t("slideFour.button")}
+                        <ArrowForwardIcon
+                            fontSize="small"
+                            sx={{ transform: isRtl ? 'scaleX(-1)' : 'none' }}
+                        />
                     </Button>
                 </Box>
 

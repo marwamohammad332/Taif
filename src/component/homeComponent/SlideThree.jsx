@@ -2,8 +2,13 @@ import React from 'react'
 import man from '../../imges/man.webp'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Typography } from '@mui/material';
+import { useLanguageStore } from '../../store/languageStore';
+import { useTranslation } from 'react-i18next';
 
 export default function SlideThree() {
+    const language = useLanguageStore((state) => state.language);
+    const { t } = useTranslation();
+    const angle = language === 'ar' ? 270 : 90;
     return (
         <>
             <Box sx={{
@@ -13,7 +18,7 @@ export default function SlideThree() {
                 px: 8,
                 color: "white.main",
                 borderRadius: '24px',
-                backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0) 80%), url(${man})`,
+                backgroundImage: `linear-gradient(${angle}deg, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0) 80%), url(${man})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 py: '24px'
@@ -29,7 +34,7 @@ export default function SlideThree() {
                     }}>
 
                         <Typography variant='body2'>
-                            MEN'S COLLECTION
+                            {t("slideThree.badge")}
                         </Typography>
                     </Box>
                     <Typography variant="h2" sx={{
@@ -37,15 +42,14 @@ export default function SlideThree() {
                         letterSpacing: '-1.2px',
                         fontWeight: '700'
                     }}>
-                        Effortless Style for
-                        Him
+                         {t("slideThree.title")}
                     </Typography>
                     <Typography variant='body1' sx={{
                         maxWidth: '385px',
                         letterSpacing: '0.21px',
                         color: 'white.light',
                     }}>
-                        Washed linen shirts and relaxed everyday pieces.
+                        {t("slideThree.description")}
                     </Typography>
                     <Button variant="contained" sx={{
                         mt: 3,
@@ -61,8 +65,8 @@ export default function SlideThree() {
                         '&:hover': { backgroundColor: 'primary.hover' },
                         transition: 'transform 0.5s',
                     }}>
-                        Shop men's wear
-                        <ArrowForwardIcon fontSize="small" />
+                        {t("slideThree.button")}
+                        <ArrowForwardIcon fontSize="small" sx={{ transform: language === 'ar' ? 'scaleX(-1)' : 'none' }} />
                     </Button>
                 </Box>
 

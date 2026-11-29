@@ -2,8 +2,8 @@ import { Box, Divider, IconButton, Paper, Typography } from '@mui/material'
 import React from 'react'
 import useUpdateCartItem from '../../hooks/useUpdateCartItem';
 import useRemoveCartItem from '../../hooks/useRemoveCartItem ';
-import { toast } from 'react-toastify';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import { toast } from 'sonner';
 
 
 
@@ -19,14 +19,14 @@ export default function CartItem({ item }) {
     }
 
     const handleRemove = () => {
-        removeCartItem(item.productId), {
+        removeCartItem(item.productId, {
             onSuccess: () => {
                 toast.success('Item removed from cart');
             },
             onError: () => {
                 toast.error('Failed to remove item from cart');
             }
-        }
+        })
     }
     return (
         <>

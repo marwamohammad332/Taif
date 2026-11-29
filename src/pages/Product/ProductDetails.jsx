@@ -5,7 +5,8 @@ import { useNavigate, useParams } from 'react-router';
 import ReviewItem from '../../component/Products/ReviewItem';
 import useAddToCart from '../../hooks/useAddToCart';
 import { useAuthStore } from '../../store/useAuthStore';
-import { Slide, toast } from 'react-toastify';
+import { toast } from 'sonner';
+
 
 export default function ProductDetails() {
   const token = useAuthStore((state) => state.token);
@@ -26,21 +27,11 @@ export default function ProductDetails() {
     }
     addToCart(data.id, {
       onSuccess: () => {
-        toast.info('Added to cart !', {
-          position: "top-right",
-          autoClose: 1000,
-          hideProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "light",
-          transition: Slide,
-        });
-        Position
+        toast.success('Added to cart !');
+        
       },
       onError: (error) => {
-        console.log(error)
+        toast.error('Failed to add item to the cart')
       }
     });
   }

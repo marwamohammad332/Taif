@@ -101,10 +101,12 @@ const darkPalette = {
         primary: '#A0B2C6'
     }
 }
-export const getTheme = (mode) => {
+export const getTheme = (mode,direction) => {
     return createTheme({
+        direction :direction,
         palette: mode === 'light' ? lightPalette : darkPalette,
         typography: {
+            fontFamily:direction== "rtl"? 'Cairo Variable':'Roboto',
             h2: {
                 fontSize: '3rem',
                 lineHeight: '3rem',

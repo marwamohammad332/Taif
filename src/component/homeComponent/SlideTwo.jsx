@@ -4,7 +4,13 @@ import bodyWash from '../../imges/bodyWash.webp'
 import manshirt from '../../imges/manshirt.webp'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Typography } from '@mui/material';
+import { useLanguageStore } from '../../store/languageStore';
+import { useTranslation } from 'react-i18next';
 export default function SlideTwo() {
+    const language = useLanguageStore((state) => state.language);
+    const { t } = useTranslation();
+    const isRtl = language === 'ar';
+    
     return (
         <>
             <Box sx={{
@@ -30,7 +36,7 @@ export default function SlideTwo() {
                     height: { xs: 260, md: 'auto' },
                     mt: { xs: 4, md: 0 },
                 }}>
-                    <Box component={'img'} src={manshirt} alt='Man blue shirt' sx={{
+                    <Box component={'img'} src={manshirt} alt={t("slideTwo.manShirtAlt")} sx={{
                         position: 'absolute',
                         zIndex: 1,
                         right: { xs: '5%', md: '-170px' },
@@ -44,21 +50,21 @@ export default function SlideTwo() {
                         transition: 'transform 0.3s ease',
                         '&:hover': { transform: 'rotate(0deg) scale(1.05)' },
                     }}></Box>
-                    <Box component={'img'} src={babyoverall} alt='baby blue overall' sx={{
+                    <Box component={'img'} src={babyoverall} alt={t("slideTwo.babyOverallAlt")} sx={{
                         position: 'absolute',
                         zIndex: 2,
                         right: { xs: '55%', md: '-10px' },
                         bottom: { xs: '40px', md: '80px' },
                         borderRadius: '16px',
                         border: '2px solid #ffffff',
-                        transform: 'rotate(-6deg)',
+                        transform:'rotate(-6deg)',
                         width: { xs: '100px', md: '150px' },
                         height: { xs: '150px', md: '190px' },
                         objectFit: 'cover',
                         transition: 'transform 0.3s ease',
                         '&:hover': { transform: 'rotate(0deg) scale(1.05)' },
                     }}></Box>
-                    <Box component={'img'} src={bodyWash} alt='baby blue overall' sx={{
+                    <Box component={'img'} src={bodyWash} alt={t("slideTwo.bodyWashAlt")}  sx={{
                         position: 'absolute',
                         zIndex: 9,
                         right: { xs: '30%', md: '-100px' },
@@ -85,9 +91,9 @@ export default function SlideTwo() {
                     <Typography variant='body2' sx={{
                         width: 'fit-content',
                         color: 'warning.main',
-                        
+
                     }}>
-                        SEASONAL EVENT
+                        {t("slideTwo.badge")}
                     </Typography>
 
                     <Typography variant="h2" sx={{
@@ -96,7 +102,7 @@ export default function SlideTwo() {
                         fontWeight: '700',
                         color: 'primary.darker'
                     }}>
-                        Up to 40% Off
+                        {t("slideTwo.title")}
 
                     </Typography>
                     <Typography variant='body1' sx={{
@@ -104,8 +110,7 @@ export default function SlideTwo() {
                         letterSpacing: '0.21px',
                         color: 'tertiary.main',
                     }}>
-                        Curated essentials for babies, children, and parents across all
-                        seasonal favorites.
+                       {t("slideTwo.description")}
                     </Typography>
                     <Button variant="contained" sx={{
                         mt: 3,
@@ -118,11 +123,11 @@ export default function SlideTwo() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '8px',
-                        '&:hover': { backgroundColor:'warning.hover' },
+                        '&:hover': { backgroundColor: 'warning.hover' },
                         transition: 'transform 0.5s',
                     }}>
-                        Shop all offers
-                        <ArrowForwardIcon fontSize="small" />
+                        {t("slideTwo.button")}
+                        <ArrowForwardIcon fontSize="small" sx={{ transform: isRtl ? 'scaleX(-1)' : 'none' }} />
                     </Button>
                 </Box>
 

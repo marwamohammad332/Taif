@@ -32,9 +32,6 @@ const router = createBrowserRouter([
                 path: 'Category/:id',
                 element: <Category />
             }, {
-                path: 'Checkout',
-                element: <Checkout />
-            }, {
                 path: 'ErrorPage',
                 element: <ErrorPage />
             }, {
@@ -58,6 +55,9 @@ const router = createBrowserRouter([
                     }, {
                         path: 'ProfileInfo',
                         element: <ProfileInfo />
+                    }, {
+                        path: 'Checkout',
+                        element: <Checkout />
                     },
                 ]
             }

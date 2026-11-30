@@ -12,7 +12,7 @@ export default function CartLayout() {
     const {data,isPending,isError} = useCart();
 
     if (isPending){
-        <CircularProgress />
+       return <CircularProgress />
     }
     if(isError){
         return<Alert severity='error'>Failed to load cart items</Alert>

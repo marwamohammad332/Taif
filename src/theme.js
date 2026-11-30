@@ -43,7 +43,7 @@ const lightPalette = {
     },
     success: {
         main: '#506761',
-        light: '#CBE5DC'
+        light: '#CBE5DC',
     },
     background: {
         default: '#ffffff'

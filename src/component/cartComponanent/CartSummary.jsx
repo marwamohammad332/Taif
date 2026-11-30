@@ -1,6 +1,7 @@
 import { Box, Button, Divider, Paper, Typography } from '@mui/material'
 import React from 'react'
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import { Link } from 'react-router';
 
 export default function CartSummary({total}) {
   return (
@@ -32,16 +33,16 @@ export default function CartSummary({total}) {
         <Typography variant='body2'>
             Subtotal
         </Typography>
-        <Box variant='body2' sx={{
+        <Typography variant='body2' sx={{
             fontWeight:'500',
             color:'#0E1D29'
         }}>
             ${total?.toFixed(2)}
-        </Box>
+        </Typography>
 
     </Box>
     <Divider /> 
-    <Button fullWidth sx={{
+    <Button component={Link} to='/Checkout' fullWidth sx={{
         display:'flex',
         alignItems:'center',
         gap:1,

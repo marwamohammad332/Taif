@@ -71,3 +71,15 @@ export const resetPasswordSchema = yup.object({
     .oneOf([yup.ref('password')], 'Passwords do not match')
     .required('Confirm your password'),
 });
+
+export const checkoutSchema = yup.object({
+  email: yup.string().email('Enter a valid email').required('Email is required'),
+  countryCode: yup.string().required(),
+  phone: yup.string().required('Phone number is required')
+    .matches(/^[0-9\s]{8,12}$/, 'Enter a valid phone number'),
+  fullName: yup.string().required('Recipient name is required'),
+  city: yup.string().required('City is required'),
+  neighborhood: yup.string().required('Neighborhood is required'),
+  street: yup.string().required('Street address is required'),
+
+});

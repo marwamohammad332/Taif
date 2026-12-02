@@ -11,7 +11,8 @@ export default function CartSummary({total}) {
         display:'flex',
         flexDirection:'column',
         gap:3,
-        borderRadius:3
+        borderRadius:3, position: { xs: 'static', md: 'sticky' },
+          top: 150,
     }}>
         <Box sx={{
         display:'flex',

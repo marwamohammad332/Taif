@@ -1,8 +1,6 @@
 import React from 'react'
 import useCart from '../../hooks/useCart'
-import { useAuthStore } from '../../store/useAuthStore';
 import { Alert, Box, Button, CircularProgress, Divider, Paper, Typography } from '@mui/material';
-import { Link } from 'react-router'
 import CartItem from './CartItem';
 import CartSummary from './CartSummary';
 
@@ -26,7 +24,6 @@ export default function CartLayout() {
             </Box>
         )
     }
-    console.log(data)
   return (
     <Box sx={{
         display:'grid',
@@ -34,7 +31,7 @@ export default function CartLayout() {
             xs:'1fr',
             md:'2fr 1fr',
             gap:3
-        }
+        },alignItems:'start'
     }}>
         <Paper sx={{
             p:3,

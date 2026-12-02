@@ -1,15 +1,37 @@
-import { Alert, Avatar, Badge, Box, Button, CircularProgress, Paper, Typography } from '@mui/material'
-import React from 'react'
+import { Alert, Box, Button, CircularProgress, Divider, Paper, Typography } from '@mui/material'
+import React, { useState } from 'react'
 import FormCheckout from './FormCheckout'
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import useCart from '../../hooks/useCart';
 import PublishedWithChangesOutlinedIcon from '@mui/icons-material/PublishedWithChangesOutlined';
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import useCheckout from '../../hooks/useCheckout';
+import { toast } from 'sonner';
 
 export default function CheckoutLayout() {
   const { data, isPending, isError } = useCart();
+  const [paymentMethod, setPaymentMethod] = useState("cash")
+  const [zone, setZone] = useState('westbank');
+  const navigate = useNavigate();
+  console.log(paymentMethod);
+  const { mutate: checkout, isPending: isPlacingOrder } = useCheckout();
+  const handelPlaceOrder = () => {
+    checkout(paymentMethod, {
+      onSuccess: (data) => {
+        if (paymentMethod == "visa") {
+          window.location.href = data.url;
+          return;
+        }
+        toast.success("order placed successfully")
+        navigate('/OrderConfermation');
+      },
+      onError: (error) => {
+        console.log(error);
+      }
+    })
+  }
 
   if (isPending) {
     return <CircularProgress />
@@ -20,11 +42,12 @@ export default function CheckoutLayout() {
   return (
     <>
       <Box sx={{
-        display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' }, gap: 3
+        display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' }, gap: 3, alignItems: 'start',
       }}>
-        <FormCheckout />
+        <FormCheckout paymentMethod={paymentMethod} setPaymentMethod={setPaymentMethod} zone={zone} setZone={setZone} onSubmit={handelPlaceOrder} />
         <Paper sx={{
-          p: 4, display: 'flex', flexDirection: 'column', gap: 2
+          p: 4, display: 'flex', flexDirection: 'column', gap: 2, position: { xs: 'static', md: 'sticky' },
+          top: 150
         }}>
           <Box sx={{
             display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'space-between',
@@ -43,13 +66,13 @@ export default function CheckoutLayout() {
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {data.items.map((item) => (
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
-                <Typography sx={{
-                  flex: 2,fontWeight:500
+                <Typography variant='h5' sx={{
+                  flex: 2, fontWeight: 500
                 }}>
                   {item.productName}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>X {item.count}</Typography>
-                <Typography fontWeight={700} sx={{ mt: 0.5, flex: 1,fontWeight:500 }}>
+                <Typography variant='body2' sx={{ mt: 0.5, width: 90, textAlign: 'right', fontWeight: '600' }}>
                   ${item.totalPrice}
                 </Typography>
               </Box>
@@ -62,7 +85,7 @@ export default function CheckoutLayout() {
               }}>
                 Subtotal
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ flex: 1,fontWeight:500 }}>
+              <Typography variant="body2" color="text.secondary" sx={{ width: 90, textAlign: 'right', fontWeight: '600' }}>
                 ${data?.cartTotal.toFixed(2)}
               </Typography>
             </Box>
@@ -72,8 +95,8 @@ export default function CheckoutLayout() {
               }}>
                 Delivery Fee
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ flex: 1,fontWeight:500 }}>
-                $ 8</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ width: 90, textAlign: 'right', fontWeight: '600' }}>
+                $ {zone === 'westbank' ? 6 : zone === 'jerusalem' ? 10 : 20}</Typography>
             </Box>
             <Box sx={{
               display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between', p: 2,
@@ -88,12 +111,12 @@ export default function CheckoutLayout() {
                 </Typography>
               </Box>
               <Typography variant='h3'>
-
+                {data.cartTotal + (zone === 'westbank' ? 6 : zone === 'jerusalem' ? 10 : 20)}
               </Typography>
             </Box>
           </Box>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <Button component={Link} to='/Checkout' fullWidth sx={{
+            <Button type='submit' form='checkoutForm' disabled={isPlacingOrder} fullWidth sx={{
               display: 'flex',
               alignItems: 'center',
               gap: 1,
@@ -113,6 +136,7 @@ export default function CheckoutLayout() {
               Return Policy.
             </Typography>
           </Box>
+          <Divider />
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: 3 }}>
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
               <VerifiedUserOutlinedIcon fontSize='0.85rem' />
@@ -123,13 +147,13 @@ export default function CheckoutLayout() {
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
               <PublishedWithChangesOutlinedIcon fontSize='0.85rem' />
               <Typography variant='body2'>
-                14-day Hassle-Free Local Returns & Exchanges              
+                14-day Hassle-Free Local Returns & Exchanges
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
               <SupportAgentOutlinedIcon fontSize='0.85rem' />
               <Typography variant='body2'>
-              Direct WhatsApp Concierge: +972 59-000-0000
+                Direct WhatsApp Concierge: +972 59-000-0000
               </Typography>
             </Box>
           </Box>

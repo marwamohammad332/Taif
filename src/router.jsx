@@ -38,9 +38,6 @@ const router = createBrowserRouter([
                 path: 'Favorites',
                 element: <Favorites />
             }, {
-                path: 'OrderConfermation',
-                element: <OrderConfermation />
-            }, {
                 path: 'Products/:id',
                 element: <ProductDetails />
             }, {
@@ -58,6 +55,9 @@ const router = createBrowserRouter([
                     }, {
                         path: 'Checkout',
                         element: <Checkout />
+                    }, {
+                        path: 'OrderConfermation',
+                        element: <OrderConfermation />
                     },
                 ]
             }

@@ -132,8 +132,6 @@ export default function Login() {
                   {...register('email')}
                   error={errors.email}
                   helperText={errors.email?.message} />
-
-
               </Box>
 
               <Box sx={{ width: '100%', mb: '16px' }}>

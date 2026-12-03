@@ -1,22 +1,9 @@
 import { Box, Button, MenuItem, Paper, Select, TextField, Typography } from '@mui/material'
-import React, { useState } from 'react'
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import ControlPointOutlinedIcon from '@mui/icons-material/ControlPointOutlined';
 import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined';
 
-export default function DefaultDelivery() {
-    const address = localStorage.getItem("default_address");
-    const savedAddress = address ? JSON.parse(address) : null;
-
-
-    const [openAdd, setOpenAdd] = useState(false);
-    const [city, setCity] = useState("");
-    const [neighborhood, setNeighborhood] = useState("");
-    const [street, setStreet] = useState("");
-    const [building, setBuilding] = useState("");
-    const [zone, setZone] = useState("westbank");
-    const [instructions, setInstructions] = useState("");
-
+export default function DefaultDelivery({ savedAddress, addressForm, setAddressForm, openAdd, setOpenAdd, }) {
 
     const zoneInfo = {
         westbank: { label: 'West Bank', fee: '₪20' },
@@ -45,16 +32,16 @@ export default function DefaultDelivery() {
         );
     }
     const handleAddSubmit = (e) => {
-    e.preventDefault();
-    const newAddress = {
-      city,
-      neighborhood,
-      street,
-      zone,
+        e.preventDefault();
+        const newAddress = {
+            city,
+            neighborhood,
+            street,
+            zone,
+        };
+        localStorage.setItem("default_address", JSON.stringify(newAddress));
+        window.location.reload();
     };
-    localStorage.setItem("default_address", JSON.stringify(newAddress));
-    window.location.reload();
-  };
     return (
         <>
             <Paper sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
@@ -82,8 +69,6 @@ export default function DefaultDelivery() {
                 </Box>
                 {openAdd && (
                     <Box
-                        component="form"
-                        onSubmit={handleAddSubmit}
                         sx={{
                             p: 3,
                             bgcolor: 'secondary.main',
@@ -95,38 +80,31 @@ export default function DefaultDelivery() {
                     >
                         <TextField
                             label="City"
-                            value={city}
-                            onChange={(e) => setCity(e.target.value)}
+                            value={addressForm.city}
+                            onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })}
                             size="small"
-                            required
                         />
                         <TextField
                             label="Neighborhood"
-                            value={neighborhood}
-                            onChange={(e) => setNeighborhood(e.target.value)}
+                            value={addressForm.neighborhood}
+                            onChange={(e) => setAddressForm({ ...addressForm, neighborhood: e.target.value })}
                             size="small"
                         />
                         <TextField
                             label="Street"
-                            value={street}
-                            onChange={(e) => setStreet(e.target.value)}
+                            value={addressForm.street}
+                            onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })}
                             size="small"
-                            required
                         />
-
                         <Select
-                            value={zone}
-                            onChange={(e) => setZone(e.target.value)}
+                            value={addressForm.zone}
+                            onChange={(e) => setAddressForm({ ...addressForm, zone: e.target.value })}
                             size="small"
                         >
                             <MenuItem value="westbank">West Bank (₪20)</MenuItem>
                             <MenuItem value="jerusalem">Jerusalem (₪30)</MenuItem>
                             <MenuItem value="interior">48 Areas (₪40)</MenuItem>
                         </Select>
-                       
-                        <Button type="submit" variant="contained">
-                            Save Address
-                        </Button>
                     </Box>
                 )}
                 <Box sx={{

@@ -1,23 +1,59 @@
-import { Alert, Box, CircularProgress, Paper, Typography } from '@mui/material';
-import React from 'react'
+import { Alert, Box, Button, CircularProgress, Paper, Typography } from '@mui/material';
+import React, { useState } from 'react'
 import useProfile from '../../hooks/useProfile';
 import VerticalSplitOutlinedIcon from '@mui/icons-material/VerticalSplitOutlined';
 import ProfileForm from '../../component/ProfileComponent/ProfileForm';
 import DefaultDelivery from '../../component/ProfileComponent/DefaultDelivery';
+import RestoreOutlinedIcon from '@mui/icons-material/RestoreOutlined';
 
 
-
+const emptyAddress = {
+  city: '',
+  neighborhood: '',
+  street: '',
+  zone: 'westbank',
+};
 export default function ProfileInfo() {
   const { data, isPending, isError } = useProfile();
 
+  const initialAddress = localStorage.getItem('default_address')
+    ? { ...emptyAddress, ...JSON.parse(localStorage.getItem('default_address')) }
+    : null;
+
+  const [savedAddress, setSavedAddress] = useState(initialAddress);
+  const [addressForm, setAddressForm] = useState(initialAddress || emptyAddress);
+  const [openAdd, setOpenAdd] = useState(false);
+  const [message, setMessage] = useState('');
+
+  const handleSaveChanges = (e) => {
+    e.preventDefault();
+    setMessage('');
+
+    if (openAdd || addressForm.city || addressForm.street) {
+      setSavedAddress(addressForm);
+      localStorage.setItem('default_address', JSON.stringify(addressForm));
+    }
+
+    setOpenAdd(false);
+    setMessage('Address saved.');
+  };
+
+  const handleDiscardChanges = () => {
+    setAddressForm(savedAddress || emptyAddress);
+    setOpenAdd(false);
+    setMessage('Changes discarded.');
+  };
+
   if (isPending) return <CircularProgress />;
-  if (isError) return <Alert> Faild to load information</Alert>;
+  if (isError) return <Alert severity="error">Failed to load information</Alert>;
 
   return (
     <>
-      <Box sx={{display:'flex',flexDirection:'column',gap:4}}>
-        <Paper sx={{ p: 3, display:'flex', alignItems:'center',gap:2,justifyContent:'space-between' }}>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 ,width:'60%'}}>
+      <Box component="form"
+        onSubmit={handleSaveChanges}
+        sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <Paper sx={{ p: 3, display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'space-between' }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, width: '60%' }}>
             <Typography variant='body2'>
               ACCOUNT SETTINGS
             </Typography>
@@ -38,12 +74,36 @@ export default function ProfileInfo() {
             <Typography variant='body2' sx={{
               letterSpacing: '0.023rem', fontWeight: '500'
             }}>
-              End-to-End Encrypted                    
+              End-to-End Encrypted
             </Typography>
           </Box>
         </Paper>
-        <ProfileForm />
-        <DefaultDelivery />
+        <ProfileForm data={data} />
+        <DefaultDelivery savedAddress={savedAddress} addressForm={addressForm}
+          setAddressForm={setAddressForm} openAdd={openAdd} setOpenAdd={setOpenAdd} />
+
+        {message && (
+          <Typography variant="body2" color="text.secondary">
+            {message}
+          </Typography>
+        )}
+        <Paper sx={{p:3,display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+          <Box sx={{display:'flex',alignItems:'center',gap:0.5}}>
+            <RestoreOutlinedIcon fontSize='0.75rem' />
+            <Typography variant='body2'>
+              All changes are audited and logged for family account protection.
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
+            <Button sx={{fontSize:'0.875rem'}} type="button" onClick={handleDiscardChanges}>
+              Discard Changes
+            </Button>
+            <Button sx={{fontSize:'0.875rem',borderRadius:90}} type="submit" variant="contained">
+              Save Changes
+            </Button>
+          </Box>
+        </Paper>
+
       </Box>
     </>
   )

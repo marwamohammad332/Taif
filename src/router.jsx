@@ -8,8 +8,8 @@ import Favorites from "./pages/Favorites/Favorites";
 import Login from "./pages/Login/Login";
 import OrderConfermation from "./pages/OrderConfermation/OrderConfermation";
 import ProductDetails from "./pages/Product/ProductDetails";
-import ProfileInfo from "./pages/ProfileInfo/ProfileInfo";
-import ProfileMyOrder from "./pages/ProfileMyOrder/ProfileMyOrder";
+import ProfileInfo from "./pages/Profile/ProfileInfo";
+import ProfileMyOrder from "./pages/Profile/ProfileMyOrder";
 import Register from "./pages/Register/Register";
 import ResetPassword from "./pages/ResetPassword/ResetPassword";
 import SearchResult from "./pages/SearchResult/SearchResult";
@@ -17,6 +17,8 @@ import SendCode from "./pages/SendCode/SendCode";
 import Mainlayout from "./layOuts/MainLayOut";
 import AuthLayout from "./layOuts/AuthLayout";
 import ProtectedRouter from "./ProtectedRouter";
+import ProfileLayout from "./pages/Profile/ProfileLayout";
+import WishList from "./pages/Profile/WishList";
 
 
 
@@ -50,15 +52,20 @@ const router = createBrowserRouter([
                         path: 'Cart',
                         element: <Cart />,
                     }, {
-                        path: 'ProfileInfo',
-                        element: <ProfileInfo />
-                    }, {
                         path: 'Checkout',
                         element: <Checkout />
                     }, {
                         path: 'OrderConfermation',
                         element: <OrderConfermation />
-                    },
+                    },{
+                        path:'Profile',
+                        element:<ProfileLayout />,
+                        children:[
+                            {index:true,element:<ProfileInfo />},
+                            {path:'Orders',element:<ProfileMyOrder />},
+                            {path:'WishList',element:<WishList />},
+                        ]
+                    }
                 ]
             }
         ]

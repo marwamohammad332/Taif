@@ -117,12 +117,22 @@ export const getTheme = (mode,direction) => {
                 fontWeight: '700'
             },
             h4:{
-                fontSize: '1rem',
-                lineHeight: '2rem',
+                fontSize:'1.75rem', //28px
+                lineHeight:'2rem', 
                 fontWeight: '600'
             },
              h5:{
-                fontSize: '0.875rem',
+                fontSize:'1.5rem', //24px
+                lineHeight:'1.5rem',
+                fontWeight:'600'
+            },
+            h6:{
+                fontSize: '1rem',
+                lineHeight: '1.5rem',
+                fontWeight: '600'
+            },
+            h7:{
+                fontSize: '0.875rem',//14px
                 lineHeight: '1.25rem',
                 fontWeight: '600'
             },

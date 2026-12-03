@@ -151,7 +151,7 @@ const mode = useThemeStore((state)=>state.mode);
               aria-label="account of current user"
               aria-haspopup="true"
               component={Link}
-              to={token? '/ProfileInfo' : '/Login'} sx={{
+              to={token? '/Profile' : '/Login'} sx={{
                 color:"primary.main"
               }}
             >

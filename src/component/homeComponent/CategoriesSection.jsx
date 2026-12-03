@@ -49,8 +49,6 @@ export default function CategoriesSection() {
                     <Categories>
                         {(category) => <CategoryCard category={category} />}
                     </Categories>
-
-
                 </Container >
             </Box >
         </>

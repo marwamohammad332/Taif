@@ -12,8 +12,8 @@ export default function ProfileForm() {
         <Paper sx={{ p: 4 ,display:'flex',flexDirection:'column',gap:3 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
                 <Box sx={{ display: 'flex', alignItems: "center", gap: 1 }}>
-                    <Box sx={{ bgcolor: 'secondary.dark', px: 1.2, py: 0.8, borderRadius: 1000 }} >
-                        <PersonOutlineOutlinedIcon sx={{ bgcolor: 'secondary.dark' }} />
+                    <Box sx={{ bgcolor: 'secondary.dark', px: 1.2, py: 1.2, borderRadius: 1000,display:'flex',alignItems:'center' }} >
+                        <PersonOutlineOutlinedIcon />
 
                     </Box>
                     <Box>

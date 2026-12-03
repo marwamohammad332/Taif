@@ -60,7 +60,7 @@ export default function ProductDetails() {
           </Typography>
           <Rating value={data.rate} readOnly></Rating>
           <Typography variant='h4' color='primary'>
-            ${data.price}
+            ₪{data.price}
           </Typography>
           <Chip label={inStock ? "In Stock" : "Out of Stock"}
             color={inStock > 0 ? 'success' : 'error'}></Chip>

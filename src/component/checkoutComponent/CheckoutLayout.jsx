@@ -73,7 +73,7 @@ export default function CheckoutLayout() {
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>X {item.count}</Typography>
                 <Typography variant='body2' sx={{ mt: 0.5, width: 90, textAlign: 'right', fontWeight: '600' }}>
-                  ${item.totalPrice}
+                  ₪{item.totalPrice}
                 </Typography>
               </Box>
             ))}
@@ -86,7 +86,7 @@ export default function CheckoutLayout() {
                 Subtotal
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ width: 90, textAlign: 'right', fontWeight: '600' }}>
-                ${data?.cartTotal.toFixed(2)}
+                ₪{data?.cartTotal.toFixed(2)}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
@@ -96,7 +96,7 @@ export default function CheckoutLayout() {
                 Delivery Fee
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ width: 90, textAlign: 'right', fontWeight: '600' }}>
-                $ {zone === 'westbank' ? 6 : zone === 'jerusalem' ? 10 : 20}</Typography>
+                ₪ {zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70}</Typography>
             </Box>
             <Box sx={{
               display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between', p: 2,
@@ -111,7 +111,7 @@ export default function CheckoutLayout() {
                 </Typography>
               </Box>
               <Typography variant='h3'>
-                {data.cartTotal + (zone === 'westbank' ? 6 : zone === 'jerusalem' ? 10 : 20)}
+                {data.cartTotal + (zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70)}
               </Typography>
             </Box>
           </Box>

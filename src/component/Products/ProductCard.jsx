@@ -29,7 +29,7 @@ export default function ProductCard({product}) {
           <Typography variant='h6' sx={{
             color:'primary.main'
           }}>
-            ${product.price}
+            ₪{product.price}
           </Typography>
         </CardContent>
       </CardActionArea>

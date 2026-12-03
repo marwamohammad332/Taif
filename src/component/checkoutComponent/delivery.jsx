@@ -33,7 +33,7 @@ export default function Delivery({zone, setZone}) {
                 <Typography fontWeight={700}>West Bank</Typography>
                 {zone === 'westbank' && <CheckCircleIcon color="primary" fontSize="small" />}
               </Box>
-              <Typography variant="h5">$6</Typography>
+              <Typography variant="h5">₪20</Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <AccessTimeIcon sx={{ fontSize: 14 }} />
                 <Typography variant="body2">2-3 Business Days</Typography>
@@ -56,7 +56,7 @@ export default function Delivery({zone, setZone}) {
                 <Typography fontWeight={700}>Jerusalem</Typography>
                 {zone === 'jerusalem' && <CheckCircleIcon color="primary" fontSize="small" />}
               </Box>
-              <Typography variant="h5">$10</Typography>
+              <Typography variant="h5">₪30</Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <AccessTimeIcon sx={{ fontSize: 14 }} />
                 <Typography variant="body2">3-4 Business Days</Typography>
@@ -79,7 +79,7 @@ export default function Delivery({zone, setZone}) {
                 <Typography fontWeight={700}>Inside (48)</Typography>
                 {zone === 'inside48' && <CheckCircleIcon color="primary" fontSize="small" />}
               </Box>
-              <Typography variant="h5">$20</Typography>
+              <Typography variant="h5">₪70</Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <AccessTimeIcon sx={{ fontSize: 14 }} />
                 <Typography variant="body2">4-5 Business Days</Typography>

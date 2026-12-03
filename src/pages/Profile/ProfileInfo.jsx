@@ -3,6 +3,7 @@ import React from 'react'
 import useProfile from '../../hooks/useProfile';
 import VerticalSplitOutlinedIcon from '@mui/icons-material/VerticalSplitOutlined';
 import ProfileForm from '../../component/ProfileComponent/ProfileForm';
+import DefaultDelivery from '../../component/ProfileComponent/DefaultDelivery';
 
 
 
@@ -42,6 +43,7 @@ export default function ProfileInfo() {
           </Box>
         </Paper>
         <ProfileForm />
+        <DefaultDelivery />
       </Box>
     </>
   )

@@ -1,4 +1,4 @@
-import { Box, FormControl, InputLabel, MenuItem, Paper, Select, TextField, Typography } from '@mui/material'
+import { Box, Checkbox, FormControl, FormControlLabel, InputLabel, MenuItem, Paper, Select, TextField, Typography } from '@mui/material'
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { checkoutSchema } from '../../Validation/authSchemas';
@@ -6,7 +6,7 @@ import Delivery from './delivery';
 import PaymentMethod from './paymentMethod';
 
 
-export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, setZone ,onSubmit}) {
+export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, setZone, onSubmit }) {
 
   const {
     register,
@@ -16,11 +16,23 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
     resolver: yupResolver(checkoutSchema),
     mode: "onChange",
   });
+  const handleCheckoutSubmit = (formData) => {
+    const { saveAsDefault, ...addressPayload } = formData;
 
+    if (saveAsDefault) {
+      const savedAddress = {
+        ...addressPayload,
+        zone,
+      };
+      localStorage.setItem("default_address", JSON.stringify(savedAddress));
+    }
+
+    onSubmit(addressPayload);
+  };
   return (
     <>
-      <Box component={"form"} id='checkoutForm' noValidate onSubmit={handleSubmit(onSubmit)}
-       sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <Box component={"form"} id='checkoutForm' noValidate onSubmit={handleSubmit(handleCheckoutSubmit)}
+        sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <Paper sx={{ p: 4 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Typography variant='h4' sx={{ bgcolor: 'secondary.dark', px: 2, py: 0.5, borderRadius: 90 }}>
@@ -133,8 +145,8 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                       }
                     }
                   }} {...register('city')}
-                error={!!errors.city}
-                helperText={errors.city?.message} />
+                  error={!!errors.city}
+                  helperText={errors.city?.message} />
               </FormControl>
               <FormControl fullWidth sx={{ mt: 3 }}>
                 <InputLabel shrink htmlFor={`Neighborhood`}>
@@ -149,8 +161,8 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                       }
                     }
                   }} {...register('neighborhood')}
-                error={!!errors.neighborhood}
-                helperText={errors.neighborhood?.message} />
+                  error={!!errors.neighborhood}
+                  helperText={errors.neighborhood?.message} />
               </FormControl>
             </Box>
             <Box sx={{ display: 'flex', gap: 2 }}>
@@ -167,8 +179,8 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                       }
                     }
                   }}  {...register('street')}
-                error={!!errors.street}
-                helperText={errors.street?.message} />
+                  error={!!errors.street}
+                  helperText={errors.street?.message} />
               </FormControl>
               <FormControl fullWidth sx={{ mt: 3 }}>
                 <InputLabel shrink htmlFor={`Building`}>
@@ -199,6 +211,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                   }
                 }} />
             </FormControl>
+            <FormControlLabel control={<Checkbox {...register("saveAsDefault")} />} label='set as default delivery address' />
           </Box>
         </Paper>
         <Delivery zone={zone} setZone={setZone} />

@@ -22,9 +22,10 @@ export default function ProfileLayout() {
         <Container>
             <ProfileNav />
             <Box
-                sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 2fr' }, gap: 3 }}>
-                <Box sx={{display:'flex',flexDirection:'column',gap:2}}>
-                    <Paper sx={{p:3}}>
+                sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 2fr' }, gap: 3,alignItems: 'start' }}>
+                <Box sx={{display: 'flex', flexDirection: 'column', gap: 2, position: { xs: 'static', md: 'sticky' },
+                    top: 150}}>
+                    <Paper sx={{ p: 3 }}>
                         <Typography variant='h4'>
                             {data.fullName}
                         </Typography>
@@ -51,9 +52,9 @@ export default function ProfileLayout() {
                     </Paper>
                 </Box>
 
-                
-                    <Outlet />
-                
+
+                <Outlet />
+
             </Box>
         </Container>
 

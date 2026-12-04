@@ -5,6 +5,8 @@ import VerticalSplitOutlinedIcon from '@mui/icons-material/VerticalSplitOutlined
 import ProfileForm from '../../component/ProfileComponent/ProfileForm';
 import DefaultDelivery from '../../component/ProfileComponent/DefaultDelivery';
 import RestoreOutlinedIcon from '@mui/icons-material/RestoreOutlined';
+import { toast } from 'sonner';
+import { Watch } from 'react-hook-form';
 
 
 const emptyAddress = {
@@ -13,7 +15,8 @@ const emptyAddress = {
   street: '',
   zone: 'westbank',
 };
-export default function ProfileInfo() {
+
+  export default function ProfileInfo() {
   const { data, isPending, isError } = useProfile();
 
   const initialAddress = localStorage.getItem('default_address')
@@ -23,11 +26,11 @@ export default function ProfileInfo() {
   const [savedAddress, setSavedAddress] = useState(initialAddress);
   const [addressForm, setAddressForm] = useState(initialAddress || emptyAddress);
   const [openAdd, setOpenAdd] = useState(false);
-  const [message, setMessage] = useState('');
+  const changed = JSON.stringify(addressForm) !== JSON.stringify(savedAddress || emptyAddress);
 
   const handleSaveChanges = (e) => {
     e.preventDefault();
-    setMessage('');
+    
 
     if (openAdd || addressForm.city || addressForm.street) {
       setSavedAddress(addressForm);
@@ -35,13 +38,14 @@ export default function ProfileInfo() {
     }
 
     setOpenAdd(false);
-    setMessage('Address saved.');
+    
+     toast.success('Profile updated successfully',{ position: 'top-center' }) ;
   };
 
   const handleDiscardChanges = () => {
     setAddressForm(savedAddress || emptyAddress);
     setOpenAdd(false);
-    setMessage('Changes discarded.');
+     toast('Changes discarded.',{ position: 'top-center' });
   };
 
   if (isPending) return <CircularProgress />;
@@ -82,11 +86,7 @@ export default function ProfileInfo() {
         <DefaultDelivery savedAddress={savedAddress} addressForm={addressForm}
           setAddressForm={setAddressForm} openAdd={openAdd} setOpenAdd={setOpenAdd} />
 
-        {message && (
-          <Typography variant="body2" color="text.secondary">
-            {message}
-          </Typography>
-        )}
+        
         <Paper sx={{p:3,display:'flex',alignItems:'center',justifyContent:'space-between'}}>
           <Box sx={{display:'flex',alignItems:'center',gap:0.5}}>
             <RestoreOutlinedIcon fontSize='0.75rem' />
@@ -95,10 +95,10 @@ export default function ProfileInfo() {
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
-            <Button sx={{fontSize:'0.875rem'}} type="button" onClick={handleDiscardChanges}>
+            <Button  disabled={!changed} sx={{fontSize:'0.875rem'}} type="button" onClick={handleDiscardChanges}>
               Discard Changes
             </Button>
-            <Button sx={{fontSize:'0.875rem',borderRadius:90}} type="submit" variant="contained">
+            <Button  disabled={!changed} sx={{fontSize:'0.875rem',borderRadius:90}} type="submit" variant="contained">
               Save Changes
             </Button>
           </Box>

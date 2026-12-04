@@ -1,4 +1,4 @@
-import { Avatar, Box, CircularProgress, Container, Divider, List, ListItemButton, ListItemText, Paper, Typography } from '@mui/material'
+import { Avatar, Badge, Box, CircularProgress, Container, Divider, List, ListItemButton, ListItemText, Paper, Typography } from '@mui/material'
 import React from 'react'
 import { Link, Navigate, NavLink, Outlet, useNavigate } from 'react-router'
 import { useAuthStore } from '../../store/useAuthStore'
@@ -8,6 +8,8 @@ import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
+import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
+import styled from '@emotion/styled'
 
 function getInitials(name = '') {
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -17,6 +19,34 @@ function getInitials(name = '') {
 }
 
 export default function ProfileLayout() {
+    const StyledBadge = styled(Badge)(({ theme }) => ({
+        '& .MuiBadge-badge': {
+            backgroundColor: '#44b700',
+            color: '#44b700',
+            boxShadow: `0 0 0 2px ${theme.palette.background.paper}`,
+            '&::after': {
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                borderRadius: '50%',
+                animation: 'ripple 1.2s infinite ease-in-out',
+                border: '1px solid currentColor',
+                content: '""',
+            },
+        },
+        '@keyframes ripple': {
+            '0%': {
+                transform: 'scale(.8)',
+                opacity: 1,
+            },
+            '100%': {
+                transform: 'scale(2.4)',
+                opacity: 0,
+            },
+        },
+    }));
     const logout = useAuthStore((state) => state.logout);
     const navigate = useNavigate();
     const token = useAuthStore((state) => state.token);
@@ -25,6 +55,7 @@ export default function ProfileLayout() {
         logout()
         navigate('/')
     }
+
     if (!token) return <Navigate to="/" replace />
     if (isPending) return <CircularProgress />
     console.log(data);
@@ -40,7 +71,11 @@ export default function ProfileLayout() {
                     top: 150
                 }}>
                     <Paper sx={{ p: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
-                        <Avatar
+                        <StyledBadge
+                            overlap="circular"
+                            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                            variant="dot"
+                        > <Avatar
                             sx={{
                                 width: 64,
                                 height: 64,
@@ -51,14 +86,20 @@ export default function ProfileLayout() {
                                 flexShrink: 0,
                             }}
                         >
-                            {getInitials(data?.fullName)}
-                        </Avatar>
+                                {getInitials(data?.fullName)}
+                            </Avatar>
+                        </StyledBadge>
+
                         <Box>
-                            <Typography variant='h5' sx={{ fontSize: '1.375rem' }}>
-                                {data.fullName}
+                            <Typography sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }} variant='h5' sx={{ fontSize: '1.375rem' }}>
+                                {data.fullName}  <VerifiedOutlinedIcon sx={{color:'success.main'}} fontSize='small' />
                             </Typography>
+
                             <Typography variant='body2'>
                                 {data.email}
+                            </Typography>
+                            <Typography sx={{ mt: 0.5 }} variant='body2'>
+                                Verified Member
                             </Typography>
                         </Box>
 
@@ -66,7 +107,7 @@ export default function ProfileLayout() {
                     <Paper sx={{ p: 1 }}>
                         <List sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
                             <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, p: 2, borderRadius: 2,
+                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
                                 '&:hover': {
                                     bgcolor: 'secondary.main',
                                     color: 'primary.dark',
@@ -100,14 +141,14 @@ export default function ProfileLayout() {
                                 }} />
                             </ListItemButton>
                             <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, p: 2, borderRadius: 2,
+                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
                                 '&:hover': {
                                     bgcolor: 'secondary.main',
                                     color: 'primary.dark',
                                     '& .MuiListItemIcon-root': {
                                         color: 'primary.dark',
                                     },
-                                },'&.active': {
+                                }, '&.active': {
                                     bgcolor: 'secondary.dark',
                                     color: 'primary.main',
                                     '& .MuiListItemIcon-root': {
@@ -131,9 +172,14 @@ export default function ProfileLayout() {
                                         sx: { fontSize: '0.875rem' },
                                     },
                                 }} />
+                                <Typography variant='body2' sx={{px:1,py:0.2,bgcolor:'secondary.darker',color:'primary',borderRadius:90,
+                                    letterSpacing:'0.021rem',fontWeight:'500'
+                                }}>
+                                    {data.orders.length} active
+                                </Typography>
                             </ListItemButton>
                             <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, p: 2, borderRadius: 2,
+                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
                                 '&:hover': {
                                     bgcolor: 'secondary.main',
                                     color: 'primary.dark',
@@ -167,7 +213,7 @@ export default function ProfileLayout() {
                             </ListItemButton>
                             <Divider sx={{ my: 2 }} />
                             <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, p: 2, borderRadius: 2, '&:hover': {
+                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2, '&:hover': {
                                     bgcolor: 'secondary.light',
                                     color: 'primary.dark',
                                     '& .MuiListItemIcon-root': {

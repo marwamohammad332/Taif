@@ -57,50 +57,59 @@ const darkPalette = {
     mode: 'dark',
     primary: {
         main: '#7B9BB8',
-
-        hover: '#d5dfeb'
+        light: '#A5BFD6',
+        lighter: '#2A3F54',   // خلفية خفيفة (عكس اللايت)
+        dark: '#5A7C9A',
+        darker: '#3F5F7D',
+        contrastText: '#0F172A',
+        hover: '#2F4659',
     },
     secondary: {
-        main: '#3F5F7D',
-
-        contrastText: '#fff',
+        main: '#1E2D3B',
+        light: '#2A3C4D',
+        dark: '#17232F',
+        darker: '#101A23',
+        contrastText: '#D5DFEB',
     },
     tertiary: {
-        main: '#42474D',
-        dark: '#18232c'
+        main: '#8FA3B8',
+        dark: '#0B141C',
     },
-
+    navBackground: {
+        main: '#141E27',
+    },
+    footerbg: {
+        main: '#101A23',
+    },
     white: {
         main: '#ffffff',
         dark: '#ffffff33',
         light: '#ffffffe6',
-        hover: '#d6d0d0'
+        hover: '#d6d0d0',
     },
     warning: {
-        main: '#B34045',
-        dark: '#291715',
-        light: '#FEDAD7',
-        hover: '#b45358'
+        main: '#E0686D',
+        light: '#3A1F20',     // خلفية حمراء غامقة بدل الوردي الفاتح
+        dark: '#B34045',
+        hover: '#E98388',
+    },
+    error: {
+        main: '#F28B82',
     },
     success: {
-        main: '#506761',
-        light: '#CBE5DC'
-    },
-    navBackground: {
-        main: '#141E27'
-    },
-    footerbg:{
-        main:'#141E27'
+        main: '#6EE7B7',      // فاتح عشان يبين على الخلفية الغامقة
+        light: '#132E25',
     },
     background: {
         default: '#141E27',
-        paper:'#233342'
-
+        paper: '#1C2A38',
     },
     text: {
-        primary: '#A0B2C6'
+        primary: '#D5DFEB',
+        secondary: '#A0B2C6',
+        dark: '#F2F6FA',
     }
-}
+};
 export const getTheme = (mode,direction) => {
     return createTheme({
         direction :direction,
@@ -162,8 +171,15 @@ export const getTheme = (mode,direction) => {
                     fullWidth:true,
                     margin:'normal',
                 }
+            },
+            MuiPaper:{
+                styleOverrides:{
+                    root:{
+                        borderRadius:12
+                    }
+                }
             }
-        }
+        },
     });
 }
 

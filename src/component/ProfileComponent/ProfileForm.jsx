@@ -19,13 +19,13 @@ export default function ProfileForm({data }) {
                         <Typography variant='h5'>
                             Personal Information
                         </Typography>
-                        <Typography variant='body2'>
+                        <Typography sx={{mt:0.5}} variant='body2'>
                             Your identification details used for family billing & notifications.
                         </Typography>
                     </Box>
                 </Box>
                 <Typography variant='body2' sx={{ py: 0.5, px: 1, bgcolor: 'success.light', color: 'success.main', borderRadius: 90 }}>
-                    Step 1 of 3
+                    Step 1 of 2
                 </Typography>
             </Box>
 
@@ -52,7 +52,7 @@ export default function ProfileForm({data }) {
                         }}
                         sx={{
                             '& .MuiOutlinedInput-root': {
-                                backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                                backgroundColor: 'secondary.main', borderRadius: '8px', p: '12px', fontSize: '14px',
                                 '& fieldset': { border: 'none' },
                             },
                         }}
@@ -82,7 +82,7 @@ export default function ProfileForm({data }) {
                             }}
                             sx={{
                                 '& .MuiOutlinedInput-root': {
-                                    backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                                    backgroundColor: 'secondary.main', borderRadius: '8px', p: '12px', fontSize: '14px',
                                     '& fieldset': { border: 'none' },
                                 },
                             }}
@@ -111,7 +111,7 @@ export default function ProfileForm({data }) {
                             }}
                             sx={{
                                 '& .MuiOutlinedInput-root': {
-                                    backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                                    backgroundColor: 'secondary.main', borderRadius: '8px', p: '12px', fontSize: '14px',
                                     '& fieldset': { border: 'none' },
                                 },
                             }}

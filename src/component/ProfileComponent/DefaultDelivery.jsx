@@ -31,17 +31,7 @@ export default function DefaultDelivery({ savedAddress, addressForm, setAddressF
             </Paper>
         );
     }
-    const handleAddSubmit = (e) => {
-        e.preventDefault();
-        const newAddress = {
-            city,
-            neighborhood,
-            street,
-            zone,
-        };
-        localStorage.setItem("default_address", JSON.stringify(newAddress));
-        window.location.reload();
-    };
+    
     return (
         <>
             <Paper sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
@@ -55,7 +45,7 @@ export default function DefaultDelivery({ savedAddress, addressForm, setAddressF
                             <Typography variant='h5'>
                                 Default Delivery Address
                             </Typography>
-                            <Typography variant='body2'>
+                            <Typography sx={{mt:0.5}} variant='body2'>
                                 Managed shipping destination for one-click checkout across Palestinian zones.
                             </Typography>
                         </Box>
@@ -139,7 +129,7 @@ export default function DefaultDelivery({ savedAddress, addressForm, setAddressF
                             <Typography variant='body1' sx={{ fontWeight: '600' }}>
                                 {selectedZone.label} ({selectedZone.fee})
                             </Typography>
-                            <Box sx={{ mt: 1, display: 'flex', alignItems: 'center' }}>
+                            <Box sx={{ mt: 1, display: 'flex', alignItems: 'center',gap:0.5 }}>
                                 <AccessTimeOutlinedIcon fontSize='0.688rem' />
                                 <Typography variant='body2'>
                                     Delivered in 24-48 hrs

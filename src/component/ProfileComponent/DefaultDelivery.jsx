@@ -34,7 +34,7 @@ export default function DefaultDelivery({ savedAddress, addressForm, setAddressF
     
     return (
         <>
-            <Paper sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <Paper sx={{ p:  { xs: 2, md: 4 }, display: 'flex', flexDirection: 'column', gap: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
                     <Box sx={{ display: 'flex', alignItems: "center", gap: 1 }}>
                         <Box sx={{ bgcolor: 'success.light', color: 'success.main', px: 1.2, py: 1.2, borderRadius: 1000, display: 'flex', alignItems: 'center' }} >
@@ -107,7 +107,7 @@ export default function DefaultDelivery({ savedAddress, addressForm, setAddressF
                             {`${savedAddress.city} Residence`}
                         </Typography>
                     </Box>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'space-between' }}>
+                    <Box sx={{ display: 'flex',flexWrap:'wrap', alignItems: 'center',gap:2, justifyContent:{lg: 'space-between'} }}>
                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                             <Typography variant='body2'>
                                 STREET & BUILDING ADDRESS

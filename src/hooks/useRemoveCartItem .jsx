@@ -13,7 +13,7 @@ export default function useRemoveCartItem () {
   return  useMutation({
       mutationFn:removeCartItem,
       onSuccess:()=>{
-          queryClient.invalidateQueries({ queryKey:['cart',language]})
+          queryClient.invalidateQueries({ queryKey:['Cart',language]})
       }
     })
 }

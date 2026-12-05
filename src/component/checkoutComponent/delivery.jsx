@@ -8,10 +8,10 @@ export default function Delivery({zone, setZone}) {
   return (
      <Paper sx={{ p: 4 }}>
           <FormLabel component="legend" id={`${id}-label`} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography variant='h4' sx={{ bgcolor: 'secondary.dark', px: 2, py: 0.5, borderRadius: 90 }}>
+            <Typography variant='h7' sx={{ bgcolor: 'secondary.dark', px: 1.5,py:0.8, borderRadius: 90 }}>
               3
             </Typography>
-            <Typography variant='h3'>
+            <Typography variant='h5'>
               Delivery Zone Selector
             </Typography>
           </FormLabel >
@@ -23,7 +23,7 @@ export default function Delivery({zone, setZone}) {
               component="label"
               sx={{
                 cursor: 'pointer', p: 2, borderRadius: 3, display: 'flex', flexDirection: 'column', gap: 1,
-                bgcolor: zone === 'westbank' ? 'secondary.main' : '#fff',
+                bgcolor: zone === 'westbank' ? 'secondary.darker' : 'secondary.main',
                 border: '2px solid',
                 borderColor: zone === 'westbank' ? 'primary.main' : 'divider',
               }}
@@ -46,7 +46,7 @@ export default function Delivery({zone, setZone}) {
               component="label"
               sx={{
                 cursor: 'pointer', p: 2, borderRadius: 3, display: 'flex', flexDirection: 'column', gap: 1,
-                bgcolor: zone === 'jerusalem' ? 'secondary.main' : '#fff',
+                bgcolor: zone === 'jerusalem' ? 'secondary.darker' : 'secondary.main',
                 border: '2px solid',
                 borderColor: zone === 'jerusalem' ? 'primary.main' : 'divider',
               }}
@@ -69,7 +69,7 @@ export default function Delivery({zone, setZone}) {
               component="label"
               sx={{
                 cursor: 'pointer', p: 2, borderRadius: 3, display: 'flex', flexDirection: 'column', gap: 1,
-                bgcolor: zone === 'inside48' ? 'secondary.main' : '#fff',
+                bgcolor: zone === 'inside48' ? 'secondary.darker' : 'secondary.main',
                 border: '2px solid',
                 borderColor: zone === 'inside48' ? 'primary.main' : 'divider',
               }}

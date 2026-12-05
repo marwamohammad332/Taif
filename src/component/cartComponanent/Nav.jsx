@@ -11,21 +11,21 @@ function handleClick(event) {
 export default function Nav() {
   const breadcrumbs = [
     <Link underline="hover" key="1" color="inherit" href="/" onClick={handleClick} style={{
-      fontSize:'12px',
-      fontWeight:'500',
-      lineHeight:'16px',
-      letterSpacing:'0.36px',
-      color:'#42474D'
+      fontSize: '0.75rem',
+      fontWeight: '500',
+      lineHeight: '1rem',
+      letterSpacing: '0.023rem',
+      color: 'text.primary'
     }}>
       Home
     </Link>,
 
     <Typography key="3" sx={{ color: 'text.primary' }} style={{
-      fontSize:'12px',
-      fontWeight:'700',
-      lineHeight:'16px',
-      letterSpacing:'0.36px',
-      color:'#264764'
+      fontSize: '0.75rem',
+      fontWeight: '700',
+      lineHeight: '1rem',
+      letterSpacing: '0.023rem',
+      color: 'primary.main'
     }}>
       Shopping Cart
     </Typography>,
@@ -34,13 +34,13 @@ export default function Nav() {
       key="2"
       color="inherit"
       href="/material-ui/getting-started/installation/"
-      onClick={handleClick}  style={{
-      fontSize:'12px',
-      fontWeight:'500',
-      lineHeight:'16px',
-      letterSpacing:'0.36px',
-      color:'#42474D'
-    }}
+      onClick={handleClick} style={{
+        fontSize: '0.75rem',
+      fontWeight: '500',
+      lineHeight: '1rem',
+      letterSpacing: '0.023rem',
+        color: 'text.primary'
+      }}
     >
       Delivery & Details
     </Link>,
@@ -50,28 +50,28 @@ export default function Nav() {
       color="inherit"
       href="/material-ui/getting-started/installation/"
       onClick={handleClick} style={{
-      fontSize:'12px',
-      fontWeight:'500',
-      lineHeight:'16px',
-      letterSpacing:'0.36px',
-      color:'#42474D'
-    }}
+        fontSize: '0.75rem',
+      fontWeight: '500',
+      lineHeight: '1rem',
+      letterSpacing: '0.023rem',
+        color:'text.primary'
+      }}
     >
       Payment
     </Link>
   ];
   return (
     <>
-      
-        <Stack spacing={2} >
-          <Breadcrumbs
-            separator={<NavigateNextIcon fontSize="small" />}
-            aria-label="breadcrumb" 
-          >
-            {breadcrumbs}
-          </Breadcrumbs>
-        </Stack>
-      
+
+      <Stack spacing={2} >
+        <Breadcrumbs
+          separator={<NavigateNextIcon fontSize="small" />}
+          aria-label="breadcrumb"
+        >
+          {breadcrumbs}
+        </Breadcrumbs>
+      </Stack>
+
 
     </>
   )

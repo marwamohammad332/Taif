@@ -1,6 +1,6 @@
 import React from 'react'
 import Categories from '../Categories'
-import { AppBar, Box, Container, InputBase, Toolbar, Typography, styled, alpha, IconButton, Button, Chip, Tooltip } from '@mui/material'
+import { AppBar, Box, Container, InputBase, Toolbar, Typography, styled, alpha, IconButton, Button, Chip, Tooltip, Alert, CircularProgress } from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search';
 import Badge from '@mui/material/Badge';
 import AccountCircle from '@mui/icons-material/AccountCircle';
@@ -10,6 +10,7 @@ import { useThemeStore } from '../../store/themeStore';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
+import useCart from '../../hooks/useCart';
 
 const Search = styled('div')(({ theme }) => ({
 
@@ -54,10 +55,18 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 
 export default function Navbar() {
   
+  const {data,isPending,isError} = useCart();
+  
 const token =useAuthStore ((state)=>state.token);
 const logout =useAuthStore ((state)=>state.logout);
 const toggleMode = useThemeStore ((state)=>state.toggleMode);
 const mode = useThemeStore((state)=>state.mode);
+ if (isPending){
+         return <CircularProgress />
+      }
+      if(isError){
+          return<Alert severity='error'>Failed to load cart items</Alert>
+      }
   return (
  
     <AppBar position="sticky" sx={{ width: '100%', 
@@ -136,10 +145,8 @@ const mode = useThemeStore((state)=>state.mode);
             
             <IconButton
               size="large"
-              aria-label="show 17 new notifications"
-              
             >
-              <Badge badgeContent={17} color="error"  component={Link} to={'/Cart'}>
+              <Badge badgeContent={data.items.reduce((sum, item) => sum + item.count, 0)} color="error"  component={Link} to={'/Cart'}>
                 <ShoppingBagOutlinedIcon sx={{
               color:'primary.main'
             }} />

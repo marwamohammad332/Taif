@@ -9,7 +9,7 @@ import PhoneIphoneOutlinedIcon from '@mui/icons-material/PhoneIphoneOutlined';
 export default function ProfileForm({data }) {
 
     return (
-         <Paper sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
+         <Paper sx={{ p:  { xs: 2, md: 4 }, display: 'flex', flexDirection: 'column', gap: 3 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                     <Box sx={{ bgcolor: 'secondary.dark', px: 1.2, py: 1.2, borderRadius: 1000, display: 'flex', alignItems: 'center' }}>
@@ -45,21 +45,23 @@ export default function ProfileForm({data }) {
                                 readOnly: true,
                                 startAdornment: (
                                     <InputAdornment position='start'>
-                                        <PersonOutlinedIcon sx={{ fontSize: '14px' }} />
+                                        <PersonOutlinedIcon sx={{ fontSize: '0.875rem' }} />
                                     </InputAdornment>
                                 ),
                             },
                         }}
                         sx={{
                             '& .MuiOutlinedInput-root': {
-                                backgroundColor: 'secondary.main', borderRadius: '8px', p: '12px', fontSize: '14px',
+                                backgroundColor: 'secondary.main', borderRadius: 2, p: '0.875rem', fontSize: '0.75rem',
                                 '& fieldset': { border: 'none' },
                             },
                         }}
                     />
                 </FormControl>
 
-                <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
+                <Box sx={{ display: 'grid',gridTemplateColumns:{
+                    xs:'1fr',sm:'1fr 1fr'
+                } ,gap:2}}>
                     <FormControl fullWidth sx={{ mt: 3, flex: 1, minWidth: 220 }}>
                         <InputLabel shrink htmlFor="email">
                             Email Address
@@ -75,14 +77,14 @@ export default function ProfileForm({data }) {
                                     readOnly: true,
                                     startAdornment: (
                                         <InputAdornment position='start'>
-                                            <MailOutlinedIcon sx={{ fontSize: '14px' }} />
+                                            <MailOutlinedIcon sx={{ fontSize: '0.875rem' }} />
                                         </InputAdornment>
                                     ),
                                 },
                             }}
                             sx={{
                                 '& .MuiOutlinedInput-root': {
-                                    backgroundColor: 'secondary.main', borderRadius: '8px', p: '12px', fontSize: '14px',
+                                    backgroundColor: 'secondary.main', borderRadius: 2, p: '0.875rem', fontSize: '0.75rem',
                                     '& fieldset': { border: 'none' },
                                 },
                             }}
@@ -104,14 +106,14 @@ export default function ProfileForm({data }) {
                                     readOnly: true,
                                     startAdornment: (
                                         <InputAdornment position='start'>
-                                            <PhoneIphoneOutlinedIcon sx={{ fontSize: '14px' }} />
+                                            <PhoneIphoneOutlinedIcon sx={{ fontSize: '0.875rem' }} />
                                         </InputAdornment>
                                     ),
                                 },
                             }}
                             sx={{
                                 '& .MuiOutlinedInput-root': {
-                                    backgroundColor: 'secondary.main', borderRadius: '8px', p: '12px', fontSize: '14px',
+                                    backgroundColor: 'secondary.main', borderRadius: 2, p: '0.875rem', fontSize: '0.75rem',
                                     '& fieldset': { border: 'none' },
                                 },
                             }}
@@ -127,7 +129,7 @@ export default function ProfileForm({data }) {
                 <Typography variant='body2'>
                     Select how dispatchers and courier drivers should contact you regarding packages.
                 </Typography>
-                <Box sx={{ display: 'flex', gap: 2 }}>
+                <Box sx={{ display: 'flex',flexWrap:'wrap', gap: 2 }}>
                     <FormControlLabel
                         sx={{ alignItems: 'flex-start', p: 2, bgcolor: 'secondary.main', borderRadius: 3 }}
                         control={<Checkbox defaultChecked />}

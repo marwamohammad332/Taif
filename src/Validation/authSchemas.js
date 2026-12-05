@@ -83,3 +83,16 @@ export const checkoutSchema = yup.object({
   street: yup.string().required('Street address is required'),
 
 });
+export const changePasswordSchema = yup.object({
+  currentPassword: yup.string().required('Current password is required'),
+  newPassword: yup.string()
+    .required('Password is required')
+    .min(8, 'At least 8 characters')
+    .matches(/[A-Z]/, 'Add an uppercase letter')
+    .matches(/\d/, 'Add a number')
+    .matches(/[^A-Za-z0-9]/, 'Add a symbol')
+    .notOneOf([yup.ref('currentPassword')], 'New password must differ from the current one'),
+  confirmNewPassword: yup.string()
+    .oneOf([yup.ref('newPassword')], 'Passwords do not match')
+    .required('Please confirm the new password'),
+});

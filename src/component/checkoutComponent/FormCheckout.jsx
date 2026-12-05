@@ -35,10 +35,10 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
         sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <Paper sx={{ p: 4 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography variant='h4' sx={{ bgcolor: 'secondary.dark', px: 2, py: 0.5, borderRadius: 90 }}>
+            <Typography variant='h7' sx={{display:'flex',alignItems:'center', bgcolor: 'secondary.dark', px: 1.5,py:0.8, borderRadius: 90 }}>
               1
             </Typography>
-            <Typography variant='h3'>
+            <Typography variant='h5'>
               Contact Information
             </Typography>
           </Box >
@@ -53,7 +53,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                 helperText={errors.email?.message}
                 sx={{
                   '& .MuiOutlinedInput-root': {
-                    backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                    backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                     '& fieldset': {
                       border: 'none',
                     }
@@ -72,9 +72,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                   sx={{
                     width: 170,
                     height: 48,
-                    backgroundColor: 'secondary.main',
-                    borderRadius: 1,
-                    fontSize: '14px',
+                    backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                     '& fieldset': { border: 'none' },
                   }}
                 >
@@ -96,7 +94,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                     '& .MuiOutlinedInput-root': {
                       backgroundColor: 'secondary.main',
                       borderRadius: 1,
-                      fontSize: '14px',
+                      fontSize: '0.875rem',
                       '& fieldset': { border: 'none' },
                     },
                   }}
@@ -107,10 +105,10 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
         </Paper>
         <Paper sx={{ p: 4 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography variant='h4' sx={{ bgcolor: 'secondary.dark', px: 2, py: 0.5, borderRadius: 90 }}>
+            <Typography variant='h7' sx={{ bgcolor: 'secondary.dark',px: 1.5,py:0.8, borderRadius: 90 }}>
               2
             </Typography>
-            <Typography variant='h3'>
+            <Typography variant='h5'>
               Shipping & Delivery Address
             </Typography>
           </Box >
@@ -122,7 +120,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
               <TextField id={`fullName`} fullWidth placeholder='Leila Khalil' variant='outlined' size='small'
                 sx={{
                   '& .MuiOutlinedInput-root': {
-                    backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                    backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                     '& fieldset': {
                       border: 'none',
                     }
@@ -139,7 +137,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                 <TextField id={`City`} fullWidth placeholder='Ramallah ' variant='outlined' size='small'
                   sx={{
                     '& .MuiOutlinedInput-root': {
-                      backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                      backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                       '& fieldset': {
                         border: 'none',
                       }
@@ -155,7 +153,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                 <TextField id={`Neighborhood`} fullWidth placeholder=' Al-Masyoun' variant='outlined' size='small'
                   sx={{
                     '& .MuiOutlinedInput-root': {
-                      backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                      backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                       '& fieldset': {
                         border: 'none',
                       }
@@ -173,7 +171,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                 <TextField id={`Street`} fullWidth placeholder='Al-Kindi Street, Near Ramallah Cultural Palace ' variant='outlined' size='small'
                   sx={{
                     '& .MuiOutlinedInput-root': {
-                      backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                      backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                       '& fieldset': {
                         border: 'none',
                       }
@@ -189,7 +187,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                 <TextField id={`Building`} fullWidth placeholder='Al-Safwa Bldg' variant='outlined' size='small'
                   sx={{
                     '& .MuiOutlinedInput-root': {
-                      backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                      backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                       '& fieldset': {
                         border: 'none',
                       }
@@ -204,7 +202,7 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
               <TextField id={`Instructions`} multiline rows={4} fullWidth placeholder='e.g., Ring buzzer twice or leave with ground floor reception if unavailable.' variant='outlined' size='small'
                 sx={{
                   '& .MuiOutlinedInput-root': {
-                    backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
+                     backgroundColor: 'secondary.main', borderRadius: 1, p: 1.5, fontSize: '0.875rem',
                     '& fieldset': {
                       border: 'none',
                     }

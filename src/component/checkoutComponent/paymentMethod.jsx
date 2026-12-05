@@ -10,10 +10,10 @@ export default function PaymentMethod({paymentMethod, setPaymentMethod}) {
   return (
     <Paper sx={{ p: 4 }}>
           <FormLabel component="legend" id={`${id}-label`} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography variant='h4' sx={{ bgcolor: 'secondary.dark', px: 2, py: 0.5, borderRadius: 90 }}>
+            <Typography variant='h7' sx={{ bgcolor: 'secondary.dark', px: 1.5,py:0.8, borderRadius: 90 }}>
               4
             </Typography>
-            <Typography variant='h3'>
+            <Typography variant='h5'>
               Payment Method Choice
             </Typography>
           </FormLabel >
@@ -24,7 +24,7 @@ export default function PaymentMethod({paymentMethod, setPaymentMethod}) {
               sx={{
                 cursor: 'pointer', p: 2, borderRadius: 3,
                 display: 'flex', alignItems: 'center', gap: 1.5,
-                bgcolor: paymentMethod === 'visa' ? 'secondary.main' : '#fff',
+                bgcolor: paymentMethod === 'visa' ? 'secondary.darker' : 'secondary.main',
                 border: '2px solid',
                 borderColor: paymentMethod === 'visa' ? 'primary.main' : 'divider',
               }}
@@ -44,7 +44,7 @@ export default function PaymentMethod({paymentMethod, setPaymentMethod}) {
               sx={{
                 cursor: 'pointer', p: 2, borderRadius: 3,
                 display: 'flex', alignItems: 'center', gap: 1.5,
-                bgcolor: paymentMethod === 'cash' ? 'secondary.main' : '#fff',
+                bgcolor: paymentMethod === 'cash' ? 'secondary.darker' : 'secondary.main',
                 border: '2px solid',
                 borderColor: paymentMethod === 'cash' ? 'primary.main' : 'divider',
               }}

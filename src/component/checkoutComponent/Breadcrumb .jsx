@@ -10,21 +10,21 @@ function handleClick(event) {
 export default function Breadcrumb() {
     const breadcrumbs = [
         <Link underline="hover" key="1" color="inherit" href="/" onClick={handleClick} style={{
-            fontSize: '12px',
+            fontSize: '0.75rem',
             fontWeight: '500',
-            lineHeight: '16px',
-            letterSpacing: '0.36px',
-            color: '#42474D'
+            lineHeight: '1rem',
+            letterSpacing: '0.023rem',
+            color: 'text.primary'
         }}>
             Shopping Cart
         </Link>,
 
         <Typography key="3" sx={{ color: 'text.primary' }} style={{
-            fontSize: '12px',
+            fontSize: '0.75rem',
             fontWeight: '700',
-            lineHeight: '16px',
-            letterSpacing: '0.36px',
-            color: '#264764'
+            lineHeight: '1rem',
+            letterSpacing: '0.023rem',
+            color: 'primary.main'
         }}>
             Checkout
         </Typography>,
@@ -34,11 +34,11 @@ export default function Breadcrumb() {
             color="inherit"
             href="/material-ui/getting-started/installation/"
             onClick={handleClick} style={{
-                fontSize: '12px',
+                fontSize: '0.75rem',
                 fontWeight: '500',
-                lineHeight: '16px',
-                letterSpacing: '0.36px',
-                color: '#42474D'
+                lineHeight: '1rem',
+                letterSpacing: '0.023rem',
+                color: 'text.primary'
             }}
         >
             Order Confirmation
@@ -55,13 +55,14 @@ export default function Breadcrumb() {
                         {breadcrumbs}
                     </Breadcrumbs>
                 </Stack>
-                <Box sx={{display:'flex',alignItems:'center',gap:1,
-                    py:0.8, px:2,backgroundColor:'secondary.main',color:'success.main',
-                    borderRadius:'9999px'
+                <Box sx={{
+                    display: 'flex', alignItems: 'center', gap: 1,
+                    py: 0.8, px: 2, backgroundColor: 'secondary.main', color: 'success.main',
+                    borderRadius: 90
                 }}>
                     <VerifiedUserOutlinedIcon fontSize='0.85rem' />
                     <Typography variant='body2' sx={{
-                        letterSpacing:'0.023rem', fontWeight:'500'
+                        letterSpacing: '0.023rem', fontWeight: '500'
                     }}>
                         Bilingual Support · Encrypted Checkout
                     </Typography>

@@ -13,7 +13,7 @@ export default function useUpdateCartItem() {
   return useMutation({
     mutationFn:updateCartItem,
     onSuccess:()=>{
-        queryClient.invalidateQueries({ queryKey:['cart',language]})
+        queryClient.invalidateQueries({ queryKey:['Cart',language]})
     }
   })
 }

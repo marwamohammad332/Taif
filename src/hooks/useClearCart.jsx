@@ -12,7 +12,7 @@ export default function useClearCart() {
   return  useMutation({
       mutationFn:clearCart,
       onSuccess:()=>{
-          queryClient.invalidateQueries({ queryKey:['cart']})
+          queryClient.invalidateQueries({ queryKey:['Cart']})
       }
     })
 }

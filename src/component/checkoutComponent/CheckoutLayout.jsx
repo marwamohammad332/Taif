@@ -44,19 +44,20 @@ export default function CheckoutLayout() {
       <Box sx={{
         display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' }, gap: 3, alignItems: 'start',
       }}>
-        <FormCheckout paymentMethod={paymentMethod} setPaymentMethod={setPaymentMethod} zone={zone} setZone={setZone} onSubmit={handelPlaceOrder} />
+        <FormCheckout paymentMethod={paymentMethod} setPaymentMethod={setPaymentMethod} zone={zone} 
+        setZone={setZone} onSubmit={handelPlaceOrder} />
         <Paper sx={{
-          p: 4, display: 'flex', flexDirection: 'column', gap: 2, position: { xs: 'static', md: 'sticky' },
+          p: 4, display: 'flex', flexDirection: 'column', gap: 3, position: { xs: 'static', md: 'sticky' },
           top: 150
         }}>
           <Box sx={{
             display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'space-between',
             mb: 2
           }}>
-            <Typography variant='h4'>
+            <Typography variant='h5'>
               Order Summary
             </Typography>
-            <Typography sx={{
+            <Typography variant='body2' sx={{
               borderRadius: 90, bgcolor: 'secondary.dark', color: 'primary.main',
               py: 0.5, px: 1.25
             }}>
@@ -66,7 +67,7 @@ export default function CheckoutLayout() {
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {data.items.map((item) => (
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
-                <Typography variant='h5' sx={{
+                <Typography variant='h7' sx={{
                   flex: 2, fontWeight: 500
                 }}>
                   {item.productName}
@@ -78,7 +79,7 @@ export default function CheckoutLayout() {
               </Box>
             ))}
           </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <Box sx={{mt:1, display: 'flex', flexDirection: 'column', gap: 1 }}>
             <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
               <Typography variant='body2' sx={{
                 flex: 2
@@ -96,7 +97,7 @@ export default function CheckoutLayout() {
                 Delivery Fee
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ width: 90, textAlign: 'right', fontWeight: '600' }}>
-                ₪ {zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70}</Typography>
+                ₪{zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70}</Typography>
             </Box>
             <Box sx={{
               display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between', p: 2,
@@ -110,8 +111,8 @@ export default function CheckoutLayout() {
                   Includes taxes & duties
                 </Typography>
               </Box>
-              <Typography variant='h3'>
-                {data.cartTotal + (zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70)}
+              <Typography sx={{color:'primary.main'}} variant='h3'>
+                ₪{data.cartTotal + (zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70)}
               </Typography>
             </Box>
           </Box>
@@ -126,9 +127,9 @@ export default function CheckoutLayout() {
               borderRadius: 90
 
             }}>
-              <LockOutlinedIcon />
-              <span>
-                Place Order ·
+              <LockOutlinedIcon fontSize='small' />
+              <span style={{fontSize:'0.875rem'}}>
+                Place Order · ₪{data.cartTotal + (zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70)}
               </span>
             </Button>
             <Typography variant='body2' sx={{ px: 1.1 }}>

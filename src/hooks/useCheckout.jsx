@@ -13,7 +13,7 @@ export default function useCheckout() {
   return  useMutation({
         mutationFn:checkout,
         onSuccess:()=>{
-            queryClient.invalidateQueries({ queryKey:['cart']})
+            queryClient.invalidateQueries({ queryKey:['Cart']})
         }
       })
 }

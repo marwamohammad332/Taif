@@ -39,6 +39,7 @@ const lightPalette = {
         main: '#B34045',
         dark: '#291715',
         light: '#FEDAD7',
+        clear:'#573F3D',
         hover: '#b45358'
     },
     success: {
@@ -91,6 +92,7 @@ const darkPalette = {
         main: '#E0686D',
         light: '#3A1F20',     // خلفية حمراء غامقة بدل الوردي الفاتح
         dark: '#B34045',
+        clear:'#D4B5B2',
         hover: '#E98388',
     },
     error: {
@@ -106,7 +108,6 @@ const darkPalette = {
     },
     text: {
         primary: '#D5DFEB',
-        secondary: '#A0B2C6',
         dark: '#F2F6FA',
     }
 };

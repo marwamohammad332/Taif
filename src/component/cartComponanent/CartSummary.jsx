@@ -11,8 +11,9 @@ export default function CartSummary({total}) {
         display:'flex',
         flexDirection:'column',
         gap:3,
-        borderRadius:3, position: { xs: 'static', md: 'sticky' },
-          top: 150,
+        borderRadius:3,
+        position: { xs: 'static', md: 'sticky' },
+        top: 150,
     }}>
         <Box sx={{
         display:'flex',
@@ -35,8 +36,8 @@ export default function CartSummary({total}) {
             Subtotal
         </Typography>
         <Typography variant='body2' sx={{
-            fontWeight:'500',
-            color:'#0E1D29'
+            fontWeight:'600',
+            color:'text.dark'
         }}>
             ${total?.toFixed(2)}
         </Typography>
@@ -46,14 +47,14 @@ export default function CartSummary({total}) {
     <Button component={Link} to='/Checkout' fullWidth sx={{
         display:'flex',
         alignItems:'center',
-        gap:1,
+        gap:0.5,
         py:2,
-        background:'#264764',
-        color:'#ffffff',
-        borderRadius:'9999px'
+        bgcolor:'primary.main',
+        color:'primary.contrastText',
+        borderRadius:90
         
     }}>
-        <LockOutlinedIcon />
+        <LockOutlinedIcon fontSize='small' />
         <span>
             Proceed to Checkout
         </span>

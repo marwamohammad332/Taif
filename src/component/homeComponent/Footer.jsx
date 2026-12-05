@@ -47,20 +47,18 @@ export default function Footer() {
                 textDecoration: 'none',
                 color: 'tertiary.main'
               }}>
-                <Typography variant='h6' sx={{
+                <Typography variant='h5' sx={{
                   fontWeight: '500',
-                  fontSize: '28px',
-                  lineHeight: '36px',
                   color: 'primary.main'
                 }}>
                   {t("footer.taif")}
                 </Typography>
                 <Typography style={{
                   color: "tertiary.main",
-                  fontSize: '11px',
+                  fontSize: '0.65rem',
                   fontWeight: '500',
-                  lineHeight: '14px',
-                  letterSpacing: '0.33px'
+                  lineHeight: '0.875rem',
+                  letterSpacing: '0.021rem'
                 }}>
                   {t("footer.tagline")}
                 </Typography>
@@ -71,26 +69,26 @@ export default function Footer() {
               <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
                 <Tooltip title={t("footer.facebookTooltip")}>
                   <IconButton component='a' href='https://www.facebook.com/share/1MXpt7xazx/?mibextid=wwXIfr' target='_blank' aria-label='Facebook'
-                    sx={{ borderRadius: '99999', bgcolor: 'secondary.dark' }}>
+                    sx={{ borderRadius: 90, bgcolor: 'secondary.dark' }}>
                     <FacebookOutlinedIcon />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title={t("footer.instagramTooltip")}>
                   <IconButton component='a' href='https://www.instagram.com/cordandknot332?cnvx=ZzVua21vcm1vYTh2' target='_blank' aria-label='Instagram'
-                    sx={{ borderRadius: '99999', bgcolor: 'secondary.dark' }}>
+                    sx={{ borderRadius: 90, bgcolor: 'secondary.dark' }}>
                     <InstagramIcon />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title={t("footer.emailTooltip")}>
                   <IconButton component='a' href='mailto:marwamohammad332@gmail.com' target='_blank' aria-label='Email'
-                    sx={{ borderRadius: '99999', bgcolor: 'secondary.dark' }}>
+                    sx={{ borderRadius: 90, bgcolor: 'secondary.dark' }}>
                     <EmailOutlinedIcon />
                   </IconButton>
                 </Tooltip>
               </Stack>
             </Box>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <Typography variant='h5' sx={{
+              <Typography variant='h7' sx={{
                 color: 'text.dark', letterSpacing: '0.009rem'
               }}>
                 {t("footer.quickLinks")}
@@ -111,13 +109,13 @@ export default function Footer() {
               </Stack>
             </Box>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <Typography variant='h5' sx={{
+              <Typography variant='h7' sx={{
                 color: 'text.dark', letterSpacing: '0.009rem'
               }}>
                 {t("footer.contactDelivery")}
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+                <Box sx={{ display: 'grid', gridTemplateColumns: {sm:'1fr', md:'1fr 1fr'}, gap: 2 }}>
                   <Box sx={{
                     borderRadius: 3, px: 2, py: 3, bgcolor: 'secondary.dark'
                   }}>
@@ -130,7 +128,7 @@ export default function Footer() {
                          {t("footer.whatsapp")}: +972 59-000-0000
                         </Typography>
                       </Box>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                      <Box sx={{ display: 'flex',flexWrap:'wrap', alignItems: 'center', gap: 0.5 }}>
                         <CallOutlinedIcon />
                         <Typography variant='body2'>
                           {t("footer.support")}: +972 2-000-0000
@@ -169,7 +167,7 @@ export default function Footer() {
                   </Box>
                 </Box>
                 <Box sx={{
-                  display: 'flex', alignItems: 'center', gap: 1,
+                  display: 'flex',flexWrap:'wrap', alignItems: 'center', gap: 1,
                   borderRadius: 3, p: 2, bgcolor: 'secondary.dark'
 
                 }}>
@@ -187,7 +185,7 @@ export default function Footer() {
           </Box>
           <Divider sx={{mt:5}} />
           
-            <Typography variant='body1' sx={{py:3}}>
+            <Typography variant='body2' sx={{py:3}}>
               {t("footer.copyright")}
             </Typography>
           

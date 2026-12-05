@@ -15,7 +15,7 @@ export default function useCart() {
     };
    
   return useQuery({
-    queryKey:['cart',language],
+    queryKey:['Cart',language],
     queryFn:getCart,
     enabled:!!token,
     staleTime: 0,

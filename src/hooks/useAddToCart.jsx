@@ -16,7 +16,7 @@ export default function useAddToCart() {
   return useMutation ({
     mutationFn:addToCart,
     onSuccess:()=>{
-      queryClient.invalidateQueries({ queryKey:['cart']})
+      queryClient.invalidateQueries({ queryKey:['Cart']})
     }
     
   })

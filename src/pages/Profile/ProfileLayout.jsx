@@ -17,36 +17,49 @@ function getInitials(name = '') {
     if (parts.length === 1) return parts[0][0].toUpperCase();
     return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
-
+const StyledBadge = styled(Badge)(({ theme }) => ({
+    '& .MuiBadge-badge': {
+        backgroundColor: '#44b700',
+        color: '#44b700',
+        boxShadow: `0 0 0 2px ${theme.palette.background.paper}`,
+        '&::after': {
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            borderRadius: '50%',
+            animation: 'ripple 1.2s infinite ease-in-out',
+            border: '1px solid currentColor',
+            content: '""',
+        },
+    },
+    '@keyframes ripple': {
+        '0%': {
+            transform: 'scale(.8)',
+            opacity: 1,
+        },
+        '100%': {
+            transform: 'scale(2.4)',
+            opacity: 0,
+        },
+    },
+}));
+const navItemSx = {
+  display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
+   flexShrink: 0,
+   whiteSpace: 'nowrap',
+  '&:hover': { bgcolor: 'secondary.main', color: 'primary.dark' },
+  '&.active': {
+    bgcolor: 'secondary.dark', color: 'primary.main',
+    '&::before': {
+      content: '""', position: 'absolute', insetInlineStart: 0,
+      top: '20%', bottom: '20%', width: 5, borderRadius: 99, bgcolor: 'primary.main',
+    },
+  },
+};
 export default function ProfileLayout() {
-    const StyledBadge = styled(Badge)(({ theme }) => ({
-        '& .MuiBadge-badge': {
-            backgroundColor: '#44b700',
-            color: '#44b700',
-            boxShadow: `0 0 0 2px ${theme.palette.background.paper}`,
-            '&::after': {
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                borderRadius: '50%',
-                animation: 'ripple 1.2s infinite ease-in-out',
-                border: '1px solid currentColor',
-                content: '""',
-            },
-        },
-        '@keyframes ripple': {
-            '0%': {
-                transform: 'scale(.8)',
-                opacity: 1,
-            },
-            '100%': {
-                transform: 'scale(2.4)',
-                opacity: 0,
-            },
-        },
-    }));
+
     const logout = useAuthStore((state) => state.logout);
     const navigate = useNavigate();
     const token = useAuthStore((state) => state.token);
@@ -65,12 +78,12 @@ export default function ProfileLayout() {
         <Container sx={{ pb: 10 }}>
             <ProfileNav />
             <Box
-                sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 2fr' }, gap: 3, alignItems: 'start' }}>
+                sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0,1fr) minmax(0, 2fr)' }, gap: 3, alignItems: 'start' }}>
                 <Box sx={{
                     display: 'flex', flexDirection: 'column', gap: 2, position: { xs: 'static', md: 'sticky' },
-                    top: 150
+                    top: 150 ,minWidth: 0,
                 }}>
-                    <Paper sx={{ p: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
+                    <Paper sx={{ p:  { xs: 2, md: 3 }, display: 'flex', alignItems: 'center',justifyContent:'center', flexWrap: 'wrap', gap: 2 }}>
                         <StyledBadge
                             overlap="circular"
                             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
@@ -91,48 +104,22 @@ export default function ProfileLayout() {
                         </StyledBadge>
 
                         <Box>
-                            <Typography sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }} variant='h5' sx={{ fontSize: '1.375rem' }}>
-                                {data.fullName}  <VerifiedOutlinedIcon sx={{color:'success.main'}} fontSize='small' />
+                            <Typography sx={{ fontSize: '1.375rem', fontWeight: '600',textAlign:'center' }} >
+                                {data.fullName} <VerifiedOutlinedIcon sx={{ color: 'success.main' }} fontSize='small' />
                             </Typography>
 
-                            <Typography variant='body2'>
+                            <Typography sx={{textAlign:'center'}} variant='body2'>
                                 {data.email}
                             </Typography>
-                            <Typography sx={{ mt: 0.5 }} variant='body2'>
+                            <Typography sx={{ mt: 0.5, textAlign:'center' }} variant='body2'>
                                 Verified Member
                             </Typography>
                         </Box>
 
                     </Paper>
-                    <Paper sx={{ p: 1 }}>
-                        <List sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
-                            <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
-                                '&:hover': {
-                                    bgcolor: 'secondary.main',
-                                    color: 'primary.dark',
-                                    '& .MuiListItemIcon-root': {
-                                        color: 'primary.dark',
-                                    },
-                                },
-                                '&.active': {
-                                    bgcolor: 'secondary.dark',
-                                    color: 'primary.main',
-                                    '& .MuiListItemIcon-root': {
-                                        color: 'primary.main',
-                                    },
-                                    '&::before': {
-                                        content: '""',
-                                        position: 'absolute',
-                                        insetInlineStart: 0,
-                                        top: '20%',
-                                        bottom: '20%',
-                                        width: 5,
-                                        borderRadius: 99,
-                                        bgcolor: 'primary.main',
-                                    },
-                                },
-                            }} component={NavLink} to='/Profile' end >
+                    <Paper sx={{ p: 1,  minWidth: 0 }}>
+                        <List sx={{ p: 1, display: 'flex',  gap: 1 ,flexDirection: { xs: 'row', md: 'column' },overflowX: { xs: 'auto', md: 'visible' }, }}>
+                            <ListItemButton sx={navItemSx} component={NavLink} to='/Profile' end >
                                 <BadgeOutlinedIcon fontSize='small' />
                                 <ListItemText primary="Account Info" slotProps={{
                                     primary: {
@@ -140,70 +127,21 @@ export default function ProfileLayout() {
                                     },
                                 }} />
                             </ListItemButton>
-                            <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
-                                '&:hover': {
-                                    bgcolor: 'secondary.main',
-                                    color: 'primary.dark',
-                                    '& .MuiListItemIcon-root': {
-                                        color: 'primary.dark',
-                                    },
-                                }, '&.active': {
-                                    bgcolor: 'secondary.dark',
-                                    color: 'primary.main',
-                                    '& .MuiListItemIcon-root': {
-                                        color: 'primary.main',
-                                    },
-                                    '&::before': {
-                                        content: '""',
-                                        position: 'absolute',
-                                        insetInlineStart: 0,
-                                        top: '20%',
-                                        bottom: '20%',
-                                        width: 5,
-                                        borderRadius: 99,
-                                        bgcolor: 'primary.main',
-                                    },
-                                },
-                            }} component={NavLink} to='/Profile/Orders'>
+                            <ListItemButton sx={navItemSx} component={NavLink} to='/Profile/Orders'>
                                 <LocalShippingOutlinedIcon fontSize='small' />
                                 <ListItemText primary="My Orders" slotProps={{
                                     primary: {
                                         sx: { fontSize: '0.875rem' },
                                     },
                                 }} />
-                                <Typography variant='body2' sx={{px:1,py:0.2,bgcolor:'secondary.darker',color:'primary',borderRadius:90,
-                                    letterSpacing:'0.021rem',fontWeight:'500'
+                                <Typography variant='body2' sx={{
+                                    px: 1, py: 0.2, bgcolor: 'secondary.darker', color: 'primary', borderRadius: 90,
+                                    letterSpacing: '0.021rem', fontWeight: '500',whiteSpace: 'nowrap', flexShrink: 0,
                                 }}>
                                     {data.orders.length} active
                                 </Typography>
                             </ListItemButton>
-                            <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
-                                '&:hover': {
-                                    bgcolor: 'secondary.main',
-                                    color: 'primary.dark',
-                                    '& .MuiListItemIcon-root': {
-                                        color: 'primary.dark',
-                                    },
-                                }, '&.active': {
-                                    bgcolor: 'secondary.dark',
-                                    color: 'primary.main',
-                                    '& .MuiListItemIcon-root': {
-                                        color: 'primary.main',
-                                    },
-                                    '&::before': {
-                                        content: '""',
-                                        position: 'absolute',
-                                        insetInlineStart: 0,
-                                        top: '20%',
-                                        bottom: '20%',
-                                        width: 5,
-                                        borderRadius: 99,
-                                        bgcolor: 'primary.main',
-                                    },
-                                },
-                            }} component={NavLink} to='/Profile/WishList'>
+                            <ListItemButton sx={navItemSx} component={NavLink} to='/Profile/WishList'>
                                 <FavoriteBorderOutlinedIcon fontSize='small' />
                                 <ListItemText primary="Wishlist" slotProps={{
                                     primary: {
@@ -211,7 +149,7 @@ export default function ProfileLayout() {
                                     },
                                 }} />
                             </ListItemButton>
-                            <Divider sx={{ my: 2 }} />
+                            <Divider sx={{ my: 2, display: { xs: 'none', md: 'block' }}} />
                             <ListItemButton sx={{
                                 display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2, '&:hover': {
                                     bgcolor: 'secondary.light',

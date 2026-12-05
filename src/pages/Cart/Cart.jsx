@@ -9,10 +9,9 @@ export default function Cart() {
   return (
     <>
     <Container sx={{
-      py:'32px',
       display:'flex',
       flexDirection:'column',
-      gap:'24px'
+      gap:3,py:4
     }}> 
     <Nav />
     <HeaderBar />

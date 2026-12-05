@@ -54,7 +54,7 @@ export default function ProfileNav() {
     ];
     return (
         <>
-            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', py:3 }}>
+            <Box sx={{ display: 'flex',flexWrap:'wrap',gap:2, alignItems: 'center', justifyContent: 'space-between', py:3 }}>
                 <Stack spacing={2} >
                     <Breadcrumbs
                         separator={<NavigateNextIcon fontSize="small" />}

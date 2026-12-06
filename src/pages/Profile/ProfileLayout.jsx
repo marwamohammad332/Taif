@@ -46,17 +46,21 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
     },
 }));
 const navItemSx = {
-  display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2,
-   flexShrink: 0,
-   whiteSpace: 'nowrap',
-  '&:hover': { bgcolor: 'secondary.main', color: 'primary.dark' },
-  '&.active': {
-    bgcolor: 'secondary.dark', color: 'primary.main',
-    '&::before': {
-      content: '""', position: 'absolute', insetInlineStart: 0,
-      top: '20%', bottom: '20%', width: 5, borderRadius: 99, bgcolor: 'primary.main',
+    display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 2 }, borderRadius: { xs: 99, md: 2 },
+    width: { xs: 'auto', md: '100%' },
+    '& .MuiSvgIcon-root': { display: { xs: 'none', md: 'block' } },
+    flexShrink: 0,
+    flexGrow: { xs: 0, md: 1 },
+    whiteSpace: 'nowrap',
+    '&:hover': { bgcolor: 'secondary.main', color: 'primary.dark' },
+    '&.active': {
+        bgcolor: 'secondary.dark', color: 'primary.main',
+        '&::before': {
+            display: { xs: 'none', md: 'block' },
+            content: '""', position: 'absolute', insetInlineStart: 0,
+            top: '20%', bottom: '20%', width: 5, borderRadius: 99, bgcolor: 'primary.main',
+        },
     },
-  },
 };
 export default function ProfileLayout() {
 
@@ -81,9 +85,9 @@ export default function ProfileLayout() {
                 sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0,1fr) minmax(0, 2fr)' }, gap: 3, alignItems: 'start' }}>
                 <Box sx={{
                     display: 'flex', flexDirection: 'column', gap: 2, position: { xs: 'static', md: 'sticky' },
-                    top: 150 ,minWidth: 0,
+                    top: 150, minWidth: 0,
                 }}>
-                    <Paper sx={{ p:  { xs: 2, md: 3 }, display: 'flex', alignItems: 'center',justifyContent:'center', flexWrap: 'wrap', gap: 2 }}>
+                    <Paper sx={{ p: { xs: 2, md: 3 }, display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 2 }}>
                         <StyledBadge
                             overlap="circular"
                             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
@@ -104,24 +108,27 @@ export default function ProfileLayout() {
                         </StyledBadge>
 
                         <Box>
-                            <Typography sx={{ fontSize: '1.375rem', fontWeight: '600',textAlign:'center' }} >
+                            <Typography sx={{ fontSize: '1.375rem', fontWeight: '600', textAlign: 'center' }} >
                                 {data.fullName} <VerifiedOutlinedIcon sx={{ color: 'success.main' }} fontSize='small' />
                             </Typography>
 
-                            <Typography sx={{textAlign:'center'}} variant='body2'>
+                            <Typography sx={{ textAlign: 'center' }} variant='body2'>
                                 {data.email}
                             </Typography>
-                            <Typography sx={{ mt: 0.5, textAlign:'center' }} variant='body2'>
+                            <Typography sx={{ mt: 0.5, textAlign: 'center' }} variant='body2'>
                                 Verified Member
                             </Typography>
                         </Box>
 
                     </Paper>
-                    <Paper sx={{ p: 1,  minWidth: 0 }}>
-                        <List sx={{ p: 1, display: 'flex',  gap: 1 ,flexDirection: { xs: 'row', md: 'column' },overflowX: { xs: 'auto', md: 'visible' }, }}>
+                    <Paper sx={{ p: 1, minWidth: 0 }}>
+                        <List sx={{
+                            p: 1, display: 'flex', gap: 1, flexDirection: { xs: 'row', md: 'column' },
+                            overflowX: { xs: 'auto', md: 'visible' },
+                        }}>
                             <ListItemButton sx={navItemSx} component={NavLink} to='/Profile' end >
                                 <BadgeOutlinedIcon fontSize='small' />
-                                <ListItemText primary="Account Info" slotProps={{
+                                <ListItemText primary="Account Info" sx={{ m: 0 }} slotProps={{
                                     primary: {
                                         sx: { fontSize: '0.875rem' },
                                     },
@@ -135,10 +142,10 @@ export default function ProfileLayout() {
                                     },
                                 }} />
                                 <Typography variant='body2' sx={{
-                                    px: 1, py: 0.2, bgcolor: 'secondary.darker', color: 'primary', borderRadius: 90,
-                                    letterSpacing: '0.021rem', fontWeight: '500',whiteSpace: 'nowrap', flexShrink: 0,
+                                    px: 1, py: 0.2, bgcolor: {xs:'none',md:'secondary.darker'}, color: 'primary', borderRadius: 90,
+                                    letterSpacing: '0.021rem', fontWeight: '500', whiteSpace: 'nowrap', flexShrink: 0,
                                 }}>
-                                    {data.orders.length} active
+                                    {data.orders.length} <Box component="span" sx={{ display: { xs: 'none', md: 'inline' } }}> active</Box>
                                 </Typography>
                             </ListItemButton>
                             <ListItemButton sx={navItemSx} component={NavLink} to='/Profile/WishList'>
@@ -149,15 +156,10 @@ export default function ProfileLayout() {
                                     },
                                 }} />
                             </ListItemButton>
-                            <Divider sx={{ my: 2, display: { xs: 'none', md: 'block' }}} />
+                            <Divider sx={{ my: 2, display: { xs: 'none', md: 'block' } }} />
                             <ListItemButton sx={{
-                                display: 'flex', alignItems: 'center', gap: 2, borderRadius: 2, '&:hover': {
-                                    bgcolor: 'secondary.light',
-                                    color: 'primary.dark',
-                                    '& .MuiListItemIcon-root': {
-                                        color: 'primary.dark',
-                                    },
-                                }
+                                ...navItemSx, color: 'warning.main',
+                                 '&:hover': { bgcolor: 'warning.light' },
                             }} onClick={handleLogout}>
                                 <LogoutOutlinedIcon fontSize='small' />
                                 <ListItemText primary="Logout" slotProps={{

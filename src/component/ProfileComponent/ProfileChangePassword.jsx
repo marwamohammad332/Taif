@@ -1,12 +1,14 @@
-import { Box, FormControl, InputAdornment, InputLabel, Paper, TextField, Typography } from '@mui/material'
+import { Box, Button, FormControl, InputAdornment, InputLabel, Paper, TextField, Typography } from '@mui/material'
 import React from 'react'
 import LockResetOutlinedIcon from '@mui/icons-material/LockResetOutlined';
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import HttpsOutlinedIcon from '@mui/icons-material/HttpsOutlined';
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
+import { useNavigate } from 'react-router';
 
 export default function ProfileChangePassword({ form }) {
     const { register, formState: { errors } } = form;
+    const navigate = useNavigate();
     return (
         <>
             <Paper sx={{ p: { xs: 2, md: 4 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -26,12 +28,14 @@ export default function ProfileChangePassword({ form }) {
                         </Typography>
                     </Box>
                 </Box>
-                <Box sx={{width:'100%', mt: 1, display: 'grid',gridTemplateColumns:{
-                    xs:'minmax(0, 1fr)',
-                    md:'repeat(3, minmax(0, 1fr))'
-                } 
-                ,gap:2, alignItems: 'flex-start'}}>
-                    <FormControl  sx={{ mt: 3 ,flex:1 }}>
+                <Box sx={{
+                    width: '100%', mt: 1, display: 'grid', gridTemplateColumns: {
+                        xs: 'minmax(0, 1fr)',
+                        md: 'repeat(3, minmax(0, 1fr))'
+                    }
+                    , gap: 2, alignItems: 'flex-start'
+                }}>
+                    <FormControl sx={{ mt: 3, flex: 1 }}>
                         <InputLabel shrink htmlFor="currentPassword">
                             Current Password
                         </InputLabel>
@@ -43,8 +47,8 @@ export default function ProfileChangePassword({ form }) {
                             variant='outlined'
                             size='small'
                             {...register('currentPassword')}
-                            error={!!errors.currentPassword} 
-                            helperText={errors.currentPassword?.message} 
+                            error={!!errors.currentPassword}
+                            helperText={errors.currentPassword?.message}
                             slotProps={{
                                 input: {
                                     startAdornment: (
@@ -62,7 +66,7 @@ export default function ProfileChangePassword({ form }) {
                             }}
                         />
                     </FormControl>
-                    <FormControl sx={{ mt: 3,flex:1 }}>
+                    <FormControl sx={{ mt: 3, flex: 1 }}>
                         <InputLabel shrink htmlFor="newPassword">
                             New Password
                         </InputLabel>
@@ -74,7 +78,7 @@ export default function ProfileChangePassword({ form }) {
                             variant='outlined'
                             size='small'
                             {...register('newPassword')}
-                             error={!!errors.newPassword} 
+                            error={!!errors.newPassword}
                             helperText={errors.newPassword?.message}
                             slotProps={{
                                 input: {
@@ -93,7 +97,7 @@ export default function ProfileChangePassword({ form }) {
                             }}
                         />
                     </FormControl>
-                    <FormControl sx={{ mt: 3,flex:1  }}>
+                    <FormControl sx={{ mt: 3, flex: 1 }}>
                         <InputLabel shrink htmlFor="confirmNewPassword">
                             Confirm New Password
                         </InputLabel>
@@ -124,6 +128,18 @@ export default function ProfileChangePassword({ form }) {
                             }}
                         />
                     </FormControl>
+                </Box>
+                <Box sx={{
+                    bgcolor: 'secondary.main', p: 2, borderRadius: 3, display: 'flex',
+                    justifyContent: 'flex-end',
+                }}>
+                    <Button
+                        type="button"
+                        onClick={() => navigate('/ResetPassword')} variant="text" size="small"
+                        sx={{ textTransform: 'none' }}
+                    >
+                        Forgot Password?
+                    </Button>
                 </Box>
             </Paper>
         </>

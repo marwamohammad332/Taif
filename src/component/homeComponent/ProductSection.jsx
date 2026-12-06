@@ -1,7 +1,6 @@
 import { Box, Button, Container, Typography } from '@mui/material'
 import Products from '../Products/Products';
 import StarsOutlinedIcon from '@mui/icons-material/StarsOutlined';
-import React from 'react'
 
 export default function ProductSection() {
     return (

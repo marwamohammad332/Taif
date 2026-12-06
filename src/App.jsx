@@ -15,7 +15,7 @@ import { CssBaseline, ThemeProvider } from '@mui/material'
 import { useThemeStore } from './store/themeStore.js'
 import { useLanguageStore } from './store/languageStore.js'
 import i18n from './i18n.js'
-import { Toaster, toast } from 'sonner';
+import { Toaster } from 'sonner';
 
 
 

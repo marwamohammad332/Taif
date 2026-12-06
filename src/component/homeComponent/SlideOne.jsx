@@ -1,8 +1,9 @@
 import React from 'react'
-import Familypc from '../../imges/Familypc.webp'
+import Familypc from '../../assets/imges/Familypc.webp';
 import LocalOfferOutlinedIcon from '@mui/icons-material/LocalOfferOutlined';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Typography } from '@mui/material';
+import { Link } from 'react-router';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
 
@@ -14,36 +15,42 @@ export default function SlideOne() {
     const angle = isRtl ? 270 : 90;
     return (
         <>
-            <Box sx={{
-                height: 500,
+            <Box dir={isRtl ? 'rtl' : 'ltr'} sx={{
+                minHeight: { xs: 380, sm: 440, md: 500 },
                 display: 'flex',
                 alignItems: 'center',
-                px: 8,
+                px: { xs: 3, sm: 5, md: 8 },
                 color: 'white.main',
-                borderRadius: '24px',
-                backgroundImage: `linear-gradient(${angle}deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 80%), url(${Familypc})`,
+                borderRadius: 3,
+                backgroundImage: {
+                    xs: `linear-gradient(${angle}deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 100%), url(${Familypc})`,
+                    md: `linear-gradient(${angle}deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 80%), url(${Familypc})`
+                },
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                py: '24px'
+                px: { xs: 3, sm: 5, md: 8 },
+                pt: 3,
+                pb: { xs: 7, md: 3 },
             }}>
                 <Box sx={{
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '12px'
+                    gap: { xs: 1, md: 1.5 },
+                    minWidth: 0,
                 }}>
                     <Box sx={{
                         width: 'fit-content',
                         display: 'flex',
-                        gap: '6px',
+                        gap: 0.8,
                         alignItems: 'center',
-                        px: '12px',
-                        py: '4px',
-                        borderRadius: '9999px',
+                        px: 1.5,
+                        py: 0.5,
+                        borderRadius: 90,
                         border: '1px solid #ffffff33',
                         backgroundColor: "white.dark"
                     }}>
                         <LocalOfferOutlinedIcon sx={{
-                            fontSize: '0.75rem'
+                            fontSize: { xs: '0.6875rem', md: '0.875rem' }
                         }} />
                         <Typography variant='body2' sx={{
                             letterSpacing: '0.075rem'
@@ -52,30 +59,35 @@ export default function SlideOne() {
                         </Typography>
                     </Box>
                     <Typography variant="h2" sx={{
-                        maxWidth: '360px',
+                        maxWidth: { xs: '100%', md: '360px' },
+                        fontSize: { xs: '1.75rem', sm: '2.25rem', md: '3.75rem' },
+                        lineHeight: 1.15,
                         letterSpacing: '-1.2px',
                         fontWeight: '700'
                     }}>
                         {t("slideOne.title")}
                     </Typography>
                     <Typography variant='body1' sx={{
-                        maxWidth: '385px',
+                        maxWidth: { xs: '100%', md: '385px' },
+                        fontSize: { xs: '0.875rem', md: '1rem' },
                         letterSpacing: '0.21px',
+                        lineHeight: 1.15,
                         color: 'white.light',
                     }}>
                         {t("slideOne.description")}
                     </Typography>
                     <Button variant="contained" sx={{
-                        mt: 3,
+                        mt: { xs: 1.5, md: 3 },
+                        fontSize: { xs: '0.75rem', md: '0.875rem' },
                         width: 'fit-content',
                         backgroundColor: 'white.main',
                         color: 'primary.darker',
-                        py: '12px',
-                        px: '24px',
-                        borderRadius: '12px',
+                        py: { xs: 1, md: 1.5 },
+                        px: { xs: 2, md: 3 },
+                        borderRadius: 3,
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '8px',
+                        gap: 1,
                         '&:hover': { backgroundColor: 'white.hover' },
                         transition: 'transform 0.5s',
                     }}>

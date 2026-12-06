@@ -1,14 +1,10 @@
-import React from 'react'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+
 import { Navigation, Pagination, Scrollbar, Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import women from '../../imges/women.webp'
-import { Box, Button, Typography } from '@mui/material';
 import SlideOne from "./SlideOne";
 import SlideTwo from './SlideTwo';
 import SlideThree from './SlideThree';
 import SlideFour from './SlideFour';
-import { useLanguageStore } from '../../store/languageStore';
 
 
 export default function SwiperHero() {

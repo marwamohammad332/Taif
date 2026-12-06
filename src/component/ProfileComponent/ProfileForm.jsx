@@ -25,7 +25,7 @@ export default function ProfileForm({data }) {
                     </Box>
                 </Box>
                 <Typography variant='body2' sx={{ py: 0.5, px: 1, bgcolor: 'success.light', color: 'success.main', borderRadius: 90 }}>
-                    Step 1 of 2
+                    Step 1 of 3
                 </Typography>
             </Box>
 
@@ -129,9 +129,12 @@ export default function ProfileForm({data }) {
                 <Typography variant='body2'>
                     Select how dispatchers and courier drivers should contact you regarding packages.
                 </Typography>
-                <Box sx={{ display: 'flex',flexWrap:'wrap', gap: 2 }}>
+                <Box sx={{ display: 'grid',gridTemplateColumns:{
+                    xs:'minmax(0,1fr)'
+                    , md:'repeat(3, 1fr)'
+                }, gap: 2 }}>
                     <FormControlLabel
-                        sx={{ alignItems: 'flex-start', p: 2, bgcolor: 'secondary.main', borderRadius: 3 }}
+                        sx={{ alignItems: 'flex-start', p:{xs:1,lg:2}, bgcolor: 'secondary.main', borderRadius: 3 }}
                         control={<Checkbox defaultChecked />}
                         label={
                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, mt: 1 }}>
@@ -141,7 +144,7 @@ export default function ProfileForm({data }) {
                         }
                     />
                     <FormControlLabel
-                        sx={{ alignItems: 'flex-start', p: 2, bgcolor: 'secondary.main', borderRadius: 3 }}
+                        sx={{ alignItems: 'flex-start', p:{xs:1,lg:2}, bgcolor: 'secondary.main', borderRadius: 3 }}
                         control={<Checkbox />}
                         label={
                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, mt: 1 }}>
@@ -151,7 +154,7 @@ export default function ProfileForm({data }) {
                         }
                     />
                     <FormControlLabel
-                        sx={{ alignItems: 'flex-start', p: 2, bgcolor: 'secondary.main', borderRadius: 3 }}
+                        sx={{ alignItems: 'flex-start', p:{xs:1,lg:2}, bgcolor: 'secondary.main', borderRadius: 3 }}
                         control={<Checkbox />}
                         label={
                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, mt: 1 }}>

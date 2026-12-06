@@ -1,13 +1,13 @@
 import { Box, Typography } from '@mui/material'
 import { Link } from 'react-router'
-import Clothes from '../imges/Categories/Clothes.webp'
-import accessories from '../imges/Categories/accessories.webp'
-import BeautyProducts from '../imges/Categories/BeautyProducts.webp'
-import Cat9 from '../imges/Categories/Cat9.png'
-import electronics from '../imges/Categories/electronics.webp'
-import HomeAppli from '../imges/Categories/HomeAppli.webp'
-import Mobiles from '../imges/Categories/Mobiles.webp'
-import Shoes from '../imges/Categories/Shoes.webp'
+import Clothes from '../assets/imges/Categories/Clothes.webp'
+import accessories from '../assets/imges/Categories/accessories.webp'
+import BeautyProducts from '../assets/imges/Categories/BeautyProducts.webp'
+import Cat9 from '../assets/imges/Categories/Cat9.png'
+import electronics from '../assets/imges/Categories/electronics.webp'
+import HomeAppli from '../assets/imges/Categories/HomeAppli.webp'
+import Mobiles from '../assets/imges/Categories/Mobiles.webp'
+import Shoes from '../assets/imges/Categories/Shoes.webp'
 
 const images = {
   6: Clothes,

@@ -21,7 +21,8 @@ const lightPalette = {
     },
     tertiary: {
         main: '#42474D',
-        dark: '#18232c'
+        dark: '#18232c',
+        light:'#73777E'
     },
     navBackground: {
         main: '#F7F9FFED'
@@ -75,6 +76,7 @@ const darkPalette = {
     tertiary: {
         main: '#8FA3B8',
         dark: '#0B141C',
+        light:'#acafb2'
     },
     navBackground: {
         main: '#141E27',
@@ -117,6 +119,10 @@ export const getTheme = (mode,direction) => {
         palette: mode === 'light' ? lightPalette : darkPalette,
         typography: {
             fontFamily:direction== "rtl"? 'Cairo Variable':'Roboto',
+            h1: {
+                fontSize: '3.5rem',
+                lineHeight: '3.5rem',
+            },
             h2: {
                 fontSize: '3rem',
                 lineHeight: '3rem',

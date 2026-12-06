@@ -1,95 +1,103 @@
 import React from 'react'
-import babyoverall from '../../imges/babyoverall.webp'
-import bodyWash from '../../imges/bodyWash.webp'
-import manshirt from '../../imges/manshirt.webp'
+import babyoverall from '../../assets/imges/babyoverall.webp'
+import bodyWash from '../../assets/imges/bodyWash.webp'
+import manshirt from '../../assets/imges/manshirt.webp'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Typography } from '@mui/material';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
+
+const cardImageBaseSx = {
+    position: 'absolute',
+    borderRadius: 3,
+    border: '2px solid #ffffff',
+    objectFit: 'cover',
+    boxShadow: '0 10px 24px rgba(15, 23, 42, 0.08)',
+    transition: 'transform 0.3s ease',
+    width: { xs: 92, sm: 120, md: 150 },
+    height: { xs: 118, sm: 152, md: 190 },
+};
 export default function SlideTwo() {
     const language = useLanguageStore((state) => state.language);
     const { t } = useTranslation();
     const isRtl = language === 'ar';
-    
+
     return (
         <>
-            <Box sx={{
-                height: 500,
+            <Box dir={isRtl ? 'rtl' : 'ltr'} sx={{
+                minHeight: { xs: 380, sm: 440, md: 500 },
                 display: 'grid',
                 gridTemplateColumns: {
                     xs: '1fr',
                     md: 'repeat(2,1fr)'
                 },
-                px: 8,
-                color: 'white',
-                borderRadius: '24px',
-                backgroundImage: `linear-gradient(180deg, #EDF4FF 0%, #E2EFFF 100%)`,
+                alignItems: 'center',
+                gap: { xs: 3, md: 4 },
+                px: { xs: 3, sm: 5, md: 8 },
+                pt: 3,
+                pb: { xs: 7, md: 3 },
+                color: 'white.main',
+                borderRadius: 3,
+                bgcolor: 'secondary.main',
                 backgroundSize: 'cover',
+                overflow: 'hidden',
                 backgroundPosition: 'center',
-                py: '24px',
                 position: 'relative',
 
             }}>
                 <Box sx={{
                     position: 'relative',
-                    width: { xs: '100%', md: '50%' },
-                    height: { xs: 260, md: 'auto' },
-                    mt: { xs: 4, md: 0 },
+                    width: '100%',
+                    minHeight: { xs: 170, sm: 220, md: 320 },
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minWidth: 0,
                 }}>
-                    <Box component={'img'} src={manshirt} alt={t("slideTwo.manShirtAlt")} sx={{
-                        position: 'absolute',
-                        zIndex: 1,
-                        right: { xs: '5%', md: '-170px' },
-                        bottom: { xs: '90px', md: '166.2px' },
-                        borderRadius: '16px',
-                        border: '2px solid #ffffff',
-                        transform: 'rotate(6deg)',
-                        width: { xs: '100px', md: '150px' },
-                        height: { xs: '150px', md: '190px' },
-                        objectFit: 'cover',
-                        transition: 'transform 0.3s ease',
-                        '&:hover': { transform: 'rotate(0deg) scale(1.05)' },
-                    }}></Box>
-                    <Box component={'img'} src={babyoverall} alt={t("slideTwo.babyOverallAlt")} sx={{
-                        position: 'absolute',
-                        zIndex: 2,
-                        right: { xs: '55%', md: '-10px' },
-                        bottom: { xs: '40px', md: '80px' },
-                        borderRadius: '16px',
-                        border: '2px solid #ffffff',
-                        transform:'rotate(-6deg)',
-                        width: { xs: '100px', md: '150px' },
-                        height: { xs: '150px', md: '190px' },
-                        objectFit: 'cover',
-                        transition: 'transform 0.3s ease',
-                        '&:hover': { transform: 'rotate(0deg) scale(1.05)' },
-                    }}></Box>
-                    <Box component={'img'} src={bodyWash} alt={t("slideTwo.bodyWashAlt")}  sx={{
-                        position: 'absolute',
-                        zIndex: 9,
-                        right: { xs: '30%', md: '-100px' },
-                        bottom: { xs: '60px', md: '120px' },
-                        borderRadius: '16px',
-                        border: '2px solid #ffffff',
-                        width: { xs: '100px', md: '150px' },
-                        height: { xs: '150px', md: '190px' },
-                        objectFit: 'cover',
-                        transition: 'transform 0.3s ease',
-                        '&:hover': { transform: 'scale(1.05)' },
-                    }}></Box>
-
+                    <Box sx={{
+                        position: 'relative',
+                        width: { xs: 210, sm: 270, md: 330 },
+                        height: { xs: 165, sm: 210, md: 290 },
+                    }}>
+                        <Box component={'img'} src={manshirt} alt={t("slideTwo.manShirtAlt")}
+                            sx={{
+                                ...cardImageBaseSx,
+                                zIndex: 1,
+                                insetInlineEnd: { xs: 4, sm: 8, md: 12 },//ركزي عليها
+                                top: { xs: 4, sm: 6, md: 10 },
+                                transform: 'rotate(6deg)',
+                                '&:hover': { transform: 'rotate(0deg) scale(1.05)' },
+                            }}></Box>
+                        <Box component={'img'} src={babyoverall} alt={t("slideTwo.babyOverallAlt")} sx={{
+                            ...cardImageBaseSx,
+                            zIndex: 2,
+                            insetInlineStart: { xs: 4, sm: 8, md: 12 },
+                            bottom: { xs: 4, sm: 6, md: 10 },
+                            transform: 'rotate(-6deg)',
+                            '&:hover': { transform: 'rotate(0deg) scale(1.05)' },
+                        }}></Box>
+                        <Box component={'img'} src={bodyWash} alt={t("slideTwo.bodyWashAlt")} sx={{
+                            ...cardImageBaseSx,
+                            zIndex: 2,
+                            insetInlineStart: '50%',
+                            top: '50%',
+                            transform: 'translate(-50%, -50%)',
+                            '&:hover': { transform: 'translate(-50%, -50%) scale(1.05)' },
+                        }}></Box>
+                    </Box>
                 </Box>
                 <Box sx={{
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '12px',
-                    alignItems: 'flex-start',
+                    gap: { xs: 1, md: 1.5 },
+                    alignItems: { xs: 'center', md: 'flex-start' },
+                    textAlign: { xs: 'center', md: isRtl ? 'right' : 'left' },
+                    minWidth: 0,
                     justifyContent: 'center'
                 }}>
-
-
                     <Typography variant='body2' sx={{
                         width: 'fit-content',
+                        letterSpacing: '0.075rem',
                         color: 'warning.main',
 
                     }}>
@@ -97,7 +105,9 @@ export default function SlideTwo() {
                     </Typography>
 
                     <Typography variant="h2" sx={{
-                        maxWidth: '360px',
+                        maxWidth: { xs: '100%', md: '360px' },
+                        fontSize: { xs: '1.75rem', sm: '2.25rem', md: '3.75rem' },
+                        lineHeight: 1.15,
                         letterSpacing: '-1.2px',
                         fontWeight: '700',
                         color: 'primary.darker'
@@ -106,23 +116,26 @@ export default function SlideTwo() {
 
                     </Typography>
                     <Typography variant='body1' sx={{
-                        maxWidth: '385px',
+                        maxWidth: { xs: '100%', md: '385px' },
+                        fontSize: { xs: '0.875rem', md: '1rem' },
+                        lineHeight: 1.15,
                         letterSpacing: '0.21px',
                         color: 'tertiary.main',
                     }}>
-                       {t("slideTwo.description")}
+                        {t("slideTwo.description")}
                     </Typography>
                     <Button variant="contained" sx={{
-                        mt: 3,
+                        mt: { xs: 1.5, md: 3 },
+                        fontSize: { xs: '0.75rem', md: '0.875rem' },
                         width: 'fit-content',
                         backgroundColor: 'warning.main',
                         color: 'white',
-                        py: '12px',
-                        px: '24px',
-                        borderRadius: '16px',
+                       py: { xs: 1, md: 1.5 },
+                       px: { xs: 2, md: 3 },
+                        borderRadius: 3,
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '8px',
+                        gap: 1,
                         '&:hover': { backgroundColor: 'warning.hover' },
                         transition: 'transform 0.5s',
                     }}>

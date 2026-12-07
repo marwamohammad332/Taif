@@ -3,61 +3,76 @@ import React from 'react'
 import DeleteSweepOutlinedIcon from '@mui/icons-material/DeleteSweepOutlined';
 import useClearCart from '../../hooks/useClearCart';
 import useCart from '../../hooks/useCart';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 
 export default function HeaderBar() {
+    const { t } = useTranslation();
     const { mutate: clearCart } = useClearCart();
     const { data, isPending, isError } = useCart();
- 
+
     const handleClearCart = () => {
-        clearCart(), {
+        clearCart(undefined, {
             onSuccess: () => {
-                toast.success('Cart was cleared');
+                toast.success(t('cart.header.cleared'));
             },
             onError: () => {
-                toast.error('Failed to clear cart');
-            }
-        }
+                toast.error(t('cart.header.clearFailed'));
+            },
+        });
+    };
+    if (isPending) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+                <CircularProgress />
+            </Box>
+        );
     }
- if (isPending){
-         return <CircularProgress />
-      }
-      if(isError){
-          return<Alert severity='error'>Failed to load cart items</Alert>
-      }
+    if (isError) {
+        return <Alert severity="error">{t('cart.layout.failedToLoad')}</Alert>;
+    }
+    const itemsCount = data.items.reduce((sum, item) => sum + item.count, 0);
+
     return (
         <>
             <Box sx={{
-                display: 'flex',flexWrap:'wrap',gap:2,
+                display: 'flex',
+                flexWrap: 'wrap',
                 alignItems: 'center',
-                justifyContent: 'space-between'
+                justifyContent: 'space-between',
+                gap: { xs: 1, sm: 2 },
+                mb: 2,
             }}>
                 <Box sx={{
-                    display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'space-between',
-                    mb: 2
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    gap: { xs: 1, sm: 2 },
+                    minWidth: 0,
                 }}>
-                    <Typography variant='h3' sx={{
-
-                    }}>
-                        Your Shopping Cart
+                    <Typography variant='h3'sx={{ fontSize: { xs: '1.5rem', sm: '2rem', md: '2.5rem' } }} >
+                        {t('cart.header.title')}
                     </Typography>
                     <Typography variant='body2' sx={{
-                        borderRadius: 90, bgcolor: 'success.light', color: 'success.main',
-                        py: 0.5, px: 1.25
+                        borderRadius: 90,
+                        bgcolor: 'success.light',
+                        color: 'success.main',
+                        py: 0.5,
+                        px: 1.25,
                     }}>
-                        {data.items.reduce((sum, item) => sum + item.count, 0)} Items
+                        {itemsCount} {itemsCount === 1 ? t('cart.header.item') : t('cart.header.items')}
                     </Typography>
                 </Box>
                 <Box>
-                    <Button onClick={handleClearCart} sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 0.5,
-                        color: 'warning.clear'
-                    }}>
-                        <DeleteSweepOutlinedIcon />
-                        <span>
-                            Clear cart
-                        </span>
+                    <Button onClick={handleClearCart} startIcon={<DeleteSweepOutlinedIcon />} sx={{
+                    color: 'warning.clear',
+                    width: { xs: '100%', sm: 'auto' },
+                    justifyContent: { xs: 'flex-start', sm: 'center' },
+                }}>
+
+                        <Typography variant='body2'>
+                            {t('cart.header.clearCart')}
+                        </Typography>
 
                     </Button>
                 </Box>

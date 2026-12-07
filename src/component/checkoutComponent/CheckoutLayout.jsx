@@ -1,167 +1,230 @@
 import { Alert, Box, Button, CircularProgress, Divider, Paper, Typography } from '@mui/material'
 import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 import FormCheckout from './FormCheckout'
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
-import useCart from '../../hooks/useCart';
-import PublishedWithChangesOutlinedIcon from '@mui/icons-material/PublishedWithChangesOutlined';
-import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
-import { Link, useNavigate } from 'react-router';
-import useCheckout from '../../hooks/useCheckout';
-import { toast } from 'sonner';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
+import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined'
+import PublishedWithChangesOutlinedIcon from '@mui/icons-material/PublishedWithChangesOutlined'
+import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined'
+import useCart from '../../hooks/useCart'
+import useCheckout from '../../hooks/useCheckout'
+
+const DELIVERY_FEES = { westbank: 20, jerusalem: 30, israel48: 70 }
+const iconSx = { fontSize: '1rem' }
 
 export default function CheckoutLayout() {
-  const { data, isPending, isError } = useCart();
-  const [paymentMethod, setPaymentMethod] = useState("cash")
-  const [zone, setZone] = useState('westbank');
-  const navigate = useNavigate();
-  console.log(paymentMethod);
-  const { mutate: checkout, isPending: isPlacingOrder } = useCheckout();
+  const { t } = useTranslation()
+  const { data, isPending, isError } = useCart()
+  const [paymentMethod, setPaymentMethod] = useState('cash')
+  const [zone, setZone] = useState('westbank')
+  const navigate = useNavigate()
+  const { mutate: checkout, isPending: isPlacingOrder } = useCheckout()
+
   const handelPlaceOrder = () => {
     checkout(paymentMethod, {
       onSuccess: (data) => {
-        if (paymentMethod == "visa") {
-          window.location.href = data.url;
-          return;
+        if (paymentMethod === 'visa') {
+          window.location.href = data.url
+          return
         }
-        toast.success("order placed successfully")
-        navigate('/OrderConfermation');
+        toast.success(t('checkout.summary.orderSuccess'))
+        navigate('/OrderConfermation')
       },
-      onError: (error) => {
-        console.log(error);
-      }
+      onError: () => {
+        toast.error(t('checkout.summary.orderFailed'))
+      },
     })
   }
 
   if (isPending) {
-    return <CircularProgress />
+    return (
+      <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+        <CircularProgress />
+      </Box>
+    )
   }
   if (isError) {
-    return <Alert severity='error'>Failed to load cart items</Alert>
+    return <Alert severity="error">{t('cart.layout.failedToLoad')}</Alert>
   }
+
+  const itemsCount = data.items.reduce((sum, item) => sum + item.count, 0)
+  const deliveryFee = DELIVERY_FEES[zone] ?? DELIVERY_FEES.israel48
+  const total = data.cartTotal + deliveryFee
+
   return (
-    <>
-      <Box sx={{
-        display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' }, gap: 3, alignItems: 'start',
-      }}>
-        <FormCheckout paymentMethod={paymentMethod} setPaymentMethod={setPaymentMethod} zone={zone} 
-        setZone={setZone} onSubmit={handelPlaceOrder} />
-        <Paper sx={{
-          p: 4, display: 'flex', flexDirection: 'column', gap: 3, position: { xs: 'static', md: 'sticky' },
-          top: 150
-        }}>
-          <Box sx={{
-            display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'space-between',
-            mb: 2
-          }}>
-            <Typography variant='h5'>
-              Order Summary
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' },
+        gap: 3,
+        alignItems: 'start',
+      }}
+    >
+      <FormCheckout
+        paymentMethod={paymentMethod}
+        setPaymentMethod={setPaymentMethod}
+        zone={zone}
+        setZone={setZone}
+        onSubmit={handelPlaceOrder}
+      />
+
+      <Paper
+        sx={{
+          p: { xs: 2, sm: 3, md: 4 },
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 3,
+          position: { xs: 'static', md: 'sticky' },
+          top: 150,
+          minWidth: 0,
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: 2,
+            justifyContent: 'space-between',
+            mb: 2,
+          }}
+        >
+          <Typography variant="h5">{t('checkout.summary.title')}</Typography>
+          <Typography
+            variant="body2"
+            sx={{
+              borderRadius: 90,
+              bgcolor: 'secondary.dark',
+              color: 'primary.main',
+              py: 0.5,
+              px: 1.25,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {itemsCount}{' '}
+            {itemsCount === 1 ? t('checkout.summary.item') : t('checkout.summary.items')}
+          </Typography>
+        </Box>
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          {data.items.map((item) => (
+            <Box
+              key={item.productId}
+              sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}
+            >
+              <Typography variant="body1" sx={{ flex: 2, fontWeight: 500, minWidth: 0 }}>
+                {item.productName}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ flex: 1, whiteSpace: 'nowrap' }}>
+                x {item.count}
+              </Typography>
+              <Typography
+                variant="body2"
+                sx={{ minWidth: 70, textAlign: 'end', fontWeight: 600, whiteSpace: 'nowrap' }}
+              >
+                ₪{item.totalPrice}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+
+        <Box sx={{ mt: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
+            <Typography variant="body2" sx={{ flex: 2 }}>
+              {t('checkout.summary.subtotal')}
             </Typography>
-            <Typography variant='body2' sx={{
-              borderRadius: 90, bgcolor: 'secondary.dark', color: 'primary.main',
-              py: 0.5, px: 1.25
-            }}>
-              {data.items.reduce((sum, item) => sum + item.count, 0)} Items
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ minWidth: 70, textAlign: 'end', fontWeight: 600 }}
+            >
+              ₪{data.cartTotal.toFixed(2)}
             </Typography>
           </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {data.items.map((item) => (
-              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
-                <Typography variant='h7' sx={{
-                  flex: 2, fontWeight: 500
-                }}>
-                  {item.productName}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>X {item.count}</Typography>
-                <Typography variant='body2' sx={{ mt: 0.5, width: 90, textAlign: 'right', fontWeight: '600' }}>
-                  ₪{item.totalPrice}
-                </Typography>
-              </Box>
-            ))}
+
+          <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
+            <Typography variant="body2" sx={{ flex: 2 }}>
+              {t('checkout.summary.deliveryFee')}
+            </Typography>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ minWidth: 70, textAlign: 'end', fontWeight: 600 }}
+            >
+              ₪{deliveryFee}
+            </Typography>
           </Box>
-          <Box sx={{mt:1, display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant='body2' sx={{
-                flex: 2
-              }}>
-                Subtotal
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ width: 90, textAlign: 'right', fontWeight: '600' }}>
-                ₪{data?.cartTotal.toFixed(2)}
-              </Typography>
-            </Box>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant='body2' sx={{
-                flex: 2
-              }}>
-                Delivery Fee
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ width: 90, textAlign: 'right', fontWeight: '600' }}>
-                ₪{zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70}</Typography>
-            </Box>
-            <Box sx={{
-              display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between', p: 2,
-              bgcolor: 'secondary.main', borderRadius: 3
-            }}>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-                <Typography variant='body2' sx={{ fontWeight: '700' }}>
-                  Total Amount
-                </Typography>
-                <Typography variant='body2'>
-                  Includes taxes & duties
-                </Typography>
-              </Box>
-              <Typography sx={{color:'primary.main'}} variant='h3'>
-                ₪{data.cartTotal + (zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70)}
-              </Typography>
-            </Box>
-          </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <Button type='submit' form='checkoutForm' disabled={isPlacingOrder} fullWidth sx={{
+
+          <Box
+            sx={{
               display: 'flex',
+              flexWrap: 'wrap',
+              gap: 2,
               alignItems: 'center',
-              gap: 1,
+              justifyContent: 'space-between',
+              p: 2,
+              bgcolor: 'secondary.main',
+              borderRadius: 3,
+            }}
+          >
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                {t('checkout.summary.totalAmount')}
+              </Typography>
+              <Typography variant="body2">{t('checkout.summary.includesTaxes')}</Typography>
+            </Box>
+            <Typography
+              sx={{ color: 'primary.main', fontSize: { xs: '1.75rem', md: '2.25rem' } }}
+              variant="h3"
+            >
+              ₪{total}
+            </Typography>
+          </Box>
+        </Box>
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <Button
+            type="submit"
+            form="checkoutForm"
+            disabled={isPlacingOrder}
+            fullWidth
+            startIcon={<LockOutlinedIcon fontSize="small" />}
+            sx={{
               py: 2,
               background: '#264764',
               color: '#ffffff',
-              borderRadius: 90
+              borderRadius: 90,
+              fontSize: '0.875rem',
+            }}
+          >
+            {t('checkout.summary.placeOrder')} · ₪{total}
+          </Button>
+          <Typography variant="body2" sx={{ px: 1.1 }}>
+            {t('checkout.summary.terms')}
+          </Typography>
+        </Box>
 
-            }}>
-              <LockOutlinedIcon fontSize='small' />
-              <span style={{fontSize:'0.875rem'}}>
-                Place Order · ₪{data.cartTotal + (zone === 'westbank' ? 20 : zone === 'jerusalem' ? 30 : 70)}
-              </span>
-            </Button>
-            <Typography variant='body2' sx={{ px: 1.1 }}>
-              By placing your order, you agree to TAIF Terms & Family
-              Return Policy.
+        <Divider />
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: { xs: 0, md: 3 } }}>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <VerifiedUserOutlinedIcon sx={iconSx} />
+            <Typography variant="body2">{t('checkout.summary.encrypted')}</Typography>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <PublishedWithChangesOutlinedIcon sx={iconSx} />
+            <Typography variant="body2">{t('checkout.summary.returns')}</Typography>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <SupportAgentOutlinedIcon sx={iconSx} />
+            <Typography variant="body2">
+              {t('checkout.summary.whatsapp')} <bdi>+972 59-000-0000</bdi>
             </Typography>
           </Box>
-          <Divider />
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: 3 }}>
-            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-              <VerifiedUserOutlinedIcon fontSize='0.85rem' />
-              <Typography variant='body2'>
-                256-bit Bank Grade Encrypted Checkout
-              </Typography>
-            </Box>
-            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-              <PublishedWithChangesOutlinedIcon fontSize='0.85rem' />
-              <Typography variant='body2'>
-                14-day Hassle-Free Local Returns & Exchanges
-              </Typography>
-            </Box>
-            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-              <SupportAgentOutlinedIcon fontSize='0.85rem' />
-              <Typography variant='body2'>
-                Direct WhatsApp Concierge: +972 59-000-0000
-              </Typography>
-            </Box>
-          </Box>
-        </Paper>
-      </Box>
-    </>
-
-
+        </Box>
+      </Paper>
+    </Box>
   )
 }

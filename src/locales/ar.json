@@ -262,5 +262,69 @@
         "totalPaid": "الإجمالي المدفوع (شامل التوصيل):",
         "status": "الحالة: {{status}}"
       }
+    },
+    "cart": {
+      "layout": {
+        "failedToLoad": "تعذر تحميل عناصر السلة",
+        "empty": "سلتك فارغة",
+        "productDetails": "تفاصيل المنتج",
+        "unitPrice": "سعر الوحدة",
+        "quantity": "الكمية",
+        "subtotal": "المجموع الفرعي",
+        "deliveryTitle": "مناطق ومواعيد التوصيل",
+        "deliveryDescription": "توصيل محلي موثوق مباشرة إلى باب منزلك في القدس، رام الله، نابلس، الخليل، بيت لحم، ومناطق الـ 48.",
+        "dispatchTime": "شحن خلال 24 - 48 ساعة",
+        "freeShipping": "توصيل مجاني للطلبات بقيمة ₪600 فأكثر"
+      },
+      "item": {
+        "removedSuccess": "تم حذف المنتج من السلة",
+        "removedError": "تعذر حذف المنتج من السلة",
+        "increaseQuantity": "زيادة الكمية",
+        "decreaseQuantity": "تقليل الكمية",
+        "removeItem": "حذف المنتج"
+      },
+      "summary": {
+        "title": "ملخص الطلب",
+        "secured": "حماية طيف",
+        "subtotal": "المجموع الفرعي",
+        "checkout": "إتمام الشراء"
+      },
+      "header": {
+        "title": "سلة التسوق",
+        "item": "عنصر",
+        "items": "عناصر",
+        "clearCart": "إفراغ السلة",
+        "cleared": "تم إفراغ السلة",
+        "clearFailed": "فشل إفراغ السلة"
+      },
+      "nav": {
+        "home": "الرئيسية",
+        "shoppingCart": "سلة التسوق",
+        "payment": "الدفع"
+      }
+    },
+    "checkout": {
+      "breadcrumb": {
+        "cart": "سلة التسوق",
+        "checkout": "إتمام الشراء",
+        "confirmation": "تأكيد الطلب",
+        "secure": "دعم ثنائي اللغة · دفع مشفّر"
+      },
+      "summary": {
+        "title": "ملخص الطلب",
+        "item": "عنصر",
+        "items": "عناصر",
+        "subtotal": "المجموع الفرعي",
+        "deliveryFee": "رسوم التوصيل",
+        "totalAmount": "المبلغ الإجمالي",
+        "includesTaxes": "يشمل الضرائب والرسوم",
+        "placeOrder": "تأكيد الطلب",
+        "terms": "بتأكيدك للطلب، فإنك توافق على شروط TAIF وسياسة الإرجاع العائلية.",
+        "encrypted": "دفع مشفّر بمستوى 256 بت وبأمان بنكي",
+        "returns": "إرجاع وتبديل محلي خلال 14 يوم بدون تعقيد",
+        "whatsapp": "خدمة واتساب المباشرة:",
+        "orderSuccess": "تم تأكيد الطلب بنجاح",
+        "orderFailed": "فشل تأكيد الطلب"
+      }
     }
   }

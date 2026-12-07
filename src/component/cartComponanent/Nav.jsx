@@ -1,78 +1,57 @@
-
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Typography from '@mui/material/Typography';
 import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
+import { Link as RouterLink } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { useLanguageStore } from '../../store/languageStore';
 
-function handleClick(event) {
-  event.preventDefault();
-}
+const itemSx = {
+  fontSize: { xs: '0.6875rem', sm: '0.75rem' },
+  lineHeight: '1rem',
+  letterSpacing: '0.023rem',
+  whiteSpace: 'nowrap',
+};
+
 export default function Nav() {
-  const breadcrumbs = [
-    <Link underline="hover" key="1" color="inherit" href="/" onClick={handleClick} style={{
-      fontSize: '0.75rem',
-      fontWeight: '500',
-      lineHeight: '1rem',
-      letterSpacing: '0.023rem',
-      color: 'text.primary'
-    }}>
-      Home
-    </Link>,
+  const { t } = useTranslation();
+  const language = useLanguageStore((state) => state.language);
+  const isRtl = language === 'ar';
 
-    <Typography key="3" sx={{ color: 'text.primary' }} style={{
-      fontSize: '0.75rem',
-      fontWeight: '700',
-      lineHeight: '1rem',
-      letterSpacing: '0.023rem',
-      color: 'primary.main'
-    }}>
-      Shopping Cart
-    </Typography>,
-    <Link
-      underline="hover"
-      key="2"
-      color="inherit"
-      href="/material-ui/getting-started/installation/"
-      onClick={handleClick} style={{
-        fontSize: '0.75rem',
-      fontWeight: '500',
-      lineHeight: '1rem',
-      letterSpacing: '0.023rem',
-        color: 'text.primary'
-      }}
-    >
-      Delivery & Details
-    </Link>,
-    <Link
-      underline="hover"
-      key="2"
-      color="inherit"
-      href="/material-ui/getting-started/installation/"
-      onClick={handleClick} style={{
-        fontSize: '0.75rem',
-      fontWeight: '500',
-      lineHeight: '1rem',
-      letterSpacing: '0.023rem',
-        color:'text.primary'
-      }}
-    >
-      Payment
-    </Link>
-  ];
   return (
-    <>
+    <Breadcrumbs
+      aria-label="breadcrumb"
+      sx={{
+        '& .MuiBreadcrumbs-separator': {
+          mx: { xs: 0.5, sm: 1 },
+        },
+      }}
+      separator={
+        <NavigateNextIcon
+          sx={{
+            fontSize: { xs: '1rem', sm: '1.25rem' },
+            transform: isRtl ? 'scaleX(-1)' : 'none',
+          }}
+        />
+      }
+    >
+      <Link
+        component={RouterLink}
+        to="/"
+        underline="hover"
+        color="text.primary"
+        sx={{ ...itemSx, fontWeight: 500 }}
+      >
+        {t('cart.nav.home')}
+      </Link>
 
-      <Stack spacing={2} >
-        <Breadcrumbs
-          separator={<NavigateNextIcon fontSize="small" />}
-          aria-label="breadcrumb"
-        >
-          {breadcrumbs}
-        </Breadcrumbs>
-      </Stack>
+      <Typography sx={{ ...itemSx, fontWeight: 700, color: 'primary.main' }}>
+        {t('cart.nav.shoppingCart')}
+      </Typography>
 
-
-    </>
-  )
+      <Typography sx={{ ...itemSx, fontWeight: 500, color: 'text.secondary' }}>
+        {t('cart.nav.payment')}
+      </Typography>
+    </Breadcrumbs>
+  );
 }

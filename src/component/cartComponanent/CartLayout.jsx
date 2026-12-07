@@ -1,110 +1,127 @@
 import React from 'react';
 import useCart from '../../hooks/useCart';
-import { Alert, Box, CircularProgress, Paper, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Paper, Typography , Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from '@mui/material';
 import CartItem from './CartItem';
 import CartSummary from './CartSummary';
 import PinDropOutlinedIcon from '@mui/icons-material/PinDropOutlined';
 import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined';
+import { useTranslation } from 'react-i18next';
 
 export default function CartLayout() {
+  const { t } = useTranslation();
   const { data, isPending, isError } = useCart();
 
-  if (isPending) {
-    return <CircularProgress />;
+ if (isPending) {
+    return (
+      <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+        <CircularProgress />
+      </Box>
+    );
   }
   if (isError) {
-    return <Alert severity="error">Failed to load cart items</Alert>;
+    return <Alert severity="error">{t('cart.layout.failedToLoad')}</Alert>;
   }
-  if (data?.items.length === 0) {
+  if (!data?.items?.length) {
     return (
-      <Box>
-        <Typography>your cart is empty</Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+        <Typography>{t('cart.layout.empty')}</Typography>
       </Box>
     );
   }
 
   return (
-    <Box
+   <Box
       sx={{
         display: 'grid',
-        gridTemplateColumns: {
-          xs: '1fr',
-          md: '2fr 1fr',
-        },
-        gap: 3,
+        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' },
+        gap: { xs: 2, sm: 2.5, md: 3 },
+        alignItems: 'start',
+        width: '100%',
       }}
     >
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-        <Paper sx={{ p: { xs: 1.5, md: 3 } }}>
-          <Box
-            sx={{
-              p: 3,
-              display: { xs: 'none', md: 'flex' },
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <Typography variant="body2" sx={{ flex: 2 }}>
-              PRODUCT DETAILS
-            </Typography>
-            <Typography variant="body2" sx={{ flex: 1, textAlign: 'center' }}>
-              UNIT PRICE
-            </Typography>
-            <Typography variant="body2" sx={{ flex: 1, textAlign: 'center' }}>
-              QUANTITY
-            </Typography>
-            <Typography variant="body2" sx={{ flex: 1, textAlign: 'center' }}>
-              SUBTOTAL
-            </Typography>
-            <Typography variant="body2" sx={{ width: '50px', textAlign: 'center' }} />
-          </Box>
-
-          <Box>
-            {data?.items.map((item) => (
-              <CartItem key={item.productId} item={item} />
-            ))}
-          </Box>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2, md: 3 }, minWidth: 0 }}>
+        <Paper sx={{ p: { xs: 1.5, sm: 2, md: 3 }, borderRadius: 3, overflow: 'hidden' }}>
+          <TableContainer sx={{ width: '100%', overflowX: 'auto' }}>
+            <Table sx={{ minWidth: { xs: 520, sm: 600 } }}>
+              <TableHead>
+                <TableRow>
+                  <TableCell sx={{ width: '40%', whiteSpace: 'nowrap' }}>
+                    {t('cart.layout.productDetails')}
+                  </TableCell>
+                  <TableCell align="center" sx={{ whiteSpace: 'nowrap' }}>
+                    {t('cart.layout.unitPrice')}
+                  </TableCell>
+                  <TableCell align="center" sx={{ whiteSpace: 'nowrap' }}>
+                    {t('cart.layout.quantity')}
+                  </TableCell>
+                  <TableCell align="center" sx={{ whiteSpace: 'nowrap' }}>
+                    {t('cart.layout.subtotal')}
+                  </TableCell>
+                  <TableCell sx={{ width: 50 }} />
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {data.items.map((item) => (
+                  <CartItem key={item.productId} item={item} />
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
         </Paper>
 
         <Paper
           sx={{
-            p: 3,
+            p: { xs: 2, sm: 2.5, md: 3 },
             display: 'flex',
             flexDirection: 'column',
             gap: 1,
+            borderRadius: 3,
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-            <PinDropOutlinedIcon />
-            <Typography variant="h7">Delivery Zones & Timing</Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+            <PinDropOutlinedIcon fontSize="small" />
+            <Typography
+              variant="subtitle1"
+              component="h2"
+              sx={{ fontWeight: 600, fontSize: { xs: '0.95rem', md: '1rem' } }}
+            >
+              {t('cart.layout.deliveryTitle')}
+            </Typography>
           </Box>
-          <Typography variant="body2">
-            Reliable localized courier directly to your doorstep in Jerusalem,
-            Ramallah, Nablus, Hebron, Bethlehem, and 48 regions.
+
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ lineHeight: 1.6, fontSize: { xs: '0.82rem', md: '0.875rem' } }}
+          >
+            {t('cart.layout.deliveryDescription')}
           </Typography>
+
           <Box
             sx={{
-              p: 1.5,
-              mt: 3,
+              p: { xs: 1.25, sm: 1.5 },
+              mt: { xs: 2, md: 3 },
               bgcolor: 'secondary.main',
               borderRadius: 2,
               display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
               flexWrap: 'wrap',
-              alignItems: 'center',
+              alignItems: { xs: 'flex-start', sm: 'center' },
               gap: 1,
               justifyContent: 'space-between',
             }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
               <AccessTimeOutlinedIcon sx={{ fontSize: '1rem' }} />
-              <Typography variant="body2">24 - 48 Hours Dispatch</Typography>
+              <Typography variant="body2">{t('cart.layout.dispatchTime')}</Typography>
             </Box>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              Free ₪600 and more
+              {t('cart.layout.freeShipping')}
             </Typography>
           </Box>
         </Paper>
       </Box>
+
       <CartSummary total={data?.cartTotal} />
     </Box>
   );

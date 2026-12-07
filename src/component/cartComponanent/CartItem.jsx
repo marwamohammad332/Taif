@@ -1,11 +1,13 @@
-import { Box, IconButton, Typography } from '@mui/material';
+import { Box, IconButton, Typography,TableCell, TableRow, } from '@mui/material';
 import React from 'react';
 import useUpdateCartItem from '../../hooks/useUpdateCartItem';
 import useRemoveCartItem from '../../hooks/useRemoveCartItem ';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 export default function CartItem({ item }) {
+  const { t } = useTranslation();
   const { mutate: removeCartItem } = useRemoveCartItem();
   const { mutate: updateCartItem, isPending } = useUpdateCartItem();
 
@@ -19,130 +21,92 @@ export default function CartItem({ item }) {
 
   const handleRemove = () => {
     removeCartItem(item.productId, {
-      onSuccess: () => {
-        toast.success('Item removed from cart');
+     onSuccess: () => {
+        toast.success(t('cart.item.removedSuccess'));
       },
       onError: () => {
-        toast.error('Failed to remove item from cart');
+        toast.error(t('cart.item.removedError'));
       },
     });
   };
 
   return (
-    <Box
-      sx={{
-        p: { xs: 2, md: 3 },
-        display: 'flex',
-        flexDirection: { xs: 'column', md: 'row' },
-        alignItems: { xs: 'stretch', md: 'center' },
-        justifyContent: 'space-between',
-        gap: { xs: 2, md: 1 },
-      }}
-    >
-      <Box
-        sx={{
-          flex: { md: 3 },
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 1,
-        }}
-      >
-        <Box sx={{ flex: { md: 2 } }}>
-          <Typography sx={{ fontWeight: 500 }}>
-            {item.productName}
-          </Typography>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            sx={{ display: { xs: 'block', md: 'none' }, mt: 0.5 }}
-          >
-            ${item.price} each
-          </Typography>
-        </Box>
+    <TableRow hover>
+      <TableCell sx={{ py: { xs: 1.5, md: 3 } }}>
         <Typography
-          sx={{
-            flex: 1,
-            textAlign: 'center',
-            display: { xs: 'none', md: 'block' },
-          }}
+          variant="body1"
+          sx={{ fontWeight: 500, fontSize: { xs: '0.875rem', md: '1rem' } }}
         >
-          ${item.price}
+          {item.productName}
         </Typography>
+      </TableCell>
 
-        <IconButton
-          onClick={handleRemove}
-          sx={{ display: { xs: 'inline-flex', md: 'none' } }}
-          aria-label="remove item"
-        >
-          <DeleteOutlinedIcon />
-        </IconButton>
-      </Box>
+      <TableCell align="center" sx={{ py: { xs: 1.5, md: 3 } }}>
+        <Typography variant="body1">
+          ₪{item.price}
+        </Typography>
+      </TableCell>
 
-      <Box
-        sx={{
-          flex: { md: 2 },
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 1,
-        }}
-      >
+      <TableCell align="center" sx={{ py: { xs: 1.5, md: 3 } }}>
         <Box
           sx={{
-            flex: { md: 1 },
-            justifyContent: 'center',
-            display: 'flex',
-            gap: 1,
+            display: 'inline-flex',
             alignItems: 'center',
-            px: 1,
-            py: '2px',
+            justifyContent: 'center',
+            gap: { xs: 0.5, md: 0.75 },
+            px: { xs: 0.75, md: 1 },
+            py: 0.5,
             bgcolor: 'secondary.main',
-            borderRadius: '9999px',
+            borderRadius: 999,
           }}
         >
           <IconButton
             size="small"
             onClick={handleDecrease}
-            disabled={isPending || item.count === 1}
+            disabled={ item.count <= 1}
+            aria-label={t('cart.item.decreaseQuantity')}
+            sx={{ width: 24, height: 24, fontSize: '0.875rem' }}
           >
             -
           </IconButton>
+
           <Typography
+            variant="body1"
+            component="span"
             sx={{
-              fontSize: '14px',
-              lineHeight: '20px',
-              fontWeight: '500',
-              minWidth: '20px',
+              fontWeight: 600,
+              minWidth: 22,
               textAlign: 'center',
             }}
           >
             {item.count}
           </Typography>
-          <IconButton size="small" onClick={handleIncrease} disabled={isPending}>
+
+          <IconButton
+            size="small"
+            onClick={handleIncrease}
+            aria-label={t('cart.item.increaseQuantity')}
+            sx={{ width: 24, height: 24, fontSize: '0.875rem' }}
+          >
             +
           </IconButton>
         </Box>
+      </TableCell>
 
-        <Typography
-          sx={{
-            flex: { md: 1 },
-            textAlign: { xs: 'right', md: 'center' },
-            fontWeight: { xs: 700, md: 400 },
-          }}
-        >
-          ${item.totalPrice}
+      <TableCell align="center" sx={{ py: { xs: 1.5, md: 3 } }}>
+        <Typography variant="body1" sx={{ fontWeight: 600 }}>
+          ₪{item.totalPrice}
         </Typography>
+      </TableCell>
 
-        
+      <TableCell align="center" sx={{ py: { xs: 1.5, md: 3 } }}>
         <IconButton
           onClick={handleRemove}
-          sx={{ display: { xs: 'none', md: 'inline-flex' } }}
-          aria-label="remove item"
+          aria-label={t('cart.item.removeItem')}
         >
           <DeleteOutlinedIcon />
         </IconButton>
-      </Box>
-    </Box>
+      </TableCell>
+    </TableRow>
   );
 }

@@ -260,5 +260,69 @@
       "totalPaid": "Total Paid (incl. shipping):",
       "status": "Status: {{status}}"
     }
+  },
+  "cart": {
+    "layout": {
+      "failedToLoad": "Failed to load cart items",
+      "empty": "Your cart is empty",
+      "productDetails": "Product Details",
+      "unitPrice": "Unit Price",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "deliveryTitle": "Delivery Zones & Timing",
+      "deliveryDescription": "Reliable localized courier directly to your doorstep in Jerusalem, Ramallah, Nablus, Hebron, Bethlehem, and 48 regions.",
+      "dispatchTime": "24 - 48 Hours Dispatch",
+      "freeShipping": "Free ₪600 and more"
+    },
+    "item": {
+      "removedSuccess": "Item removed from cart",
+      "removedError": "Failed to remove item from cart",
+      "increaseQuantity": "Increase quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "removeItem": "Remove item"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "secured": "TAIF Secured",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to Checkout"
+    },
+    "header": {
+      "title": "Your Shopping Cart",
+      "item": "Item",
+      "items": "Items",
+      "clearCart": "Clear cart",
+      "cleared": "Cart was cleared",
+      "clearFailed": "Failed to clear cart"
+    },
+    "nav": {
+      "home": "Home",
+      "shoppingCart": "Shopping Cart",
+      "payment": "Payment"
+    }
+  },
+  "checkout": {
+    "breadcrumb": {
+      "cart": "Shopping Cart",
+      "checkout": "Checkout",
+      "confirmation": "Order Confirmation",
+      "secure": "Bilingual Support · Encrypted Checkout"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "item": "Item",
+      "items": "Items",
+      "subtotal": "Subtotal",
+      "deliveryFee": "Delivery Fee",
+      "totalAmount": "Total Amount",
+      "includesTaxes": "Includes taxes & duties",
+      "placeOrder": "Place Order",
+      "terms": "By placing your order, you agree to TAIF Terms & Family Return Policy.",
+      "encrypted": "256-bit Bank Grade Encrypted Checkout",
+      "returns": "14-day Hassle-Free Local Returns & Exchanges",
+      "whatsapp": "Direct WhatsApp Concierge:",
+      "orderSuccess": "Order placed successfully",
+      "orderFailed": "Failed to place order"
+    }
   }
 }

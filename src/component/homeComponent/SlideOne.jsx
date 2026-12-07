@@ -19,7 +19,6 @@ export default function SlideOne() {
                 minHeight: { xs: 380, sm: 440, md: 500 },
                 display: 'flex',
                 alignItems: 'center',
-                px: { xs: 3, sm: 5, md: 8 },
                 color: 'white.main',
                 borderRadius: 3,
                 backgroundImage: {

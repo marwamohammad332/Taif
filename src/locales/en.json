@@ -1,4 +1,65 @@
 {
+  "validation": {
+    "fullName": {
+      "required": "Full Name is required",
+      "min": "Full Name must be at least 3 characters"
+    },
+    "userName": {
+      "required": "User Name is required",
+      "min": "User Name must be at least 6 characters",
+      "pattern": "Use English letters, numbers, . or _ only"
+    },
+    "email": {
+      "required": "Email is required",
+      "invalid": "Invalid email format",
+      "enterValid": "Enter a valid email"
+    },
+    "phoneNumber": {
+      "required": "Mobile number is required",
+      "invalidPs": "Enter a valid number, e.g. 59-823-4419"
+    },
+    "phone": {
+      "required": "Phone number is required",
+      "invalid": "Enter a valid phone number"
+    },
+    "password": {
+      "required": "Password is required",
+      "min8": "Password must be at least 8 characters",
+      "atLeast8": "At least 8 characters",
+      "uppercase": "Must contain an uppercase letter",
+      "addUppercase": "Add an uppercase letter",
+      "lowercase": "Must contain a lowercase letter",
+      "number": "Must contain a number",
+      "addNumber": "Add a number",
+      "symbol": "Must contain a symbol (!@#...)",
+      "addSymbol": "Add a symbol",
+      "mismatch": "Passwords do not match",
+      "confirmRequired": "Confirm your password",
+      "confirmNewRequired": "Please confirm the new password",
+      "differentFromCurrent": "New password must differ from the current one"
+    },
+    "currentPassword": {
+      "required": "Current password is required"
+    },
+    "terms": {
+      "required": "You must agree to the terms to continue"
+    },
+    "countryCode": {
+      "required": "Country code is required"
+    },
+    "recipientName": {
+      "required": "Recipient name is required"
+    },
+    "city": {
+      "required": "City is required"
+    },
+    "neighborhood": {
+      "required": "Neighborhood is required"
+    },
+    "street": {
+      "required": "Street address is required"
+    }
+  },
   "navbar": {
     "tagline": "Everything for your family",
     "searchPlaceholder": "Search for baby care, clothing, essentials...",
@@ -73,5 +134,131 @@
     "cashOnDelivery": "Cash on Delivery",
     "switchLanguage": "عربي",
     "copyright": "© 2025 TAIF. Everything for your family. All rights reserved."
+  },
+  "profile": {
+    "layout": {
+      "verifiedMember": "Verified Member",
+      "avatarAlt": "{{name}} profile avatar",
+      "nav": {
+        "accountInfo": "Account Info",
+        "myOrders": "My Orders",
+        "wishlist": "Wishlist",
+        "logout": "Logout"
+      },
+      "ordersBadge": {
+        "active": "active"
+      }
+    },
+    "nav": {
+      "home": "Home",
+      "myAccount": "My Account",
+      "pages": {
+        "accountInfo": "Account Info",
+        "myOrders": "My Orders",
+        "wishlist": "Wishlist"
+      },
+      "familyTier": "Active Family Tier: Silver Household"
+    },
+    "info": {
+      "badge": "ACCOUNT SETTINGS",
+      "title": "Account Information",
+      "subtitle": "Update your personal details, default delivery address, and security settings for frictionless domestic ordering.",
+      "encrypted": "End-to-End Encrypted",
+      "loadError": "Failed to load information",
+      "auditNote": "All changes are audited and logged for family account protection.",
+      "discardChanges": "Discard Changes",
+      "saveChanges": "Save Changes",
+      "toast": {
+        "profileUpdated": "Profile updated successfully",
+        "passwordChanged": "Password changed successfully",
+        "passwordError": "Failed to change password",
+        "changesDiscarded": "Changes discarded."
+      }
+    },
+    "form": {
+      "title": "Personal Information",
+      "subtitle": "Your identification details used for family billing & notifications.",
+      "step": "Step 1 of 3",
+      "fields": {
+        "fullName": "Full Name",
+        "email": "Email Address",
+        "phone": "Mobile Phone Number"
+      },
+      "channels": {
+        "title": "Preferred Order Communication Channels",
+        "subtitle": "Select how dispatchers and courier drivers should contact you regarding packages.",
+        "whatsapp": {
+          "title": "WhatsApp Updates",
+          "desc": "Fast dispatch alerts & driver location pin"
+        },
+        "email": {
+          "title": "Email Receipts",
+          "desc": "Tax invoices, order summary, tracking PDF"
+        },
+        "sms": {
+          "title": "SMS Text",
+          "desc": "Standard text message delivery arrival pings"
+        }
+      }
+    },
+    "delivery": {
+      "empty": "No default delivery address saved yet.",
+      "title": "Default Delivery Address",
+      "subtitle": "Managed shipping destination for one-click checkout across Palestinian zones.",
+      "addNew": "Add New Address",
+      "form": {
+        "city": "City",
+        "neighborhood": "Neighborhood",
+        "street": "Street",
+        "zones": {
+          "westbank": "West Bank (₪20)",
+          "jerusalem": "Jerusalem (₪30)",
+          "interior": "48 Areas (₪40)"
+        }
+      },
+      "zones": {
+        "westbank": "West Bank",
+        "jerusalem": "Jerusalem",
+        "interior": "48 Areas"
+      },
+      "primaryHome": "PRIMARY HOME",
+      "residenceSuffix": "{{city}} Residence",
+      "streetLabel": "STREET & BUILDING ADDRESS",
+      "postalCode": "Palestinian Postal Code: P60000",
+      "shipping": {
+        "label": "Express Shipping Rate",
+        "rate": "{{zone}} ({{fee}})",
+        "eta": "Delivered in 24-48 hrs"
+      }
+    },
+    "password": {
+      "title": "Security & Password",
+      "subtitle": "Keep your domestic account secure with regular credential refreshes.",
+      "fields": {
+        "currentPassword": {
+          "label": "Current Password",
+          "placeholder": "••••••••••••"
+        },
+        "newPassword": {
+          "label": "New Password",
+          "placeholder": "At least 8 chars"
+        },
+        "confirmNewPassword": {
+          "label": "Confirm New Password",
+          "placeholder": "Re-type new password"
+        }
+      },
+      "forgotPassword": "Forgot Password?"
+    },
+    "orders": {
+      "title": "My Orders",
+      "subtitle": "Track current shipments and view purchase history for your household.",
+      "updatedJustNow": "Updated just now",
+      "loadError": "Failed to load orders",
+      "empty": "No orders yet.",
+      "placedOn": "Placed on {{date}}",
+      "totalPaid": "Total Paid (incl. shipping):",
+      "status": "Status: {{status}}"
+    }
   }
 }

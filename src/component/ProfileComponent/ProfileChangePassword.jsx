@@ -5,8 +5,10 @@ import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import HttpsOutlinedIcon from '@mui/icons-material/HttpsOutlined';
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 export default function ProfileChangePassword({ form }) {
+    const { t } = useTranslation();
     const { register, formState: { errors } } = form;
     const navigate = useNavigate();
     return (
@@ -21,10 +23,10 @@ export default function ProfileChangePassword({ form }) {
                     </Box>
                     <Box>
                         <Typography variant='h5'>
-                            Security & Password
+                            {t('profile.password.title')}
                         </Typography>
                         <Typography sx={{ mt: 0.5 }} variant='body2'>
-                            Keep your domestic account secure with regular credential refreshes.
+                            {t('profile.password.subtitle')}
                         </Typography>
                     </Box>
                 </Box>
@@ -37,18 +39,18 @@ export default function ProfileChangePassword({ form }) {
                 }}>
                     <FormControl sx={{ mt: 3, flex: 1 }}>
                         <InputLabel shrink htmlFor="currentPassword">
-                            Current Password
+                            {t('profile.password.fields.currentPassword.label')}
                         </InputLabel>
                         <TextField
                             id="currentPassword"
                             type='password'
                             fullWidth
-                            placeholder='••••••••••••'
+                            placeholder={t('profile.password.fields.currentPassword.placeholder')}
                             variant='outlined'
                             size='small'
                             {...register('currentPassword')}
                             error={!!errors.currentPassword}
-                            helperText={errors.currentPassword?.message}
+                            helperText={errors.currentPassword?.message ? t(errors.currentPassword.message) : ''}
                             slotProps={{
                                 input: {
                                     startAdornment: (
@@ -68,18 +70,18 @@ export default function ProfileChangePassword({ form }) {
                     </FormControl>
                     <FormControl sx={{ mt: 3, flex: 1 }}>
                         <InputLabel shrink htmlFor="newPassword">
-                            New Password
+                            {t('profile.password.fields.newPassword.label')}
                         </InputLabel>
                         <TextField
                             id="newPassword"
                             type='password'
                             fullWidth
-                            placeholder='At least 8 chars'
+                            placeholder={t('profile.password.fields.newPassword.placeholder')}
                             variant='outlined'
                             size='small'
                             {...register('newPassword')}
                             error={!!errors.newPassword}
-                            helperText={errors.newPassword?.message}
+                            helperText={errors.newPassword?.message ? t(errors.newPassword.message) : ''}
                             slotProps={{
                                 input: {
                                     startAdornment: (
@@ -99,18 +101,20 @@ export default function ProfileChangePassword({ form }) {
                     </FormControl>
                     <FormControl sx={{ mt: 3, flex: 1 }}>
                         <InputLabel shrink htmlFor="confirmNewPassword">
-                            Confirm New Password
+                            {t('profile.password.fields.confirmNewPassword.label')}
                         </InputLabel>
                         <TextField
                             id="confirmNewPassword"
                             type='password'
                             fullWidth
-                            placeholder='Re-type new password'
+                            placeholder={t('profile.password.fields.confirmNewPassword.placeholder')}
                             variant='outlined'
                             size='small'
                             {...register('confirmNewPassword')}
                             error={!!errors.confirmNewPassword}
-                            helperText={errors.confirmNewPassword?.message}
+                            helperText={errors.confirmNewPassword?.message
+                                ? t(errors.confirmNewPassword.message)
+                                : ''}
                             slotProps={{
                                 input: {
                                     startAdornment: (
@@ -138,7 +142,7 @@ export default function ProfileChangePassword({ form }) {
                         onClick={() => navigate('/ResetPassword')} variant="text" size="small"
                         sx={{ textTransform: 'none' }}
                     >
-                        Forgot Password?
+                        {t('profile.password.forgotPassword')}
                     </Button>
                 </Box>
             </Paper>

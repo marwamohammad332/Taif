@@ -1,145 +1,247 @@
-import { Box, Button, MenuItem, Paper, Select, TextField, Typography } from '@mui/material'
+import { Box, Button, MenuItem, Paper, Select, TextField, Typography } from '@mui/material';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import ControlPointOutlinedIcon from '@mui/icons-material/ControlPointOutlined';
 import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined';
+import { useTranslation } from 'react-i18next';
 
-export default function DefaultDelivery({ savedAddress, addressForm, setAddressForm, openAdd, setOpenAdd, }) {
+export default function DefaultDelivery({ savedAddress, addressForm, setAddressForm, openAdd, setOpenAdd }) {
+  const { t } = useTranslation();
 
-    const zoneInfo = {
-        westbank: { label: 'West Bank', fee: '₪20' },
-        jerusalem: { label: 'Jerusalem', fee: '₪30' },
-        interior: { label: '48 Areas', fee: '₪40' },
-    };
-    const selectedZone = zoneInfo[savedAddress?.zone] || {
-        label: 'West Bank',
-        fee: '₪20',
-    };
-    const fullAddress = [
-        savedAddress?.street,
-        savedAddress?.neighborhood,
-        savedAddress?.city,
-        savedAddress?.zone,
-    ]
-        .filter(Boolean)
-        .join(', ');
-    if (!savedAddress) {
-        return (
-            <Paper sx={{ p: 3 }}>
-                <Typography variant="body2" color="text.secondary">
-                    No default delivery address saved yet.
-                </Typography>
-            </Paper>
-        );
-    }
-    
+  const zoneInfo = {
+    westbank: { label: t('profile.delivery.zones.westbank'), fee: '₪20' },
+    jerusalem: { label: t('profile.delivery.zones.jerusalem'), fee: '₪30' },
+    interior: { label: t('profile.delivery.zones.interior'), fee: '₪40' },
+  };
+
+  const selectedZone = zoneInfo[savedAddress?.zone] || zoneInfo.westbank;
+
+  const fullAddress = [
+    savedAddress?.street,
+    savedAddress?.neighborhood,
+    savedAddress?.city,
+    savedAddress?.zone ? zoneInfo[savedAddress.zone]?.label || savedAddress.zone : '',
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  if (!savedAddress) {
     return (
-        <>
-            <Paper sx={{ p:  { xs: 2, md: 4 }, display: 'flex', flexDirection: 'column', gap: 3 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
-                    <Box sx={{ display: 'flex', alignItems: "center", gap: 1 }}>
-                        <Box sx={{ bgcolor: 'success.light', color: 'success.main', px: 1.2, py: 1.2, borderRadius: 1000, display: 'flex', alignItems: 'center' }} >
-                            <PlaceOutlinedIcon />
+      <Paper sx={{ p: 3 }}>
+        <Typography variant="body1" color="text.secondary">
+          {t('profile.delivery.empty')}
+        </Typography>
+        <Button
+          onClick={() => setOpenAdd(!openAdd)}
+          sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
+        >
+          <ControlPointOutlinedIcon fontSize="small" />
+          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            {t('profile.delivery.addNew')}
+          </Typography>
+        </Button>
 
-                        </Box>
-                        <Box>
-                            <Typography variant='h5'>
-                                Default Delivery Address
-                            </Typography>
-                            <Typography sx={{mt:0.5}} variant='body2'>
-                                Managed shipping destination for one-click checkout across Palestinian zones.
-                            </Typography>
-                        </Box>
-                    </Box>
-                    <Button onClick={() => setOpenAdd(!openAdd)} sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                        <ControlPointOutlinedIcon fontSize='small' />
-                        <Typography variant='body2' sx={{ fontWeight: '500' }}>
-                            Add New Address
-                        </Typography>
-                    </Button>
-                </Box>
-                {openAdd && (
-                    <Box
-                        sx={{
-                            p: 3,
-                            bgcolor: 'secondary.main',
-                            borderRadius: 3,
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 2,
-                        }}
-                    >
-                        <TextField
-                            label="City"
-                            value={addressForm.city}
-                            onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })}
-                            size="small"
-                        />
-                        <TextField
-                            label="Neighborhood"
-                            value={addressForm.neighborhood}
-                            onChange={(e) => setAddressForm({ ...addressForm, neighborhood: e.target.value })}
-                            size="small"
-                        />
-                        <TextField
-                            label="Street"
-                            value={addressForm.street}
-                            onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })}
-                            size="small"
-                        />
-                        <Select
-                            value={addressForm.zone}
-                            onChange={(e) => setAddressForm({ ...addressForm, zone: e.target.value })}
-                            size="small"
-                        >
-                            <MenuItem value="westbank">West Bank (₪20)</MenuItem>
-                            <MenuItem value="jerusalem">Jerusalem (₪30)</MenuItem>
-                            <MenuItem value="interior">48 Areas (₪40)</MenuItem>
-                        </Select>
-                    </Box>
-                )}
-                <Box sx={{
-                    py: 4, px: 3, bgcolor: 'secondary.main', borderRadius: 3,
-                    display: 'flex', flexDirection: 'column', gap: 2
-                }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Typography variant='body2' sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 1, px: 1, py: 0.5 }}> PRIMARY HOME</Typography>
-                        <Typography variant='body1' sx={{ fontWeight: '600' }}>
-                            {`${savedAddress.city} Residence`}
-                        </Typography>
-                    </Box>
-                    <Box sx={{ display: 'flex',flexWrap:'wrap', alignItems: 'center',gap:2, justifyContent:{lg: 'space-between'} }}>
-                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-                            <Typography variant='body2'>
-                                STREET & BUILDING ADDRESS
-                            </Typography>
-                            <Typography variant='body1' sx={{ fontWeight: '500' }}>
-                                {fullAddress}
-                            </Typography>
-                            <Typography variant='body2'>
-                                Palestinian Postal Code: P60000
-                            </Typography>
-                        </Box>
-                        <Box sx={{
-                            width: { xs: '100%', md: '30%' }, display: 'flex', flexDirection: 'column', gap: 1,
-                            bgcolor: 'background.default', p: 1, borderRadius: 2
-                        }}>
-                            <Typography variant='body2'>
-                                Express Shipping Rate
-                            </Typography>
-                            <Typography variant='body1' sx={{ fontWeight: '600' }}>
-                                {selectedZone.label} ({selectedZone.fee})
-                            </Typography>
-                            <Box sx={{ mt: 1, display: 'flex', alignItems: 'center',gap:0.5 }}>
-                                <AccessTimeOutlinedIcon fontSize='0.688rem' />
-                                <Typography variant='body2'>
-                                    Delivered in 24-48 hrs
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Box>
-                </Box>
+      {openAdd && (
+        <Box
+          sx={{
+            p: 3,
+            bgcolor: 'secondary.main',
+            borderRadius: 3,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+          }}
+        >
+          <TextField
+            label={t('profile.delivery.form.city')}
+            value={addressForm.city}
+            onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })}
+            size="small"
+          />
+          <TextField
+            label={t('profile.delivery.form.neighborhood')}
+            value={addressForm.neighborhood}
+            onChange={(e) => setAddressForm({ ...addressForm, neighborhood: e.target.value })}
+            size="small"
+          />
+          <TextField
+            label={t('profile.delivery.form.street')}
+            value={addressForm.street}
+            onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })}
+            size="small"
+          />
+          <Select
+            value={addressForm.zone}
+            onChange={(e) => setAddressForm({ ...addressForm, zone: e.target.value })}
+            size="small"
+          >
+            <MenuItem value="westbank">{t('profile.delivery.form.zones.westbank')}</MenuItem>
+            <MenuItem value="jerusalem">{t('profile.delivery.form.zones.jerusalem')}</MenuItem>
+            <MenuItem value="interior">{t('profile.delivery.form.zones.interior')}</MenuItem>
+          </Select>
+        </Box>
+      )}
+      </Paper>
+    );
+  }
 
-            </Paper>
-        </>
-    )
+  return (
+    <Paper sx={{ p: { xs: 2, md: 4 }, display: 'flex', flexDirection: 'column', gap: 3 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Box
+            sx={{
+              bgcolor: 'success.light',
+              color: 'success.main',
+              px: 1.2,
+              py: 1.2,
+              borderRadius: 1000,
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <PlaceOutlinedIcon />
+          </Box>
+          <Box>
+            <Typography variant="h5">
+              {t('profile.delivery.title')}
+            </Typography>
+            <Typography sx={{ mt: 0.5 }} variant="body2">
+              {t('profile.delivery.subtitle')}
+            </Typography>
+          </Box>
+        </Box>
+
+        <Button
+          onClick={() => setOpenAdd(!openAdd)}
+          sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
+        >
+          <ControlPointOutlinedIcon fontSize="small" />
+          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            {t('profile.delivery.addNew')}
+          </Typography>
+        </Button>
+      </Box>
+
+      {openAdd && (
+        <Box
+          sx={{
+            p: 3,
+            bgcolor: 'secondary.main',
+            borderRadius: 3,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+          }}
+        >
+          <TextField
+            label={t('profile.delivery.form.city')}
+            value={addressForm.city}
+            onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })}
+            size="small"
+          />
+          <TextField
+            label={t('profile.delivery.form.neighborhood')}
+            value={addressForm.neighborhood}
+            onChange={(e) => setAddressForm({ ...addressForm, neighborhood: e.target.value })}
+            size="small"
+          />
+          <TextField
+            label={t('profile.delivery.form.street')}
+            value={addressForm.street}
+            onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })}
+            size="small"
+          />
+          <Select
+            value={addressForm.zone}
+            onChange={(e) => setAddressForm({ ...addressForm, zone: e.target.value })}
+            size="small"
+          >
+            <MenuItem value="westbank">{t('profile.delivery.form.zones.westbank')}</MenuItem>
+            <MenuItem value="jerusalem">{t('profile.delivery.form.zones.jerusalem')}</MenuItem>
+            <MenuItem value="interior">{t('profile.delivery.form.zones.interior')}</MenuItem>
+          </Select>
+        </Box>
+      )}
+
+      <Box
+        sx={{
+          py: 4,
+          px: 3,
+          bgcolor: 'secondary.main',
+          borderRadius: 3,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+        }}
+      >
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              bgcolor: 'primary.main',
+              color: 'primary.contrastText',
+              borderRadius: 1,
+              px: 1,
+              py: 0.5,
+            }}
+          >
+            {t('profile.delivery.primaryHome')}
+          </Typography>
+          <Typography variant="body1" sx={{ fontWeight: 600 }}>
+            {t('profile.delivery.residenceSuffix', { city: savedAddress.city })}
+          </Typography>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: 2,
+            justifyContent: { lg: 'space-between' },
+          }}
+        >
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+            <Typography variant="body2">
+              {t('profile.delivery.streetLabel')}
+            </Typography>
+            <Typography variant="body1" sx={{ fontWeight: 500 }}>
+              {fullAddress}
+            </Typography>
+            <Typography variant="body2">
+              {t('profile.delivery.postalCode')}
+            </Typography>
+          </Box>
+
+          <Box
+            sx={{
+              width: { xs: '100%', md: '30%' },
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 1,
+              bgcolor: 'background.default',
+              p: 1,
+              borderRadius: 2,
+            }}
+          >
+            <Typography variant="body2">
+              {t('profile.delivery.shipping.label')}
+            </Typography>
+            <Typography variant="body1" sx={{ fontWeight: 600 }}>
+              {t('profile.delivery.shipping.rate', {
+                zone: selectedZone.label,
+                fee: selectedZone.fee,
+              })}
+            </Typography>
+            <Box sx={{ mt: 1, display: 'flex', alignItems: 'center', gap: 0.5 }}>
+              <AccessTimeOutlinedIcon sx={{ fontSize: '0.688rem' }} />
+              <Typography variant="body2">
+                {t('profile.delivery.shipping.eta')}
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Paper>
+  );
 }

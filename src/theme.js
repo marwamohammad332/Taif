@@ -185,6 +185,13 @@ export const getTheme = (mode,direction) => {
                         borderRadius:12
                     }
                 }
+            },
+            MuiButton:{
+                styleOverrides:{
+                    root:{
+                        borderRadius:900
+                    }
+                }
             }
         },
     });

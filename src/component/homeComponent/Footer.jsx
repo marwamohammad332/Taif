@@ -11,13 +11,10 @@ import PinDropOutlinedIcon from '@mui/icons-material/PinDropOutlined';
 import PaymentIcon from '@mui/icons-material/Payment';
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
 import TranslateOutlinedIcon from '@mui/icons-material/TranslateOutlined';
-import { flushSync } from 'react-dom';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
-  const language = useLanguageStore((state)=>state.language);
-  const toggleLanguage = useLanguageStore((state)=>state.toggleLanguage);
   const {t} = useTranslation();
   return (
     <>
@@ -174,11 +171,7 @@ export default function Footer() {
                   <Chip sx={{ bgcolor: 'transparent',bgcolor:'secondary.darker',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentIcon /></Avatar>} label={t("footer.visa")} />
                   <Chip sx={{ bgcolor: 'transparent',bgcolor:'secondary.darker',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentIcon /></Avatar>} label={t("footer.masterCard")} />
                   <Chip sx={{ bgcolor: 'transparent',bgcolor:'success.light',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentsOutlinedIcon /></Avatar>} label={t("footer.cashOnDelivery")} />
-                  <Chip clickable onClick={toggleLanguage} sx={{ bgcolor: 'transparent',bgcolor:'secondary.darker',borderRadius:10,py:3,px:1,ml:2 }} 
-                  avatar={<Avatar sx={{ bgcolor: 'transparent' }}>
-                    <TranslateOutlinedIcon />
-                    </Avatar>} label={language == "en" ?"عربي":"En"} />
-                </Box>
+                  </Box>
               </Box>
 
             </Box>

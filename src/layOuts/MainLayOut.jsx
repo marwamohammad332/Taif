@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router";
 import Navbar from "../component/homeComponent/Navbar";
 import Footer from "../component/homeComponent/Footer";
 import { useLayoutEffect } from "react";
+import FloatingLanguageButton from "../component/homeComponent/FloatingLanguageButton";
 
 
 function Mainlayout() {
@@ -17,6 +18,7 @@ function Mainlayout() {
         <Navbar />
         <Outlet />
         <Footer />
+        <FloatingLanguageButton />
 
     </>
 }

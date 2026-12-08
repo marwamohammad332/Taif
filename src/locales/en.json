@@ -323,6 +323,62 @@
       "whatsapp": "Direct WhatsApp Concierge:",
       "orderSuccess": "Order placed successfully",
       "orderFailed": "Failed to place order"
+    },
+    "form": {
+      "contactTitle": "Contact Information",
+      "emailLabel": "Email Address *",
+      "emailPlaceholder": "e.g. layla@example.com",
+      "phoneLabel": "Phone Number (WhatsApp Active) *",
+      "phonePlaceholder": "59 842 1930",
+      "shippingTitle": "Shipping & Delivery Address",
+      "fullNameLabel": "Full Recipient Name *",
+      "fullNamePlaceholder": "Leila Khalil",
+      "cityLabel": "City / Town *",
+      "cityPlaceholder": "Ramallah ",
+      "neighborhoodLabel": "Neighborhood / District *",
+      "neighborhoodPlaceholder": " Al-Masyoun",
+      "streetLabel": "Street Address & Landmark *",
+      "streetPlaceholder": "Al-Kindi Street, Near Ramallah Cultural Palace ",
+      "buildingLabel": "Building",
+      "buildingPlaceholder": "Al-Safwa Bldg",
+      "instructionsLabel": "Special Delivery Instructions (Optional)",
+      "instructionsPlaceholder": "e.g., Ring buzzer twice or leave with ground floor reception if unavailable.",
+      "saveAsDefault": "set as default delivery address"
+    },
+    "delivery": {
+      "title": "Delivery Zone Selector",
+      "zones": {
+        "westbank": {
+          "label": "West Bank",
+          "fee": "₪20",
+          "eta": "2-3 Business Days",
+          "areas": "Ramallah, Nablus, Hebron, Jenin & suburbs"
+        },
+        "jerusalem": {
+          "label": "Jerusalem",
+          "fee": "₪30",
+          "eta": "3-4 Business Days",
+          "areas": "East Jerusalem, Shu'fat, Beit Hanina & surrounding areas"
+        },
+        "inside48": {
+          "label": "Inside (48)",
+          "fee": "₪70",
+          "eta": "4-5 Business Days",
+          "areas": "Galilee, Triangle, Center & Negev regions"
+        }
+      }
+    },"payment": {
+      "title": "Payment Method Choice",
+      "methods": {
+        "visa": {
+          "label": "Credit Card / Debit Card",
+          "description": "Visa, MasterCard, or Local Bank Debit Cards"
+        },
+        "cash": {
+          "label": "Cash on Delivery (COD)",
+          "description": "Pay with physical cash after examining items"
+        }
+      }
     }
   }
 }

@@ -325,6 +325,63 @@
         "whatsapp": "خدمة واتساب المباشرة:",
         "orderSuccess": "تم تأكيد الطلب بنجاح",
         "orderFailed": "فشل تأكيد الطلب"
+      },
+      "form": {
+        "contactTitle": "معلومات التواصل",
+        "emailLabel": "البريد الإلكتروني *",
+        "emailPlaceholder": "مثال: layla@example.com",
+        "phoneLabel": "رقم الهاتف (واتساب فعّال) *",
+        "phonePlaceholder": "59 842 1930",
+        "shippingTitle": "عنوان الشحن والتوصيل",
+        "fullNameLabel": "الاسم الكامل للمستلم *",
+        "fullNamePlaceholder": "ليلى خليل",
+        "cityLabel": "المدينة / البلدة *",
+        "cityPlaceholder": "رام الله",
+        "neighborhoodLabel": "الحي / المنطقة *",
+        "neighborhoodPlaceholder": "المصيون",
+        "streetLabel": "عنوان الشارع ومعلم قريب *",
+        "streetPlaceholder": "شارع الكندي، قرب قصر رام الله الثقافي",
+        "buildingLabel": "المبنى",
+        "buildingPlaceholder": "عمارة الصفوة",
+        "instructionsLabel": "تعليمات توصيل خاصة (اختياري)",
+        "instructionsPlaceholder": "مثال: اضغط الجرس مرتين أو اتركه لدى استقبال الطابق الأرضي إذا لم يكن متاحاً.",
+        "saveAsDefault": "تعيين كعنوان توصيل افتراضي"
+      },
+      "delivery": {
+        "title": "اختيار منطقة التوصيل",
+        "zones": {
+          "westbank": {
+            "label": "الضفة الغربية",
+            "fee": "₪20",
+            "eta": "2-3 أيام عمل",
+            "areas": "رام الله، نابلس، الخليل، جنين وضواحيها"
+          },
+          "jerusalem": {
+            "label": "القدس",
+            "fee": "₪30",
+            "eta": "3-4 أيام عمل",
+            "areas": "القدس الشرقية، شعفاط، بيت حنينا والمناطق المجاورة"
+          },
+          "inside48": {
+            "label": "الداخل (48)",
+            "fee": "₪70",
+            "eta": "4-5 أيام عمل",
+            "areas": "الجليل، المثلث، المركز، والنقب"
+          }
+        }
+      },
+      "payment": {
+        "title": "اختيار طريقة الدفع",
+        "methods": {
+          "visa": {
+            "label": "بطاقة ائتمان / بطاقة خصم",
+            "description": "فيزا، ماستركارد، أو بطاقات الخصم للبنوك المحلية"
+          },
+          "cash": {
+            "label": "الدفع عند الاستلام (COD)",
+            "description": "ادفع نقداً بعد فحص المنتجات"
+          }
+        }
       }
     }
   }

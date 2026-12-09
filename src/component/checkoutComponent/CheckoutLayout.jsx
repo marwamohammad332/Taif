@@ -11,7 +11,7 @@ import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined'
 import useCart from '../../hooks/useCart'
 import useCheckout from '../../hooks/useCheckout'
 
-const DELIVERY_FEES = { westbank: 20, jerusalem: 30, israel48: 70 }
+const fees = { westbank: 20, jerusalem: 30, inside48: 70 }
 const iconSx = { fontSize: '1rem' }
 
 export default function CheckoutLayout() {
@@ -30,7 +30,15 @@ export default function CheckoutLayout() {
           return
         }
         toast.success(t('checkout.summary.orderSuccess'))
-        navigate('/OrderConfermation')
+        console.log(data)
+        navigate('/OrderConfermation', {
+          state:
+          {
+            orderSuccess: true,
+            zone,
+
+          }
+        })
       },
       onError: () => {
         toast.error(t('checkout.summary.orderFailed'))
@@ -50,7 +58,7 @@ export default function CheckoutLayout() {
   }
 
   const itemsCount = data.items.reduce((sum, item) => sum + item.count, 0)
-  const deliveryFee = DELIVERY_FEES[zone] ?? DELIVERY_FEES.israel48
+  const deliveryFee = fees[zone]
   const total = data.cartTotal + deliveryFee
 
   return (
@@ -187,14 +195,13 @@ export default function CheckoutLayout() {
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           <Button
             type="submit"
+            variant='contained'
             form="checkoutForm"
             disabled={isPlacingOrder}
             fullWidth
             startIcon={<LockOutlinedIcon fontSize="small" />}
             sx={{
               py: 2,
-              background: '#264764',
-              color: '#ffffff',
               borderRadius: 90,
               fontSize: '0.875rem',
             }}

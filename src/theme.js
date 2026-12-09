@@ -44,8 +44,9 @@ const lightPalette = {
         hover: '#b45358'
     },
     success: {
-        main: '#506761',
+        main: '#506761',//#4C635C26
         light: '#CBE5DC',
+        dark:'#4C635C26'
     },
     background: {
         default: '#ffffff'
@@ -60,7 +61,7 @@ const darkPalette = {
     primary: {
         main: '#7B9BB8',
         light: '#A5BFD6',
-        lighter: '#2A3F54',   // خلفية خفيفة (عكس اللايت)
+        lighter: '#2A3F54',  
         dark: '#5A7C9A',
         darker: '#3F5F7D',
         contrastText: '#0F172A',
@@ -92,7 +93,7 @@ const darkPalette = {
     },
     warning: {
         main: '#E0686D',
-        light: '#3A1F20',     // خلفية حمراء غامقة بدل الوردي الفاتح
+        light: '#3A1F20',     
         dark: '#B34045',
         clear:'#D4B5B2',
         hover: '#E98388',
@@ -101,8 +102,9 @@ const darkPalette = {
         main: '#F28B82',
     },
     success: {
-        main: '#6EE7B7',      // فاتح عشان يبين على الخلفية الغامقة
+        main: '#6EE7B7',      
         light: '#132E25',
+        dark:'#6E948833'
     },
     background: {
         default: '#141E27',
@@ -128,7 +130,7 @@ export const getTheme = (mode,direction) => {
                 lineHeight: '3rem',
             },
             h3: {
-                fontSize: '2rem',
+                fontSize: '2rem',//32px
                 lineHeight: '2.5rem',
                 fontWeight: '700'
             },

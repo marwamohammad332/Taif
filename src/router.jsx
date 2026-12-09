@@ -4,7 +4,6 @@ import Cart from "./pages/Cart/Cart";
 import Category from "./pages/Category/Category";
 import Checkout from "./pages/Checkout/Checkout";
 import ErrorPage from "./pages/ErroPage/ErrorPage";
-import Favorites from "./pages/Favorites/Favorites";
 import Login from "./pages/Login/Login";
 import OrderConfermation from "./pages/OrderConfermation/OrderConfermation";
 import ProductDetails from "./pages/Product/ProductDetails";
@@ -19,6 +18,8 @@ import AuthLayout from "./layOuts/AuthLayout";
 import ProtectedRouter from "./ProtectedRouter";
 import ProfileLayout from "./pages/Profile/ProfileLayout";
 import WishList from "./pages/Profile/WishList";
+import ProtectedOrder from "./pages/ProtectedOrder";
+import Categories from "./component/Categories";
 
 
 
@@ -34,12 +35,12 @@ const router = createBrowserRouter([
                 path: 'Category/:id',
                 element: <Category />
             }, {
+                path: 'Categories',
+                element: <Categories />
+            }, {
                 path: 'ErrorPage',
                 element: <ErrorPage />
-            }, {
-                path: 'Favorites',
-                element: <Favorites />
-            }, {
+            },  {
                 path: 'Products/:id',
                 element: <ProductDetails />
             }, {
@@ -55,15 +56,19 @@ const router = createBrowserRouter([
                         path: 'Checkout',
                         element: <Checkout />
                     }, {
-                        path: 'OrderConfermation',
-                        element: <OrderConfermation />
-                    },{
-                        path:'Profile',
-                        element:<ProfileLayout />,
-                        children:[
-                            {index:true,element:<ProfileInfo />},
-                            {path:'Orders',element:<ProfileMyOrder />},
-                            {path:'WishList',element:<WishList />},
+                        path: "OrderConfermation",
+                        element: (
+                            <ProtectedOrder>
+                                <OrderConfermation />
+                            </ProtectedOrder>
+                        ),
+                    }, {
+                        path: 'Profile',
+                        element: <ProfileLayout />,
+                        children: [
+                            { index: true, element: <ProfileInfo /> },
+                            { path: 'Orders', element: <ProfileMyOrder /> },
+                            { path: 'WishList', element: <WishList /> },
                         ]
                     }
                 ]

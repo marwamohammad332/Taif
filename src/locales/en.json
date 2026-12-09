@@ -367,7 +367,8 @@
           "areas": "Galilee, Triangle, Center & Negev regions"
         }
       }
-    },"payment": {
+    },
+    "payment": {
       "title": "Payment Method Choice",
       "methods": {
         "visa": {
@@ -379,6 +380,54 @@
           "description": "Pay with physical cash after examining items"
         }
       }
+    }
+  },
+  "orderConfirmation": {
+    "badge": "ORDER CONFIRMED",
+    "thankYou": "Thank you for your order,{{name}}!",
+    "subtitle": "Your order has been received and is being prepared with care by the TAIF family. A confirmation has been sent to your registered email and WhatsApp.",
+    "orderNumber": "order #{{id}}",
+    "placedOn": "Placed on {{date}}",
+    "cod": "Cash on Delivery",
+    "progress": {
+      "title": "Order Progress",
+      "subtitle": "Real-time status tracking for fulfillment and dispatch"
+    },
+    "steps": {
+      "pending": "Pending",
+      "preparing": "Preparing",
+      "shipped": "Shipped",
+      "delivered": "Delivered"
+    },
+    "delivery": {
+      "title": "Delivery & Recipient",
+      "zone": "Zone: {{zone}}",
+      "recipientAddressLabel": "RECIPIENT & ADDRESS",
+      "serviceOptionLabel": "SERVICE OPTION",
+      "eta": "24-48h",
+      "description": "Direct courier delivery to your doorstep. Courier will call 30 minutes prior to arrival.",
+      "chargeLabel": "Zone delivery charge:"
+    },
+    "payment": {
+      "title": "Payment Method",
+      "uponArrival": "Upon Arrival",
+      "exactChangeNote": "Please prepare exact change if possible for faster courier handoff.",
+      "payableToCourier": "Payable to courier",
+      "inspectionNote": "Inspection allowed upon receipt. You have the right to inspect package contents with the courier before completing payment."
+    },
+    "guarantee": {
+      "title": "The TAIF Domestic Guarantee",
+      "description": "14-day hassle-free exchanges across all Palestinian cities and Jerusalem. Authentic family essentials, guaranteed."
+    },
+    "actions": {
+      "backHome": "Back to Home",
+      "continueShopping": "Continue Shopping",
+      "whatsappHelp": "Need help? Contact WhatsApp Support"
+    },
+    "zones": {
+      "westbank": "WestBank",
+      "jerusalem": "Jerusalem",
+      "inside48": "Inside 48"
     }
   }
 }

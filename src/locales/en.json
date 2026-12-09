@@ -67,6 +67,11 @@
     "darkMode": "Dark mode",
     "lightMode": "Light mode"
   },
+  "home": {
+    "categories": {
+      "title":"Shop by Categories"
+    }
+  },
   "slideOne": {
     "badge": "LIMITED TIME OFFERS",
     "title": "Seasonal Family Savings",

@@ -19,7 +19,7 @@ import ProtectedRouter from "./ProtectedRouter";
 import ProfileLayout from "./pages/Profile/ProfileLayout";
 import WishList from "./pages/Profile/WishList";
 import ProtectedOrder from "./pages/ProtectedOrder";
-import Categories from "./component/Categories";
+import CategoriesPage from "./pages/CategoriesPage/CategoriesPage";
 
 
 
@@ -35,8 +35,8 @@ const router = createBrowserRouter([
                 path: 'Category/:id',
                 element: <Category />
             }, {
-                path: 'Categories',
-                element: <Categories />
+                path: 'CategoriesPage',
+                element: <CategoriesPage />
             }, {
                 path: 'ErrorPage',
                 element: <ErrorPage />

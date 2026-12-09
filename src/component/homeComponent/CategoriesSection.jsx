@@ -46,9 +46,21 @@ export default function CategoriesSection() {
                             </Typography>
                         </Box>
                     </Box>
-                    <Categories>
-                        {(category) => <CategoryCard category={category} />}
-                    </Categories>
+                    <Categories layout="flex">
+  {(category) => (
+    <Box
+      key={category.id}
+      sx={{
+        flexShrink: 0,
+        width: { xs: 170, sm: 210, md: 240 },
+        overflow: 'hidden',
+        borderRadius: 3,
+      }}
+    >
+      <CategoryCard category={category} />
+    </Box>
+  )}
+</Categories>
                 </Container >
             </Box >
         </>

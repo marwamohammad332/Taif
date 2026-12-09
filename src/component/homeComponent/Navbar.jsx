@@ -167,33 +167,6 @@ const mode = useThemeStore((state)=>state.mode);
           </Box>
 
         </Box>
-
-
-
-        <Box sx={{ overflowX: 'auto' }}>
-          <Categories wrap="nowrap">
-            {(category) => (
-              <Chip
-                component={Link}
-                to={`/Category/${category.id}`}
-                label={category.name}
-                clickable
-                sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                  lineHeight: '20px',
-                  letterSpacing: '0.14px',
-                  color: 'tertiary.main',
-                  background: 'none',
-                  p: 0,
-                  '& .MuiChip-label': { px: 0 },
-                  transition: 'color 0.2s',
-                  '&:hover': { background: 'none', color: "tertiary.dark" },
-                }}
-              />
-            )}
-          </Categories>
-        </Box>
       </Container>
 
     </AppBar>

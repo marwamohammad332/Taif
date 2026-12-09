@@ -3,64 +3,77 @@ import { Link } from 'react-router'
 import Clothes from '../assets/imges/Categories/Clothes.webp'
 import accessories from '../assets/imges/Categories/accessories.webp'
 import BeautyProducts from '../assets/imges/Categories/BeautyProducts.webp'
-import Cat9 from '../assets/imges/Categories/Cat9.png'
 import electronics from '../assets/imges/Categories/electronics.webp'
-import HomeAppli from '../assets/imges/Categories/HomeAppli.webp'
 import Mobiles from '../assets/imges/Categories/Mobiles.webp'
 import Shoes from '../assets/imges/Categories/Shoes.webp'
+import HomeAppliances from '../assets/imges/Categories/HomeAppliances.webp'
+import Sports from '../assets/imges/Categories/Sports.webp'
+import Kitchen from '../assets/imges/Categories/Kitchen.webp'
+import Laptops from '../assets/imges/Categories/Laptops.webp'
+import Books from '../assets/imges/Categories/Books.webp'
+import BeautyCare from '../assets/imges/Categories/BeautyCare.webp'
+import Toys from '../assets/imges/Categories/Toys.webp'
+import Furniture from '../assets/imges/Categories/Furniture.webp'
+
+import { useTranslation } from 'react-i18next'
 
 const images = {
-  6: Clothes,
-  9: accessories,
-  11: BeautyProducts,
-  3: Cat9,
-  7: electronics,
-  10: HomeAppli,
   5: Mobiles,
+  6: Clothes,
+  7: electronics,
   8: Shoes,
+  9: accessories,
+  10: HomeAppliances,
+  11: BeautyProducts,
+  12: Sports,
+  14: Kitchen,
+  15: Laptops,
+  18: Books,
+  20: BeautyCare,
+  21: Toys,
+  22: Furniture,
 }
 
 export default function CategoryCard({ category }) {
+  const { t } = useTranslation()
   return (
     <Box
       component={Link}
       to={`/Category/${category.id}`}
       sx={{
+        position: 'relative',
         textDecoration: 'none',
-        mx:'auto',
-        width: { xs: '50% ', md: '20%' },
-        '&:hover': { transform: 'scale(1.05)' },
-        transition: 'transform 0.3s',
-         borderRadius: 3,
-         p:2,
-         boxShadow: 1,
-         backgroundColor: 'navBackground.main',
-      }}
-    >
-
-        <Box
-          component="img"
-          src={images[category.id]}
-          alt={category.name}
-          sx={{
-            width: '100%',
-            aspectRatio: '4 / 3',
-            objectFit: 'cover',
-            display: 'block',
-            borderRadius: 3,
-             '&:hover': { transform: 'scale(1.05)' },
-          transition: 'transform 0.3s',
-          }}
-        />
-        <Typography sx={{ mt: 1.5,
-         fontWeight: 600, 
-         fontSize: '16px',
-         color:'primary.darker'
-         }}>
+        width: '100%',
+        minWidth: 0,
+        aspectRatio: { xs: '4 / 3', sm: '1 / 1', md: '4 / 4.3' },
+        overflow: 'hidden',
+        borderRadius: 3,
+        boxShadow: 1,
+        backgroundColor: 'navBackground.main',
+        '&:hover .category-img': {
+          transform: 'scale(1.1)', transition: 'transform 0.5s',
+        },
+         '&:hover': {
+            transform: 'translateY(-6px)',}
+      }}>
+      <Box
+        component="img"
+        src={images[category.id]}
+        className="category-img"
+        alt={category.name}
+        sx={(theme) => ({
+          width: '100%', height: '100%', objectFit: 'cover',
+          display: 'block', borderRadius: 3,
+          transition: 'transform 0.5s ease-in-out',
+          filter: theme.palette.mode === 'dark' ? 'brightness(0.7)' : 'none'
+        })} />
+      <Typography variant='h6' sx={{
+        mt: 1.5, fontWeight: 600, fontSize: { xs: '0.875rem', sm: '0.95rem', md: '1rem' },
+        color: 'primary.darker', position: 'absolute', zIndex: 90, inset: 0, display: 'flex',
+        alignItems: 'flex-end', p: { xs: 1.25, sm: 1.75, md: 2 },
+      }}>
         {category.name}
       </Typography>
-      
-      
     </Box>
   )
 }

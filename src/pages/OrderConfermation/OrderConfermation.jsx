@@ -292,7 +292,7 @@ export default function OrderConfermation() {
               }}>
                 {t('orderConfirmation.actions.backHome')}
               </Button>
-              <Button component={Link} to={'/Categories'} variant='contained' sx={{
+              <Button component={Link} to={'/CategoriesPage'} variant='contained' sx={{
                 fontSize: '0.75rem', fontWeight: '400', bgcolor: 'success.light',
                 color: 'success.main', px: 3, py: 1, lineHeight: 1.5, textAlign: 'center'
               }}>

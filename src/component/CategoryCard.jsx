@@ -54,7 +54,7 @@ export default function CategoryCard({ category }) {
           transform: 'scale(1.1)', transition: 'transform 0.5s',
         },
          '&:hover': {
-            transform: 'translateY(-6px)',}
+            transform: 'translateY(-6px)',transition: 'transform 0.5s'}
       }}>
       <Box
         component="img"

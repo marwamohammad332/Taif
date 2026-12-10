@@ -69,8 +69,57 @@
   },
   "home": {
     "categories": {
-      "title":"Shop by Categories"
-    }
+      "title": "Shop by Categories",
+      "badge": "EXPLORE BY NEEDS",
+      "description": "Carefully organized departments ensuring every family member finds everyday warmth, nourishment, and care.",
+      "editorialHighlights": "EDITORIAL HIGHLIGHTS • CURATED FOR MINDFUL HOMES",
+      "curatedCollections": "Curated Collections",
+      "curatedDescription": "Thoughtfully curated seasonal capsules designed for mindful homes, combining authentic craftsmanship with everyday practicality."
+    },
+   "collections": {
+        "sofas": {
+          "badge": "Premium Comfort",
+          "title": "Luxury Sofas",
+          "description": "Soft, supportive sofas upholstered in durable fabrics, built to stay beautiful through everyday family life.",
+          "tags": {
+            "durableFabric": "Durable Fabric",
+            "deepSeating": "Deep Seating",
+            "customSizes": "Custom Sizes"
+          },
+          "button": "Explore Collection"
+        },
+        "linen": {
+          "badge": "100% Organic Linen",
+          "title": "Natural Comfort & Linen",
+          "description": "Breathable European washed linen tailored for women, men and children. Designed for all-day lightness and effortless desert summer ease.",
+          "tags": {
+            "organicLinen": "100% Organic Linen",
+            "ecoFriendlyDyes": "Eco-Friendly Dyes",
+            "zeroPlastics": "Zero Plastics"
+          },
+          "button": "Shop Linen"
+        },
+        "nursery": {
+          "badge": "Pediatrician Tested",
+          "title": "Baby & Nursery Serenity",
+          "description": "Hypoallergenic combed ribbed onesies, untreated beechwood play essentials, and ultra-gentle olive baby balms created for baby's pure sensitive skin.",
+          "tags": {
+            "pediatricianTested": "Pediatrician Tested",
+            "gotsCertified": "GOTS Certified",
+            "nonToxic": "Non-Toxic"
+          },
+          "button": "View Nursery"
+        }
+      }
+  },
+  "products": {
+    "add": "Add",
+    "adding": "Adding...",
+    "addedSuccess": "Added to cart !",
+    "addError": "Failed to add item to the cart",
+    "loginRequired": "Please login first!",
+    "mobilePicks": "MOBILE PICKS",
+    "mobileFavorites": "Mobile Favorites"
   },
   "slideOne": {
     "badge": "LIMITED TIME OFFERS",

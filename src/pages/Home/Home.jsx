@@ -5,6 +5,7 @@ import ProductSection from '../../component/homeComponent/ProductSection';
 import Categories from '../../component/Categories';
 import CategoriesSection from '../../component/homeComponent/CategoriesSection';
 import { useAuthStore } from '../../store/useAuthStore';
+import CuratedCollections from '../../component/homeComponent/CuratedCollections';
 
 export default function Home() {
   
@@ -16,6 +17,7 @@ const token =useAuthStore ((state)=>state.token);
       <Hero />
      <CategoriesSection />
       <ProductSection />
+      <CuratedCollections />
     </>
   );
 }

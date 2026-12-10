@@ -14,10 +14,11 @@ export default function ProductDetails() {
   const { id } = useParams();
   const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
   const { data, isPending, isError } = useProduct(id);
-  if (isPending) return <CircularProgress />
-  if (isError) return <Alert severity='error'>
-    Faild to Load product details
-  </Alert>
+ if (isPending) return <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
+         <CircularProgress />
+     </Box>
+     if (isError) return <Alert severity='error' >Failed to load Categories</Alert>
+     
   const inStock = data.quantity > 0;
 
   const handeleAddToCart = () => {

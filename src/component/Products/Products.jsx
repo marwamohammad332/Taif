@@ -1,17 +1,19 @@
 import React from 'react'
-import useProducts from '../../hooks/useProducts'
 import { Alert, Box, CircularProgress } from '@mui/material';
 import ProductCard from './ProductCard';
+import useProductsByCategory from '../../hooks/useProductsByCategory'
 
 
 
-export default function Products() {
-    const {data,isPending,isError} = useProducts();
-    if (isPending) return <CircularProgress />
-    if (isError) return <Alert severity='error'>
-        Failed to load products
-    </Alert>
-    console.log(data)
+export default function Products({categoryId, limit }) {
+    const {data,isPending,isError ,error} = useProductsByCategory(categoryId);
+    if (isPending) return <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
+            <CircularProgress />
+        </Box>
+        if (isError){
+             console.log(error);
+            return <Alert severity='error' >Failed to load Categories</Alert>}
+    
   return (
     <>
     <Box sx={{
@@ -24,8 +26,8 @@ export default function Products() {
         gap:3,
         textDecoration: 'none',
     }}>
-        {data.map((product)=>(
-            <ProductCard product={product} />
+       {data.slice(0, limit).map((product) =>(
+            <ProductCard key={product.id} product={product} />
         ))}
 
     </Box>

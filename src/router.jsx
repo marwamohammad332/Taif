@@ -1,7 +1,6 @@
 import { createBrowserRouter } from "react-router";
 import Home from "./pages/Home/Home";
 import Cart from "./pages/Cart/Cart";
-import Category from "./pages/Category/Category";
 import Checkout from "./pages/Checkout/Checkout";
 import ErrorPage from "./pages/ErroPage/ErrorPage";
 import Login from "./pages/Login/Login";
@@ -20,6 +19,7 @@ import ProfileLayout from "./pages/Profile/ProfileLayout";
 import WishList from "./pages/Profile/WishList";
 import ProtectedOrder from "./pages/ProtectedOrder";
 import CategoriesPage from "./pages/CategoriesPage/CategoriesPage";
+import ProductsByCategoriy from "./pages/Category/ProductsByCategoriy";
 
 
 
@@ -33,7 +33,7 @@ const router = createBrowserRouter([
                 element: <Home />
             }, {
                 path: 'Category/:id',
-                element: <Category />
+                element: <ProductsByCategoriy />
             }, {
                 path: 'CategoriesPage',
                 element: <CategoriesPage />

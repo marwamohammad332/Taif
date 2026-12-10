@@ -21,7 +21,6 @@ export default function Categories({ children, layout = 'grid' }) {
               display: 'flex',
               flexWrap: 'nowrap',
               overflowX: 'auto',
-
               gap: { xs: 1.5, sm: 2, md: 2.5 },
               pb: 1,
               scrollbarColor: 'rgba(150, 150, 150, 0.35) transparent',

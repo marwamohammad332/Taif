@@ -1,4 +1,4 @@
-import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Rating, Typography } from '@mui/material'
+import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Chip, Rating, Typography } from '@mui/material'
 import React from 'react'
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { Link } from 'react-router'
@@ -11,6 +11,7 @@ export default function ProductCard({ product }) {
   const token = useAuthStore((state) => state.token);
   const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
   const { t, i18n } = useTranslation();
+  const hasDiscount = Number(product.discount) > 0
   const handeleAddToCart = () => {
     if (!token) {
       toast.warning(t('products.loginRequired'));
@@ -31,6 +32,8 @@ export default function ProductCard({ product }) {
     <>
       <Card sx={{
         '&:hover': { transform: 'scale(1.05)' },
+        display: 'flex',
+        flexDirection: 'column',
         transition: 'transform 0.3s',
         height: '100%',
         borderRadius: 3,
@@ -39,13 +42,32 @@ export default function ProductCard({ product }) {
         backgroundColor: 'navBackground.main',
       }}>
         <CardActionArea component={Link} to={`/Products/${product.id}`}
-          sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-          <CardMedia component={'img'} image={product.image} alt={product.name}
-            sx={{
-              aspectRatio: '1 / 1',
-              objectFit: 'contain',
-              borderRadius: 2,
-            }} />
+          sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
+          <Box sx={{ position: 'relative' }}>
+            <CardMedia
+              component="img"
+              image={product.image}
+              alt={product.name}
+              sx ={(theme) => ({
+                aspectRatio: '1 / 1',
+                objectFit: 'contain',
+                borderRadius: 2,
+                filter: theme.palette.mode === 'dark' ? 'brightness(0.7)' : 'none'
+              })}
+            />
+            {product.discount > 0 && (
+              <Chip
+                label={`-${product.discount}%`}
+                size="small"
+                sx={{
+                  position: 'absolute',
+                  top: 8,
+                  right: 8,
+                  fontWeight: 'bold', bgcolor: 'warning.light', color: 'warning.dark'
+                }}
+              />
+            )}
+          </Box>
           <CardContent sx={{
             flexGrow: 1,
             p: { xs: 1, sm: 1.5 },
@@ -67,20 +89,42 @@ export default function ProductCard({ product }) {
             pt: 0.5,
           }}
         >
-          <Typography
-            variant="h6"
+          <Box
             sx={{
-              color: 'primary.main',
-              fontSize: { xs: '0.875rem', sm: '1rem' },
-              fontWeight: 'bold',
+              display: 'flex',
+              alignItems: 'center',
+              gap:0.5,
+              lineHeight: 1.2,
             }}
           >
-            ₪{product.price}
-          </Typography>
+            <Typography
+              variant="h6"
+              sx={{
+                color: 'primary.main',
+                fontSize: { xs: '0.875rem', sm: '1rem' },
+                fontWeight: 'bold',
+              }}
+            >
+              ₪{hasDiscount ? product.finalPrice : product.price}
+            </Typography>
+
+            {hasDiscount && (
+              <Typography
+                component="span"
+                sx={{
+                  color: 'text.secondary',
+                  fontSize: { xs: '0.75rem', sm: '0.85rem' },
+                  textDecoration: 'line-through',
+                }}
+              >
+                ₪{product.price}
+              </Typography>
+            )}
+          </Box>
           <Button
             variant="contained"
             size="small"
-             onClick={() => handeleAddToCart()}
+            onClick={() => handeleAddToCart()}
             disabled={addToCartPending}
             startIcon={<ShoppingBagOutlinedIcon fontSize="small" />}
             sx={{
@@ -94,7 +138,7 @@ export default function ProductCard({ product }) {
               fontSize: { xs: '0.75rem', sm: '0.85rem' },
               minWidth: 'auto',
             }} >
-           { addToCartPending ? t('products.adding') : t('products.add')}
+            {addToCartPending ? t('products.adding') : t('products.add')}
           </Button>
         </Box>
       </Card>

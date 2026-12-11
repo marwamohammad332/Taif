@@ -12,7 +12,7 @@ export default function Products({categoryId, limit }) {
         </Box>
         if (isError){
              console.log(error);
-            return <Alert severity='error' >Failed to load Categories</Alert>}
+            return <Alert severity='error' >{t('products.loadError')}</Alert>}
     
   return (
     <>
@@ -23,7 +23,7 @@ export default function Products({categoryId, limit }) {
             sm:'repeat(3,1fr)',
             md:'repeat(4,1fr)',
         },
-        gap:3,
+        gap: { xs: 1, sm: 2,md:3 },
         textDecoration: 'none',
     }}>
        {data.slice(0, limit).map((product) =>(

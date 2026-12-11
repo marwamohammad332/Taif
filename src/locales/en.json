@@ -69,6 +69,7 @@
   },
   "home": {
     "categories": {
+      "FailedtoloadCategories": "Failed to load Categories",
       "title": "Shop by Categories",
       "badge": "EXPLORE BY NEEDS",
       "description": "Carefully organized departments ensuring every family member finds everyday warmth, nourishment, and care.",
@@ -76,41 +77,87 @@
       "curatedCollections": "Curated Collections",
       "curatedDescription": "Thoughtfully curated seasonal capsules designed for mindful homes, combining authentic craftsmanship with everyday practicality."
     },
-   "collections": {
-        "sofas": {
-          "badge": "Premium Comfort",
-          "title": "Luxury Sofas",
-          "description": "Soft, supportive sofas upholstered in durable fabrics, built to stay beautiful through everyday family life.",
-          "tags": {
-            "durableFabric": "Durable Fabric",
-            "deepSeating": "Deep Seating",
-            "customSizes": "Custom Sizes"
-          },
-          "button": "Explore Collection"
+    "collections": {
+      "sofas": {
+        "badge": "Premium Comfort",
+        "title": "Luxury Sofas",
+        "description": "Soft, supportive sofas upholstered in durable fabrics, built to stay beautiful through everyday family life.",
+        "tags": {
+          "durableFabric": "Durable Fabric",
+          "deepSeating": "Deep Seating",
+          "customSizes": "Custom Sizes"
         },
-        "linen": {
-          "badge": "100% Organic Linen",
-          "title": "Natural Comfort & Linen",
-          "description": "Breathable European washed linen tailored for women, men and children. Designed for all-day lightness and effortless desert summer ease.",
-          "tags": {
-            "organicLinen": "100% Organic Linen",
-            "ecoFriendlyDyes": "Eco-Friendly Dyes",
-            "zeroPlastics": "Zero Plastics"
-          },
-          "button": "Shop Linen"
+        "button": "Explore Collection"
+      },
+      "linen": {
+        "badge": "100% Organic Linen",
+        "title": "Natural Comfort & Linen",
+        "description": "Breathable European washed linen tailored for women, men and children. Designed for all-day lightness and effortless desert summer ease.",
+        "tags": {
+          "organicLinen": "100% Organic Linen",
+          "ecoFriendlyDyes": "Eco-Friendly Dyes",
+          "zeroPlastics": "Zero Plastics"
         },
-        "nursery": {
-          "badge": "Pediatrician Tested",
-          "title": "Baby & Nursery Serenity",
-          "description": "Hypoallergenic combed ribbed onesies, untreated beechwood play essentials, and ultra-gentle olive baby balms created for baby's pure sensitive skin.",
-          "tags": {
-            "pediatricianTested": "Pediatrician Tested",
-            "gotsCertified": "GOTS Certified",
-            "nonToxic": "Non-Toxic"
-          },
-          "button": "View Nursery"
+        "button": "Shop Linen"
+      },
+      "nursery": {
+        "badge": "Pediatrician Tested",
+        "title": "Baby & Nursery Serenity",
+        "description": "Hypoallergenic combed ribbed onesies, untreated beechwood play essentials, and ultra-gentle olive baby balms created for baby's pure sensitive skin.",
+        "tags": {
+          "pediatricianTested": "Pediatrician Tested",
+          "gotsCertified": "GOTS Certified",
+          "nonToxic": "Non-Toxic"
+        },
+        "button": "View Nursery"
+      }
+    },
+    "ourStory": {
+      "badge": "OUR STORY & PURPOSE",
+      "title": "TAIF: A Story of Heritage & Care in Every Home",
+      "description": "Rooted in mindful Palestinian living and thoughtful craftsmanship. From heirloom linen textiles and gentle organic baby essentials, to virgin cold-pressed olive oils and botanical soaps, each piece is crafted with care, devotion, and timeless authenticity.",
+      "ctaButton": "Read Our Story & Meet Our Partners",
+      "items": {
+        "heritage": {
+          "title": "Heritage Roots",
+          "subTitle": "Authentic Craftsmanship",
+          "description": "Handcrafted creations preserving ancestral techniques, shaped by skilled artisan hands across Jenin, Jerusalem, Nablus, and Ramallah."
+        },
+        "organic": {
+          "title": "Pure & Organic",
+          "subTitle": "Natural Quality",
+          "description": "100% certified organic European linen, breathable combed cotton, and laboratory-tested first cold-press virgin olive oils."
+        },
+        "family": {
+          "title": "Family First",
+          "subTitle": "Comfort & Safety",
+          "description": "Uncompromising comfort and safety standards for childrens wear nursery items, and daily family essentials."
+        },
+        "conscious": {
+          "title": "Conscious Living",
+          "subTitle": "Ethical Impact",
+          "description": "Zero-plastic eco-conscious packaging, fair-trade practices, and direct reinvestment into local agricultural cooperatives."
+        }
+      },
+      "stats": {
+        "families": {
+          "value": "12,000+",
+          "description": "Families Served Across the Region"
+        },
+        "artisans": {
+          "value": "150+",
+          "description": "Local Artisans & Partner Farmers"
+        },
+        "quality": {
+          "value": "100%",
+          "description": "Quality & Authenticity Guaranteed"
+        },
+        "delivery": {
+          "value": "36 Hours",
+          "description": "Average Doorstep Delivery Time"
         }
       }
+    }
   },
   "products": {
     "add": "Add",
@@ -119,7 +166,14 @@
     "addError": "Failed to add item to the cart",
     "loginRequired": "Please login first!",
     "mobilePicks": "MOBILE PICKS",
-    "mobileFavorites": "Mobile Favorites"
+    "mobileFavorites": "Mobile Favorites",
+    "ShopALLPhones": "Shop ALL Phones",
+    "loadError": "Failed to load products",
+    "HANDPICKEDFAVORITES": "Handpicked Favorites",
+    "FeaturedProducts": "Featured Products",
+    "BestSellers": "Best Sellers",
+    "NewArrivals": "New Arrivals",
+    "Deals": "Deals"
   },
   "slideOne": {
     "badge": "LIMITED TIME OFFERS",

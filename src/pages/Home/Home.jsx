@@ -6,6 +6,8 @@ import Categories from '../../component/Categories';
 import CategoriesSection from '../../component/homeComponent/CategoriesSection';
 import { useAuthStore } from '../../store/useAuthStore';
 import CuratedCollections from '../../component/homeComponent/CuratedCollections';
+import AllProducts from '../../component/homeComponent/AllProducts';
+import OurStory from '../../component/homeComponent/OurStory';
 
 export default function Home() {
   
@@ -16,8 +18,10 @@ const token =useAuthStore ((state)=>state.token);
     {token?<Alert severity='success'>Welcome Back !</Alert>:''}
       <Hero />
      <CategoriesSection />
+     <AllProducts />
       <ProductSection />
       <CuratedCollections />
+      <OurStory />
     </>
   );
 }

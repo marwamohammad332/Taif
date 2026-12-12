@@ -44,7 +44,7 @@ const lightPalette = {
         hover: '#b45358'
     },
     success: {
-        main: '#506761',//#4C635C26
+        main: '#506761',
         light: '#CBE5DC',
         dark:'#4C635C26'
     },

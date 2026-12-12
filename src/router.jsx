@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router";
 import Home from "./pages/Home/Home";
 import Cart from "./pages/Cart/Cart";
 import Checkout from "./pages/Checkout/Checkout";
-import ErrorPage from "./pages/ErroPage/ErrorPage";
 import Login from "./pages/Login/Login";
 import OrderConfermation from "./pages/OrderConfermation/OrderConfermation";
 import ProductDetails from "./pages/Product/ProductDetails";
@@ -20,6 +19,9 @@ import WishList from "./pages/Profile/WishList";
 import ProtectedOrder from "./pages/ProtectedOrder";
 import CategoriesPage from "./pages/CategoriesPage/CategoriesPage";
 import ProductsByCategoriy from "./pages/Category/ProductsByCategoriy";
+import BestSeller from "./pages/BestSeller/BestSeller";
+import NewArrivals from "./pages/NewArrivals/NewArrivals";
+import Deals from "./pages/Deals/Deals";
 
 
 
@@ -37,10 +39,16 @@ const router = createBrowserRouter([
             }, {
                 path: 'CategoriesPage',
                 element: <CategoriesPage />
-            }, {
-                path: 'ErrorPage',
-                element: <ErrorPage />
             },  {
+                path: 'BestSeller',
+                element: <BestSeller />
+            }, {
+                path: 'NewArrivals',
+                element: <NewArrivals />
+            }, {
+                path: 'Deals',
+                element: <Deals />
+            }, {
                 path: 'Products/:id',
                 element: <ProductDetails />
             }, {

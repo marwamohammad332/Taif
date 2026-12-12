@@ -61,13 +61,38 @@
       }
     },
     "navbar": {
-      "tagline": "كل ما تحتاجه لعائلتك",
-      "searchPlaceholder": "ابحث عن العناية بالطفل، الملابس، المستلزمات...",
-      "searchLabel": "بحث",
-      "darkMode": "الوضع الداكن",
-      "lightMode": "الوضع الفاتح",
-      "cart": "السلة",
-      "account": "الحساب"
+      "brand": {
+        "name": "طيف",
+        "tagline": "كل ما تحتاجه عائلتك"
+      },
+      "links": {
+        "home": "الرئيسية",
+        "categories": "الأقسام",
+        "bestsellers": "الأكثر مبيعاً",
+        "newArrivals": "وصل حديثاً",
+        "sale": "التخفيضات"
+      },
+      "actions": {
+        "search": "بحث",
+        "darkMode": "الوضع الداكن",
+        "lightMode": "الوضع الفاتح",
+        "cart": "السلة",
+        "profile": "الملف الشخصي",
+        "signIn": "تسجيل الدخول",
+        "menu": "القائمة"
+      }
+    },
+    "bestSeller": {
+      "title": "الأكثر مبيعاً",
+      "failedToLoad": "تعذر تحميل المنتجات الأكثر مبيعاً"
+    },
+    "newArrivals": {
+      "title": "وصل حديثاً",
+      "failedToLoad": "تعذر تحميل المنتجات الجديدة"
+    },
+    "deals": {
+      "title": "العروض والخصومات",
+      "failedToLoad": "تعذر تحميل العروض"
     },
     "home": {
       "categories": {

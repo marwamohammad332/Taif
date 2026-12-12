@@ -9,8 +9,8 @@ export default function CategoriesPage() {
   return (
     <>
       <Container sx={{ py: { xs: 2.5, sm: 3, md: 5 }, px: { xs: 1.5, sm: 3 } }}>
-        <Box sx={{ mb: { xs: 3, md: 4 } }}>
-          <Typography variant='h3' sx={{
+        <Box sx={{ mb: { xs: 3, md: 6 } }}>
+          <Typography variant='h4' sx={{
             color: 'primary.main', fontSize: { xs: '1.65rem', sm: '2.25rem', md: '3rem' },
           }}>
             {t('home.categories.title')}

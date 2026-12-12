@@ -61,11 +61,37 @@
     }
   },
   "navbar": {
-    "tagline": "Everything for your family",
-    "searchPlaceholder": "Search for baby care, clothing, essentials...",
-    "searchLabel": "Search",
-    "darkMode": "Dark mode",
-    "lightMode": "Light mode"
+    "brand": {
+      "name": "TAIF",
+      "tagline": "Everything for your family"
+    },
+    "links": {
+      "home": "Home",
+      "categories": "Categories",
+      "bestsellers": "Bestsellers",
+      "newArrivals": "New Arrivals",
+      "sale": "Sale"
+    },
+    "actions": {
+      "search": "Search",
+      "darkMode": "Dark mode",
+      "lightMode": "Light mode",
+      "cart": "Cart",
+      "profile": "Profile",
+      "signIn": "Sign In",
+      "menu": "Menu"
+    }
+  },
+  "bestSeller": {
+    "title": "Best sellers",
+    "failedToLoad": "Failed to load best sellers"
+  },
+  "newArrivals": {
+    "title": "New Arrivals",
+    "failedToLoad": "Failed to load new arrivals"
+  },"deals": {
+    "title": "Deals",
+    "failedToLoad": "Failed to load deals"
   },
   "home": {
     "categories": {

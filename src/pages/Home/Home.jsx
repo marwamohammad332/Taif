@@ -8,6 +8,7 @@ import { useAuthStore } from '../../store/useAuthStore';
 import CuratedCollections from '../../component/homeComponent/CuratedCollections';
 import AllProducts from '../../component/homeComponent/AllProducts';
 import OurStory from '../../component/homeComponent/OurStory';
+import GetInTouch from '../../component/homeComponent/getInTouch/GetInTouch';
 
 export default function Home() {
   
@@ -22,6 +23,7 @@ const token =useAuthStore ((state)=>state.token);
       <ProductSection />
       <CuratedCollections />
       <OurStory />
+      <GetInTouch />
     </>
   );
 }

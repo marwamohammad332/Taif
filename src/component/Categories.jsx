@@ -1,16 +1,18 @@
 import useCategories from '../hooks/useCategories'
-import { Alert, Box, Chip, CircularProgress } from '@mui/material';
+import { Alert, Box, CircularProgress } from '@mui/material';
 import React from 'react'
+import { useTranslation } from 'react-i18next';
 
 
 export default function Categories({ children, layout = 'grid' }) {
     const { isPending, isError, data } = useCategories();
+        const { t } = useTranslation();
     console.log(data);
 
     if (isPending) return <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
         <CircularProgress />
     </Box>
-    if (isError) return <Alert severity='error' >Failed to load Categories</Alert>
+    if (isError) return <Alert severity='error' >{t('Home.Categories.FailedtoloadCategories')}</Alert>
     
     const isFlex = layout === 'flex';   
     return (

@@ -44,14 +44,12 @@ export default function AllProducts() {
             mb: { xs: 2, sm: 2.5, md: 3 },
           }}
         >
-          <Box sx={{ color: 'primary.main' }}>
+          <Box >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.25 }}>
               <StarsOutlinedIcon sx={{ fontSize: { xs: '0.85rem', sm: '1rem' } }} />
               <Typography
                 variant="body2"
                 sx={{
-                  fontWeight: 600,
-                  fontSize: { xs: '0.725rem', sm: '0.825rem' },
                 }}
               >
                 {t('products.HANDPICKEDFAVORITES')}
@@ -64,6 +62,7 @@ export default function AllProducts() {
                 fontSize: { xs: '1.35rem', sm: '1.6rem', md: '2rem' },
                 fontWeight: 700,
                 lineHeight: 1.25,
+                color: 'primary.main'
               }}
             >
               {t('products.FeaturedProducts')}

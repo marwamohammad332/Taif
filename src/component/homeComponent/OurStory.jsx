@@ -99,7 +99,6 @@ export default function OurStory() {
         >
           <Box
             sx={{
-              color: 'primary.main',
               width: { xs: '100%', md: '58%' },
             }}
           >
@@ -107,7 +106,7 @@ export default function OurStory() {
               <AutoStoriesOutlinedIcon sx={{ fontSize: { xs: '0.9rem', sm: '1rem' } }} />
               <Typography
                 variant="body2"
-                sx={{ fontWeight: 600, fontSize: { xs: '0.75rem', sm: '0.875rem' } }}
+                sx={{  }}
               >
                 {t('home.ourStory.badge')}
               </Typography>
@@ -119,6 +118,7 @@ export default function OurStory() {
                 lineHeight: 1.25,
                 fontWeight: 700,
                 width: { xs: '100%', md: '65%' },
+                color: 'primary.main'
               }}
             >
               {t('home.ourStory.title')}
@@ -130,7 +130,6 @@ export default function OurStory() {
             sx={{
               width: { xs: '100%', md: '40%' },
               color: 'text.secondary',
-              fontSize: { xs: '0.85rem', sm: '0.925rem' },
               lineHeight: 1.65,
             }}
           >
@@ -221,7 +220,7 @@ export default function OurStory() {
               display: 'grid',
               gridTemplateColumns: {
                 xs: 'repeat(2, minmax(0, 1fr))',
-                sm: 'repeat(4, minmax(140px, 1fr))',
+                sm: 'repeat(4, minmax(100px, 1fr))',
               },
               gap: { xs: 2, sm: 3 },
               flex: 1,
@@ -257,7 +256,7 @@ export default function OurStory() {
             variant="contained"
             startIcon={<MenuBookOutlinedIcon />}
             sx={{
-              fontSize: { xs: '0.825rem', sm: '0.875rem' },
+              fontSize:  '0.75rem',
               borderRadius: 3,
               px: { xs: 2, sm: 2.5 },
               py: { xs: 1.25, sm: 1.5 },

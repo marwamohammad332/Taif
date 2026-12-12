@@ -48,7 +48,7 @@ export default function ProductCard({ product }) {
               component="img"
               image={product.image}
               alt={product.name}
-              sx ={(theme) => ({
+              sx={(theme) => ({
                 aspectRatio: '1 / 1',
                 objectFit: 'contain',
                 borderRadius: 2,
@@ -92,9 +92,9 @@ export default function ProductCard({ product }) {
           <Box
             sx={{
               display: 'flex',
-              alignItems: 'center',
-              gap:0.5,
-              lineHeight: 1.2,
+              flexDirection: 'column',
+              minWidth: 0,
+              gap:0.3
             }}
           >
             <Typography
@@ -126,7 +126,6 @@ export default function ProductCard({ product }) {
             size="small"
             onClick={() => handeleAddToCart()}
             disabled={addToCartPending}
-            startIcon={<ShoppingBagOutlinedIcon fontSize="small" />}
             sx={{
               bgcolor: 'success.light',
               color: 'success.main',
@@ -138,7 +137,10 @@ export default function ProductCard({ product }) {
               fontSize: { xs: '0.75rem', sm: '0.85rem' },
               minWidth: 'auto',
             }} >
-            {addToCartPending ? t('products.adding') : t('products.add')}
+            <ShoppingBagOutlinedIcon fontSize="small" />
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+              {addToCartPending ? t('products.adding') : t('products.add')}
+            </Box>
           </Button>
         </Box>
       </Card>

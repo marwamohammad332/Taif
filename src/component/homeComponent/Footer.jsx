@@ -67,19 +67,19 @@ export default function Footer() {
                 <Tooltip title={t("footer.facebookTooltip")}>
                   <IconButton component='a' href='https://www.facebook.com/share/1MXpt7xazx/?mibextid=wwXIfr' target='_blank' aria-label='Facebook'
                     sx={{ borderRadius: 90, bgcolor: 'secondary.dark' }}>
-                    <FacebookOutlinedIcon />
+                    <FacebookOutlinedIcon fontSize='0.75rem'/>
                   </IconButton>
                 </Tooltip>
                 <Tooltip title={t("footer.instagramTooltip")}>
                   <IconButton component='a' href='https://www.instagram.com/cordandknot332?cnvx=ZzVua21vcm1vYTh2' target='_blank' aria-label='Instagram'
                     sx={{ borderRadius: 90, bgcolor: 'secondary.dark' }}>
-                    <InstagramIcon />
+                    <InstagramIcon fontSize='0.75rem'/>
                   </IconButton>
                 </Tooltip>
                 <Tooltip title={t("footer.emailTooltip")}>
                   <IconButton component='a' href='mailto:marwamohammad332@gmail.com' target='_blank' aria-label='Email'
                     sx={{ borderRadius: 90, bgcolor: 'secondary.dark' }}>
-                    <EmailOutlinedIcon />
+                    <EmailOutlinedIcon fontSize='0.75rem'/>
                   </IconButton>
                 </Tooltip>
               </Stack>
@@ -120,19 +120,19 @@ export default function Footer() {
                       display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2
                     }}>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                        <WhatsAppIcon />
+                        <WhatsAppIcon fontSize='0.75rem'/>
                         <Typography variant='body2'>
                          {t("footer.whatsapp")}: +972 59-000-0000
                         </Typography>
                       </Box>
                       <Box sx={{ display: 'flex',flexWrap:'wrap', alignItems: 'center', gap: 0.5 }}>
-                        <CallOutlinedIcon />
+                        <CallOutlinedIcon fontSize='0.75rem'/>
                         <Typography variant='body2'>
                           {t("footer.support")}: +972 2-000-0000
                         </Typography>
                       </Box>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                        <EmailOutlinedIcon />
+                        <EmailOutlinedIcon fontSize='0.75rem'/>
                         <Typography variant='body2'>
                           help@taif-family.com
                         </Typography>
@@ -146,7 +146,7 @@ export default function Footer() {
                     <Box sx={{
                       display: 'flex', alignItems: 'center', gap: 1
                     }}>
-                      <PinDropOutlinedIcon />
+                      <PinDropOutlinedIcon fontSize='0.75rem'/>
                       <Typography variant='body2'>
                        {t("footer.address")}
                       </Typography>
@@ -154,7 +154,7 @@ export default function Footer() {
                     <Box sx={{
                       display: 'flex', alignItems: 'self-start', gap: 1
                     }}>
-                      <LocalShippingOutlinedIcon />
+                      <LocalShippingOutlinedIcon fontSize='0.75rem' />
                       <Typography variant='body2'>
                         {t("footer.delivery")}
                       </Typography>
@@ -168,9 +168,9 @@ export default function Footer() {
                   borderRadius: 3, p: 2, bgcolor: 'secondary.dark'
 
                 }}>
-                  <Chip sx={{ bgcolor: 'transparent',bgcolor:'secondary.darker',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentIcon /></Avatar>} label={t("footer.visa")} />
-                  <Chip sx={{ bgcolor: 'transparent',bgcolor:'secondary.darker',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentIcon /></Avatar>} label={t("footer.masterCard")} />
-                  <Chip sx={{ bgcolor: 'transparent',bgcolor:'success.light',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentsOutlinedIcon /></Avatar>} label={t("footer.cashOnDelivery")} />
+                  <Chip  sx={{ fontSize:'0.75rem', bgcolor: 'transparent',bgcolor:'secondary.darker',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentIcon fontSize='0.75rem' /></Avatar>} label={t("footer.visa")} />
+                  <Chip sx={{fontSize:'0.75rem', bgcolor: 'transparent',bgcolor:'secondary.darker',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentIcon fontSize='0.75rem'/></Avatar>} label={t("footer.masterCard")} />
+                  <Chip sx={{fontSize:'0.75rem', bgcolor: 'transparent',bgcolor:'success.light',px:1 }} avatar={<Avatar sx={{ bgcolor: 'transparent' }}><PaymentsOutlinedIcon fontSize='0.75rem' /></Avatar>} label={t("footer.cashOnDelivery")} />
                   </Box>
               </Box>
 

@@ -157,6 +157,45 @@
           "description": "Average Doorstep Delivery Time"
         }
       }
+    },
+    "getInTouch": {
+      "eyebrow": "WE ARE HERE FOR YOU • DEDICATED SUPPORT",
+      "title": "Get In Touch With TAIF",
+      "subtitle": "Have a question regarding sizing, regional shipments, or family care bundles? Reach out to our team in Palestine anytime.",
+      "whatsapp": {
+        "subTitle": "INSTANT CHAT",
+        "title": "WhatsApp Direct Support",
+        "description": "Daily 8:00 AM – 10:00 PM (Jerusalem Time)",
+        "button": "Chat on WhatsApp"
+      },
+      "helpline": {
+        "subTitle": "HELPLINE & INQUIRIES",
+        "description": "Dedicated customer support & ordering assistance",
+        "button": "Call Helpline"
+      },
+      "showroom": {
+        "subTitle": "SHOWROOM & LOGISTICS HUB",
+        "title": "Al-Irsal Street, Ramallah",
+        "description": "Fulfillment hub servicing Jerusalem, West Bank cities & doorstep deliveries.",
+        "button": "View on Map"
+      },
+      "form": {
+        "title": "Send an Inquiry",
+        "subtitle": "Fill out your details below and a personal family representative will reach back out immediately.",
+        "fullName": "Full Name *",
+        "fullNamePlaceholder": "e.g. Layla Mansour",
+        "phone": "Phone / WhatsApp *",
+        "phonePlaceholder": "+972 59-xxx-xxxx",
+        "department": "Inquiry Department *",
+        "departmentPlaceholder": "Select Inquiry Department",
+        "tracking": "Order tracking and delivery",
+        "sizing": "Product sizing",
+        "support": "Customer support",
+        "message": "Your Message *",
+        "messagePlaceholder": "Write your message or inquiry here...",
+        "privacy": "Your information is protected with end-to-end privacy.",
+        "send": "Send Inquiry"
+      }
     }
   },
   "products": {

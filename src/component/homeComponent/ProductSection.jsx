@@ -20,7 +20,6 @@ export default function ProductSection() {
                     mb: { xs: 2, md: 3 },
                 }}>
                     <Box sx={{
-                        color: 'primary.main'
                     }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                             <PhoneIphoneOutlinedIcon sx={{ fontSize: { xs: '0.75rem' } }} />
@@ -28,20 +27,24 @@ export default function ProductSection() {
                                 {t('products.mobilePicks')}
                             </Typography>
                         </Box>
-                        <Typography variant='h3' sx={{ fontSize: { xs: '1.3rem', sm: '1.5rem', md: '2rem' } }}>
+                        <Typography variant='h3' sx={{
+                            fontSize: { xs: '1.3rem', sm: '1.5rem', md: '2rem' },
+                            color: 'primary.main'
+                        }}>
                             {t('products.mobileFavorites')}
                         </Typography>
                     </Box>
-                    <Typography variant='body1' component={Link} to={'Category/5'}
-                        sx={{ textDecoration: 'none', px: 1.5, py: 0.5, bgcolor: 'secondary.main', color: 'primary.main', borderRadius: 9,
-                        '&:hover': {transform: 'scale(1.05)' },
-                    transition: 'transform 0.3s'
-                    }}>
-                    {t('products.ShopALLPhones')}
-                </Typography>
-            </Box>
-            <Products categoryId={5} limit={4} />
-        </Container >
+                    <Typography variant='body2' component={Link} to={'Category/5'}
+                        sx={{
+                            textDecoration: 'none', px: 1.5, py: 0.5, bgcolor: 'secondary.main',textAlign:'center', color: 'primary.main', borderRadius: 9,
+                            '&:hover': { transform: 'scale(1.05)' },
+                            transition: 'transform 0.3s'
+                        }}>
+                        {t('products.ShopALLPhones')}
+                    </Typography>
+                </Box>
+                <Products categoryId={5} limit={4} />
+            </Container >
         </>
     )
 }

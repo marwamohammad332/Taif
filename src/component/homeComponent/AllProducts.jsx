@@ -81,7 +81,7 @@ export default function AllProducts() {
             <Typography
               variant="body2"
               component={Link}
-              to="Category/5"
+              to="/BestSeller"
               sx={{
                 textDecoration: 'none',
                 px: { xs: 1.25, sm: 1.5 },
@@ -103,7 +103,7 @@ export default function AllProducts() {
             <Typography
               variant="body2"
               component={Link}
-              to="Category/5"
+              to="/NewArrivals"
               sx={{
                 textDecoration: 'none',
                 px: { xs: 1.25, sm: 1.5 },
@@ -125,7 +125,7 @@ export default function AllProducts() {
             <Typography
               variant="body2"
               component={Link}
-              to="Category/5"
+              to="/Deals"
               sx={{
                 textDecoration: 'none',
                 px: { xs: 1.25, sm: 1.5 },

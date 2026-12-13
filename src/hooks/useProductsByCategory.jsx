@@ -5,15 +5,15 @@ import { useQuery } from '@tanstack/react-query'
 
 export default function useProductsByCategory(id) {
     const language = useLanguageStore((state) => state.language);
-    const getProductsByCategory = async (id) => {
+    const getProductsByCategory = async () => {
         const response = await axiosInstance.get(`Products/category/${id}`)
-        console.log(response.data);
+        console.log(response.data.response);
         return response.data.response;
     }
     return useQuery({
 
         queryKey: ['ProductsByCategory', id, language],
-        queryFn: () => getProductsByCategory(id),
+        queryFn:  getProductsByCategory,
         staleTime: 1000 * 60 * 3
     })
 }

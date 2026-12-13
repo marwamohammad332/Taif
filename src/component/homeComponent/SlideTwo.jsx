@@ -6,6 +6,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Typography } from '@mui/material';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 const cardImageBaseSx = {
     position: 'absolute',
@@ -124,21 +125,22 @@ export default function SlideTwo() {
                     }}>
                         {t("slideTwo.description")}
                     </Typography>
-                    <Button variant="contained" sx={{
-                        mt: { xs: 1.5, md: 3 },
-                        fontSize: { xs: '0.75rem', md: '0.875rem' },
-                        width: 'fit-content',
-                        backgroundColor: 'warning.main',
-                        color: 'white',
-                       py: { xs: 1, md: 1.5 },
-                       px: { xs: 2, md: 3 },
-                        borderRadius: 3,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1,
-                        '&:hover': { backgroundColor: 'warning.hover' },
-                        transition: 'transform 0.5s',
-                    }}>
+                    <Button variant="contained" component={Link}
+                        to={'/Deals'} sx={{
+                            mt: { xs: 1.5, md: 3 },
+                            fontSize: { xs: '0.75rem', md: '0.875rem' },
+                            width: 'fit-content',
+                            backgroundColor: 'warning.main',
+                            color: 'white',
+                            py: { xs: 1, md: 1.5 },
+                            px: { xs: 2, md: 3 },
+                            borderRadius: 3,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 1,
+                            '&:hover': { backgroundColor: 'warning.hover' },
+                            transition: 'transform 0.5s',
+                        }}>
                         {t("slideTwo.button")}
                         <ArrowForwardIcon fontSize="small" sx={{ transform: isRtl ? 'scaleX(-1)' : 'none' }} />
                     </Button>

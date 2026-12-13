@@ -4,6 +4,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Typography } from '@mui/material';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 export default function SlideThree() {
     const language = useLanguageStore((state) => state.language);
@@ -59,7 +60,8 @@ export default function SlideThree() {
                     }}>
                         {t("slideThree.description")}
                     </Typography>
-                    <Button variant="contained" sx={{
+                    <Button variant="contained" component={Link}
+                        to={'Category/6'} sx={{
                         mt: { xs: 1.5, md: 3 },
                         fontSize: { xs: '0.75rem', md: '0.875rem' },
                         width: 'fit-content',

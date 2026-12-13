@@ -75,21 +75,22 @@ export default function SlideOne() {
                     }}>
                         {t("slideOne.description")}
                     </Typography>
-                    <Button variant="contained" sx={{
-                        mt: { xs: 1.5, md: 3 },
-                        fontSize: { xs: '0.75rem', md: '0.875rem' },
-                        width: 'fit-content',
-                        backgroundColor: 'white.main',
-                        color: 'primary.darker',
-                        py: { xs: 1, md: 1.5 },
-                        px: { xs: 2, md: 3 },
-                        borderRadius: 3,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1,
-                        '&:hover': { backgroundColor: 'white.hover' },
-                        transition: 'transform 0.5s',
-                    }}>
+                    <Button component={Link}
+                        to={'/Deals'} variant="contained" sx={{
+                            mt: { xs: 1.5, md: 3 },
+                            fontSize: { xs: '0.75rem', md: '0.875rem' },
+                            width: 'fit-content',
+                            backgroundColor: 'white.main',
+                            color: 'primary.darker',
+                            py: { xs: 1, md: 1.5 },
+                            px: { xs: 2, md: 3 },
+                            borderRadius: 3,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 1,
+                            '&:hover': { backgroundColor: 'white.hover' },
+                            transition: 'transform 0.5s',
+                        }}>
                         {t("slideOne.button")}
                         <ArrowForwardIcon
                             fontSize="small"

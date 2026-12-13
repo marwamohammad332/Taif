@@ -6,10 +6,7 @@ import Link from '@mui/material/Link';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
-
-function handleClick(event) {
-  event.preventDefault();
-}
+import { Link as RouterLink } from 'react-router';
 
 const breadcrumbLinkSx = {
   fontSize: '0.75rem',
@@ -39,23 +36,19 @@ export default function ProfileNav() {
       : t('profile.nav.pages.accountInfo');
 
   const breadcrumbs = [
-    <Link
+    <Link component={RouterLink} to="/"
       underline="hover"
       key="1"
       color="inherit"
-      href="/"
-      onClick={handleClick}
-      sx={breadcrumbLinkSx}
+     sx={breadcrumbLinkSx}
     >
       {t('profile.nav.home')}
     </Link>,
-    <Link
+    <Link component={RouterLink} to="/profile"
       underline="hover"
       key="2"
       color="inherit"
-      href="/Profile"
-      onClick={handleClick}
-      sx={breadcrumbLinkSx}
+     sx={breadcrumbLinkSx}
     >
       {t('profile.nav.myAccount')}
     </Link>,

@@ -4,6 +4,7 @@ import { Box, Button, Typography } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 export default function SlideFour() {
   const language = useLanguageStore((state) => state.language);
@@ -82,7 +83,8 @@ export default function SlideFour() {
         </Typography>
 
         <Button
-          variant="contained"
+          variant="contained" component={Link}
+          to={'Category/6'}
           sx={{
             mt: { xs: 1.5, md: 3 },
             fontSize: { xs: '0.75rem', md: '0.875rem' },

@@ -50,7 +50,7 @@ export default function ProductCard({ product }) {
               alt={product.name}
               sx={(theme) => ({
                 aspectRatio: '1 / 1',
-                objectFit: 'contain',
+                objectFit: 'cover',
                 borderRadius: 2,
                 filter: theme.palette.mode === 'dark' ? 'brightness(0.7)' : 'none'
               })}

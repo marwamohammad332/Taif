@@ -22,6 +22,7 @@ import ProductsByCategoriy from "./pages/Category/ProductsByCategoriy";
 import BestSeller from "./pages/BestSeller/BestSeller";
 import NewArrivals from "./pages/NewArrivals/NewArrivals";
 import Deals from "./pages/Deals/Deals";
+import ProductsPage from "./pages/ProductsPage/ProductsPage";
 
 
 
@@ -39,6 +40,9 @@ const router = createBrowserRouter([
             }, {
                 path: 'CategoriesPage',
                 element: <CategoriesPage />
+            }, {
+                path: 'ProductsPage',
+                element: <ProductsPage />
             },  {
                 path: 'BestSeller',
                 element: <BestSeller />

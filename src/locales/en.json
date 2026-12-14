@@ -89,7 +89,8 @@
   "newArrivals": {
     "title": "New Arrivals",
     "failedToLoad": "Failed to load new arrivals"
-  },"deals": {
+  },
+  "deals": {
     "title": "Deals",
     "failedToLoad": "Failed to load deals"
   },
@@ -602,5 +603,10 @@
       "jerusalem": "Jerusalem",
       "inside48": "Inside 48"
     }
+  },
+  "ProductsbyCategory": {
+    "Collection": "{{name}} Collection",
+    "Categories": "Categories",
+    "FailedtoloadCategories": "Failed to load Categories"
   }
 }

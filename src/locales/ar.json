@@ -603,5 +603,10 @@
         "jerusalem": "القدس",
         "inside48": "الداخل 48"
       }
+    },
+    "ProductsbyCategory": {
+      "Collection": " مجموعة ال{{name}}",
+  "Categories": "الأقسام",
+  "FailedtoloadCategories": "فشل تحميل الأقسام"
     }
   }

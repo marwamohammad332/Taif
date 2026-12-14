@@ -49,7 +49,6 @@ export default function CategoryCard({ category }) {
         overflow: 'hidden',
         borderRadius: 3,
         boxShadow: 1,
-        backgroundColor: 'navBackground.main',
         '&:hover .category-img': {
           transform: 'scale(1.1)', transition: 'transform 0.5s',
         },
@@ -70,7 +69,7 @@ export default function CategoryCard({ category }) {
       <Typography variant='h6' sx={{
         mt: 1.5, fontWeight: 600, fontSize: { xs: '0.875rem', sm: '0.95rem', md: '1rem' },
         color: 'primary.darker', position: 'absolute', zIndex: 90, inset: 0, display: 'flex',
-        alignItems: 'flex-end', p: { xs: 1.25, sm: 1.75, md: 2 },
+        alignItems: 'flex-end', p: { xs: 1.25, sm: 1.75, md: 3 },
       }}>
         {category.name}
       </Typography>

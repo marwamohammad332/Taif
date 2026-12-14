@@ -16,7 +16,7 @@ export default function ProductsByCategoriy() {
   if (isPending) return <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
     <CircularProgress />
   </Box>
-  if (isError) return <Alert severity='error' >{t('Home.Categories.FailedtoloadCategories')}</Alert>
+  if (isError) return <Alert severity='error' >{t('products.loadError')}</Alert>
   const currentCategory = data.find((cat) => cat.id == id);
 console.log(currentCategory)
   return (

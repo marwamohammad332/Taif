@@ -125,7 +125,7 @@ export default function ProfileLayout() {
                   width: 64,
                   height: 64,
                   bgcolor: 'primary.main',
-                  color: '#fff',
+                  color: 'white.main',
                   fontSize: '1.5rem',
                   fontWeight: 600,
                   flexShrink: 0,

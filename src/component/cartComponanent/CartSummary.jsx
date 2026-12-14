@@ -42,7 +42,7 @@ export default function CartSummary({ total }) {
             fontWeight: '700',
             color: 'text.dark'
           }}>
-            ${total?.toFixed(2)}
+            ₪{total?.toFixed(2)}
           </Typography>
         </Box>
         <Divider />

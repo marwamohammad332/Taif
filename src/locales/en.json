@@ -67,6 +67,7 @@
     },
     "links": {
       "home": "Home",
+      "allProducts": "All Products",
       "categories": "Categories",
       "bestsellers": "Bestsellers",
       "newArrivals": "New Arrivals",
@@ -239,7 +240,8 @@
     "FeaturedProducts": "Featured Products",
     "BestSellers": "Best Sellers",
     "NewArrivals": "New Arrivals",
-    "Deals": "Deals"
+    "Deals": "Deals",
+    "ShopAllProducts": "Shop All Products"
   },
   "slideOne": {
     "badge": "LIMITED TIME OFFERS",
@@ -608,5 +610,28 @@
     "Collection": "{{name}} Collection",
     "Categories": "Categories",
     "FailedtoloadCategories": "Failed to load Categories"
+  },
+  "productsPage": {
+    "title": "All Products",
+    "searchPlaceholder": "Search…",
+    "sortPlaceholder": "Sort by",
+    "noProducts": "No products found",
+    "sort": {
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low",
+      "nameAsc": "Name: A-Z",
+      "nameDesc": "Name: Z-A",
+      "rateDesc": "Rating: High to Low",
+      "rateAsc": "Rating: Low to High"
+    },
+    "filter": {
+      "title": "Filter",
+      "category": "Category",
+      "priceRange": "Price range",
+      "min": "Min",
+      "max": "Max",
+      "apply": "Apply",
+      "reset": "Reset Filters"
+    }
   }
 }

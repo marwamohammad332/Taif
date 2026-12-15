@@ -1,11 +1,9 @@
-
 import axiosInstance from "../api/axiosInstance";
 
-const getProducts = async ({ page, limit, sortBy, ascending } = {})=>{
-  const response =  await axiosInstance.get(`Products`, {
-    params: { page, limit, sortBy, ascending },
-  });
-   
-      return response.data.response.data;
-  } 
-  export default getProducts;
+const getProducts = async (params = {}) => {
+  const response = await axiosInstance.get("Products", { params });
+  console.log("FULL:", response.data.response);
+  return response.data.response;
+};
+
+export default getProducts;

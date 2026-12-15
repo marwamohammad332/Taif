@@ -67,6 +67,7 @@
       },
       "links": {
         "home": "الرئيسية",
+        "allProducts": "كل المنتجات",
         "categories": "الأقسام",
         "bestsellers": "الأكثر مبيعاً",
         "newArrivals": "وصل حديثاً",
@@ -239,7 +240,8 @@
       "FeaturedProducts": "منتجات مميزة",
       "BestSellers": "الأكثر مبيعاً",
       "NewArrivals": "وصل حديثاً",
-      "Deals": "العروض"
+      "Deals": "العروض",
+      "ShopAllProducts": "تسوق كافة المنتجات"
     },
     "slideOne": {
       "badge": "عروض لفترة محدودة",
@@ -606,7 +608,30 @@
     },
     "ProductsbyCategory": {
       "Collection": " مجموعة ال{{name}}",
-  "Categories": "الأقسام",
-  "FailedtoloadCategories": "فشل تحميل الأقسام"
+      "Categories": "الأقسام",
+      "FailedtoloadCategories": "فشل تحميل الأقسام"
+    },
+    "productsPage": {
+      "title": "كل المنتجات",
+      "searchPlaceholder": "ابحث…",
+      "sortPlaceholder": "ترتيب حسب",
+      "noProducts": "لا يوجد منتجات",
+      "sort": {
+        "priceAsc": "السعر: من الأقل للأعلى",
+        "priceDesc": "السعر: من الأعلى للأقل",
+        "nameAsc": "الاسم: أ - ي",
+        "nameDesc": "الاسم: ي - أ",
+        "rateDesc": "التقييم: من الأعلى للأقل",
+        "rateAsc": "التقييم: من الأقل للأعلى"
+      },
+      "filter": {
+        "title": "تصفية",
+        "category": "التصنيف",
+        "priceRange": "نطاق السعر",
+        "min": "الأدنى",
+        "max": "الأعلى",
+        "apply": "تطبيق",
+        "reset": "إعادة ضبط"
+      }
     }
   }

@@ -27,6 +27,7 @@ export default function Navbar() {
 
   const links = [
     { label: t('navbar.links.home'), path: '/' },
+    { label: t('navbar.links.allProducts') || 'All Products', path: '/ProductsPage' },
     { label: t('navbar.links.categories'), path: '/CategoriesPage' },
     { label: t('navbar.links.bestsellers'), path: '/BestSeller' },
     { label: t('navbar.links.newArrivals'), path: '/NewArrivals' },
@@ -63,13 +64,13 @@ export default function Navbar() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: { xs: 1, md: 3 },
+            gap: { xs: 1,sx:1.5, md: 3 },
           }}
         >
           <Box
             component={Link}
             to="/"
-            sx={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', flexShrink: 0 }}
+            sx={{ display: 'flex', flexDirection: 'column', textDecoration: 'none',  }}
           >
             <Typography
               variant="h4"
@@ -95,7 +96,8 @@ export default function Navbar() {
               display: { xs: 'none', md: 'flex' },
               alignItems: 'center',
               gap: 0.5,
-              p: 0.5,
+              py: 0.5,
+              px:1,
               borderRadius: 90,
               bgcolor: 'action.hover',
             }}
@@ -110,9 +112,9 @@ export default function Navbar() {
                   sx={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: 0.5,
+                    
                     textDecoration: 'none',
-                    px: 2,
+                    px: 1,
                     py: 0.75,
                     borderRadius: 9999,
                     fontSize: '0.875rem',
@@ -147,13 +149,7 @@ export default function Navbar() {
             })}
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', flexShrink: 0, gap: { xs: 0.3, lg: 1 } }}>
-            <IconButton
-              sx={{ display: { xs: 'none', sm: 'inline-flex' }, color: 'primary.main' }}
-              aria-label={t('navbar.actions.search')}
-            >
-              <SearchIcon />
-            </IconButton>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.3, lg: 0.5 } }}>
 
             <Tooltip title={themeLabel}>
               <IconButton
@@ -181,7 +177,7 @@ export default function Navbar() {
               to={accountTo}
               startIcon={<AccountCircle />}
               sx={{
-                display: { xs: 'none', md: 'inline-flex' },
+                display: { xs: 'none', lg: 'inline-flex' },
                 color: 'primary.main',
                 textTransform: 'none',
                 fontWeight: 400,
@@ -196,7 +192,7 @@ export default function Navbar() {
 
             <IconButton
               onClick={(e) => setMenu(e.currentTarget)}
-              sx={{ display: { xs: 'inline-flex', md: 'none' }, color: 'primary.main' }}
+              sx={{ display: { xs: 'inline-flex', lg: 'none' }, color: 'primary.main' }}
               aria-label={t('navbar.actions.menu')}
             >
               <MenuIcon />
@@ -242,15 +238,11 @@ export default function Navbar() {
 
               <Divider sx={{ display: { md: 'none' } }} />
 
-              <MenuItem component={Link} to={accountTo} onClick={closeMenu} sx={{ display: { md: 'none' } }}>
+              <MenuItem component={Link} to={accountTo} onClick={closeMenu} sx={{ display: { lg: 'none' } }}>
                 <ListItemIcon><AccountCircle fontSize="small" /></ListItemIcon>
                 {accountLabel}
               </MenuItem>
 
-              <MenuItem onClick={closeMenu} sx={{ display: { sm: 'none' } }}>
-                <ListItemIcon><SearchIcon fontSize="small" /></ListItemIcon>
-                {t('navbar.actions.search')}
-              </MenuItem>
 
               <MenuItem
                 onClick={() => { toggleMode(); closeMenu() }}

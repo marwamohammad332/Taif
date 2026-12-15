@@ -161,6 +161,29 @@ export default function AllProducts() {
               <ProductCard key={product.id} product={product} />
             ))}
         </Box>
+        <Box sx={{ mt: { xs: 2.5, sm: 3, md: 4 }, display: 'flex', justifyContent: 'end' }}>
+          <Typography
+            variant="body2"
+            component={Link}
+            to="/ProductsPage"
+            sx={{
+              display: 'inline-block',
+              textDecoration: 'none',
+              px: { xs: 1.5, sm: 2 },
+              py: 0.75,
+              bgcolor: 'primary.main',
+              color: 'primary.contrastText',
+              borderRadius: 9,
+              fontSize: { xs: '0.8rem', sm: '0.875rem' },
+              fontWeight: 500,
+              whiteSpace: 'nowrap',
+              '&:hover': { transform: 'scale(1.05)' },
+              transition: 'transform 0.3s',
+            }}
+          >
+            {t('products.ShopAllProducts')}
+          </Typography>
+        </Box>
       </Container>
     </Box>
   );

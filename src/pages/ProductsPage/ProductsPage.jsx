@@ -1,39 +1,181 @@
-import { Alert, Box, CircularProgress, Container, Typography } from '@mui/material'
-import React from 'react'
+import { Alert, Box, CircularProgress, Container, InputBase, Paper, Typography, Pagination, Select, MenuItem } from '@mui/material'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useProducts from '../../hooks/useProducts'
 import ProductCard from '../../component/Products/ProductCard';
+import SearchIcon from '@mui/icons-material/Search';
+import FiltterPaper from './FiltterPaper';
+
 
 export default function ProductsPage() {
-    const { data, isPending, isError, error } = useProducts();
+    const [page, setPage] = useState(1);
+    const [limit, setLimit] = useState(9);
+    const [sort, setSort] = useState('');
+    const [sortBy, setSortBy] = useState(undefined);
+    const [ascending, setAscending] = useState(undefined);
+    const [categoryId, setCategoryId] = useState('');
+    const [search, setSearch] = useState('');
+    const [searchInput, setSearchInput] = useState('');
+    const [minPrice, setMinPrice] = useState(undefined);
+    const [maxPrice, setMaxPrice] = useState(undefined);
+    const [minRate, setMinRate] = useState('');
+    const [maxRate, setMaxRate] = useState('');
+    const { data, isPending, isError } = useProducts({
+        minRate,
+        maxRate,
+        minPrice, maxPrice,
+        search: search, page, limit, sortBy,
+        ascending, categoryId
+    });
     const { t } = useTranslation()
-     if (isPending) return <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
-            <CircularProgress />
-        </Box>
-        if (isError) {
-            console.log(error);
-            return <Alert severity='error' >{t('products.loadError')}</Alert>
+
+    const totalPages = Math.ceil((data?.totalCount ?? 0) / limit);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setSearch(searchInput.trim());
+
+        }, 500);
+        return () => clearTimeout(timer);
+    }, [searchInput]);
+
+    const handleSortChange = (e) => {
+        const value = e.target.value;
+        setSort(value);
+
+
+        if (value === 'priceAsc') {
+            setSortBy('price');
+            setAscending(true);
+        } else if (value === 'priceDesc') {
+            setSortBy('price');
+            setAscending(false);
+        } else if (value === 'nameAsc') {
+            setSortBy('name');
+            setAscending(true);
+        } else if (value === 'nameDesc') {
+            setSortBy('name');
+            setAscending(false);
+        } else if (value === 'rateDesc') {
+            setSortBy('rate');
+            setAscending(false);
+        } else if (value === 'rateAsc') {
+            setSortBy('rate');
+            setAscending(true);
         }
+    };
+    console.log('current page:', page);
     return (
-        <Container sx={{ py: { xs: 2.5, sm: 3, md: 5 }, px: { xs: 1.5, sm: 3 } }}>
-            <Box sx={{ mb: { xs: 3, md: 6 } }}>
+        <Container sx={{ py: { xs: 2.5, sm: 3, md: 5 }, px: { xs: 1.5, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Box sx={{ mb: { xs: 3, md: 6 }, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
                 <Typography variant='h4' sx={{
                     color: 'primary.main', fontSize: { xs: '1.65rem', sm: '2.25rem', md: '3rem' },
                 }}>
-                    All Products
+                    {t('productsPage.title')}
                 </Typography>
+                <Paper
+                    variant="outlined"
+                    sx={{ display: 'flex', alignItems: 'center', px: 1.5, mt: 2, width: { xs: '100%', sm: 320 } }}
+                >
+                    <SearchIcon color="action" />
+                    <InputBase
+                        sx={{ ms: 1, flex: 1 }}
+                        placeholder={t('productsPage.searchPlaceholder')}
+                        value={searchInput}
+                        onChange={(e) => setSearchInput(e.target.value)}
+                        inputProps={{ 'aria-label': 'search' }}
+                    />
+                </Paper>
             </Box>
             <Box sx={{
                 display: 'grid',
                 gridTemplateColumns: {
-                    xs: 'repeat(2,1fr)', sm: 'repeat(3,1fr)', md: 'repeat(4,1fr)'
+                    xs: 'minmax(0, 1fr)',
+                    md: 'minmax(0, 260px) minmax(0, 1fr)',
                 },
-                gap: { xs: 1, sm: 2, md: 3 }
-            }}>
-                {data.map((product)=>(
-                    <ProductCard key={product.id} product={product} />
-                ))}
+                gap: { xs: 2, md: 3 },
+                alignItems: 'start'
+            }} >
+                <FiltterPaper
+                    categoryId={categoryId}
+                    onCategoryChange={(selectedId) => {
+                        setCategoryId(selectedId);
+                        setPage(1);
+                    }}
+                    onApply={({ minPrice: nextMin, maxPrice: nextMax }) => {
+                        setMinPrice((prev) => {
+                            if (prev !== nextMin) setPage(1);
+                            return nextMin;
+                        });
+                        setMaxPrice((prev) => {
+                            if (prev !== nextMax) setPage(1);
+                            return nextMax;
+                        });
+                    }}
+                    onRateApply={({ minRate: nextMin, maxRate: nextMax }) => {
+                        setMinRate((prev) => {
+                            if (prev !== nextMin) setPage(1);
+                            return nextMin;
+                        });
+                        setMaxRate((prev) => {
+                            if (prev !== nextMax) setPage(1);
+                            return nextMax;
+                        });
+                    }}
+                />
+                <Box>
+                    <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
+                        <Select size="small" displayEmpty value={sort} onChange={handleSortChange} sx={{ borderRadius: 90 }}>
+                            <MenuItem value="" disabled>{t('productsPage.sortPlaceholder')}</MenuItem>
+                            <MenuItem value="priceAsc">{t('productsPage.sort.priceAsc')}</MenuItem>
+                            <MenuItem value="priceDesc">{t('productsPage.sort.priceDesc')}</MenuItem>
+                            <MenuItem value="nameAsc">{t('productsPage.sort.nameAsc')}</MenuItem>
+                            <MenuItem value="nameDesc">{t('productsPage.sort.nameDesc')}</MenuItem>
+                            <MenuItem value="rateDesc">{t('productsPage.sort.rateDesc')}</MenuItem>
+                            <MenuItem value="rateAsc">{t('productsPage.sort.rateAsc')}</MenuItem>
+                        </Select>
+                    </Box>
+                    <Box>
+                        {isPending ? (
+                            <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+                                <CircularProgress />
+                            </Box>
+                        ) : isError ? (
+                            <Alert severity="error">{t('products.loadError')}</Alert>
+                        ) : data.data.length === 0 ? (
+                            <Typography>
+                                {t('productsPage.noProducts')}
+                            </Typography>
+                        ) : (
+                            <Box sx={{
+                                display: 'grid',
+                                gridTemplateColumns: { xs: 'repeat(2,1fr)', sm: 'repeat(3,1fr)' },
+                                gap: { xs: 1, sm: 2, md: 3 },
+                            }}>
+                                {data.data.map((product) => (
+                                    <ProductCard key={product.id} product={product} />
+                                ))}
+                            </Box>
+                        )}
+
+                        {totalPages > 1 && (
+                            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+                                <Pagination
+                                    count={totalPages}
+                                    page={page}
+                                    onChange={(e, value) => {
+                                        setPage(value);
+                                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                                    }}
+                                    color="primary"
+                                />
+                            </Box>
+                        )}
+                    </Box>
+                </Box>
+
             </Box>
+
 
         </Container >
     )

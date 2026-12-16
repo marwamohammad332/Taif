@@ -152,6 +152,7 @@ useEffect(() => {
           </Box>
         )}
       </Box>
+      <Divider />
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <Typography variant="subtitle2">
           {t('productsPage.filter.rating')}

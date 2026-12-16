@@ -631,7 +631,8 @@
       "min": "Min",
       "max": "Max",
       "apply": "Apply",
-      "reset": "Reset Filters"
+      "reset": "Reset Filters",
+      "rating": "Rating"
     }
   }
 }

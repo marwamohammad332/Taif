@@ -33,6 +33,21 @@ export default function CartItem({ item }) {
   return (
     <TableRow hover>
       <TableCell sx={{ py: { xs: 1.5, md: 3 } }}>
+        <Box
+    component="img"
+    src={item.productImage}
+    alt={item.productName}
+    sx={{
+      width: { xs: 56, md: 80 },
+      height: { xs: 56, md: 80 },
+      objectFit: 'cover',
+      borderRadius: 2,
+      display: 'block',
+    }}
+  />
+      </TableCell>
+
+      <TableCell sx={{ py: { xs: 1.5, md: 3 } }}>
         <Typography
           variant="body1"
           sx={{ fontWeight: 500, fontSize: { xs: '0.875rem', md: '1rem' } }}

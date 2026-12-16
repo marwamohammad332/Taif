@@ -441,6 +441,7 @@
     "layout": {
       "failedToLoad": "Failed to load cart items",
       "empty": "Your cart is empty",
+      "image": "Product image",
       "productDetails": "Product Details",
       "unitPrice": "Unit Price",
       "quantity": "Quantity",
@@ -461,6 +462,9 @@
       "title": "Order Summary",
       "secured": "TAIF Secured",
       "subtotal": "Subtotal",
+      "Discoun": "Discoun",
+      "estimatedTotal": "Estimated Total",
+      "includesVat": "Includes VAT & local charges",
       "checkout": "Proceed to Checkout"
     },
     "header": {

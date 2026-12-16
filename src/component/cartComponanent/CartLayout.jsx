@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 export default function CartLayout() {
   const { t } = useTranslation();
   const { data, isPending, isError } = useCart();
-
+console.log(data)
  if (isPending) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
@@ -45,6 +45,9 @@ export default function CartLayout() {
             <Table sx={{ minWidth: { xs: 520, sm: 600 } }}>
               <TableHead>
                 <TableRow>
+                  <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                    {t('cart.layout.image')}
+                  </TableCell>
                   <TableCell sx={{ width: '40%', whiteSpace: 'nowrap' }}>
                     {t('cart.layout.productDetails')}
                   </TableCell>
@@ -122,7 +125,7 @@ export default function CartLayout() {
         </Paper>
       </Box>
 
-      <CartSummary total={data?.cartTotal} />
+      <CartSummary subtotal={data?.subTotal} totalDiscount={data?.totalDiscount} cartTotal={data?.cartTotal} />
     </Box>
   );
 }

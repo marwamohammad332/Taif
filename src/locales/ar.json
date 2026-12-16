@@ -441,6 +441,7 @@
       "layout": {
         "failedToLoad": "تعذر تحميل عناصر السلة",
         "empty": "سلتك فارغة",
+        "image": "صورة المنتج",
         "productDetails": "تفاصيل المنتج",
         "unitPrice": "سعر الوحدة",
         "quantity": "الكمية",
@@ -461,6 +462,9 @@
         "title": "ملخص الطلب",
         "secured": "حماية طيف",
         "subtotal": "المجموع الفرعي",
+        "Discoun": "مجموع الخصم",
+        "estimatedTotal": "المجموع التقديري",
+        "includesVat": "يشمل الضريبة والرسوم المحلية",
         "checkout": "إتمام الشراء"
       },
       "header": {

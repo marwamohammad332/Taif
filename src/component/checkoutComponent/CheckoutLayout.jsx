@@ -122,6 +122,18 @@ export default function CheckoutLayout() {
               key={item.productId}
               sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}
             >
+              <Box
+                  component="img"
+                  src={item.productImage}
+                  alt={item.productName}
+                  sx={{
+                    width: { xs: 56, md: 80 },
+                    height: { xs: 56, md: 80 },
+                    objectFit: 'cover',
+                    borderRadius: 2,
+                    display: 'block',
+                  }}
+                />
               <Typography variant="body1" sx={{ flex: 2, fontWeight: 500, minWidth: 0 }}>
                 {item.productName}
               </Typography>

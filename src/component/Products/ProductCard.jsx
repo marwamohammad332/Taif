@@ -13,7 +13,6 @@ export default function ProductCard({ product }) {
   const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
   const { t } = useTranslation();
   const hasDiscount = Number(product.discount) > 0;
-  const rateValue = Number(product?.rate ?? 0);
 
   const handeleAddToCart = () => {
     if (!token) {
@@ -97,14 +96,14 @@ export default function ProductCard({ product }) {
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             <Rating
-              value={rateValue}
+              value={product.rate}
               precision={0.5}
               readOnly
               size="small"
               emptyIcon={<StarIcon style={{ opacity: 0.35 }} fontSize="inherit" />}
             />
             <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-              {rateValue.toFixed(1)}
+              {product.rate.toFixed(1)}
             </Typography>
           </Box>
         </CardContent>

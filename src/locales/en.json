@@ -638,5 +638,34 @@
       "reset": "Reset Filters",
       "rating": "Rating"
     }
+  },
+  "productDetails": {
+    "loadError": "Failed to load product",
+    "addedToCart": "Added to cart!",
+    "addToCartError": "Failed to add item to the cart",
+    "brand": "TAIF BOTANICALS",
+    "authentic": "Authentic Guarantee",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "noReviews": "No reviews yet",
+    "reviews_one": "({{count}} review)",
+    "reviews_other": "({{count}} reviews)",
+    "customerReviews": "Customer Reviews",
+    "save": "Save {{discount}}% OFF",
+    "addToCart": "Add to cart",
+    "features": {
+      "express": {
+        "title": "Express 48h",
+        "subTitle": "WB & Jerusalem"
+      },
+      "returns": {
+        "title": "14-Day Free",
+        "subTitle": "Easy returns"
+      },
+      "genuine": {
+        "title": "100% Genuine",
+        "subTitle": "Direct batch import"
+      }
+    }
   }
 }

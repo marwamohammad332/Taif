@@ -5,6 +5,7 @@ import useRemoveCartItem from '../../hooks/useRemoveCartItem ';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 export default function CartItem({ item }) {
   const { t } = useTranslation();
@@ -31,7 +32,7 @@ export default function CartItem({ item }) {
   };
 
   return (
-    <TableRow hover>
+    <TableRow component={Link} to={`/Products/${item.productId}`} hover sx={{textDecoration:'none'}} >
       <TableCell sx={{ py: { xs: 1.5, md: 3 } }}>
         <Box
     component="img"

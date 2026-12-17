@@ -638,5 +638,38 @@
         "reset": "إعادة ضبط",
         "rating": "التقييم"
       }
+    },
+    "productDetails": {
+      "loadError": "تعذر تحميل المنتج",
+      "addedToCart": "تمت الإضافة إلى السلة!",
+      "addToCartError": "فشل إضافة المنتج إلى السلة",
+      "brand": "طيف للمنتجات الطبيعية",
+      "authentic": "ضمان الأصالة",
+      "inStock": "متوفر",
+      "outOfStock": "غير متوفر",
+      "noReviews": "لا توجد تقييمات بعد",
+      "reviews_zero": "({{count}} تقييم)",
+      "reviews_one": "(تقييم واحد)",
+      "reviews_two": "(تقييمان)",
+      "reviews_few": "({{count}} تقييمات)",
+      "reviews_many": "({{count}} تقييماً)",
+      "reviews_other": "({{count}} تقييم)",
+      "customerReviews": "تقييمات العملاء",
+      "save": "وفّر {{discount}}%",
+      "addToCart": "أضف إلى السلة",
+      "features": {
+        "express": {
+          "title": "توصيل سريع 48 ساعة",
+          "subTitle": "الضفة والقدس"
+        },
+        "returns": {
+          "title": "إرجاع مجاني 14 يوم",
+          "subTitle": "إرجاع بسهولة"
+        },
+        "genuine": {
+          "title": "أصلي 100%",
+          "subTitle": "استيراد مباشر"
+        }
+      }
     }
   }

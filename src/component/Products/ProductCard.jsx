@@ -1,4 +1,4 @@
-import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Chip, Rating, Typography } from '@mui/material';
+import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Chip, Rating, Typography, IconButton } from '@mui/material';
 import React from 'react';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import StarIcon from '@mui/icons-material/Star';
@@ -7,12 +7,21 @@ import useAddToCart from '../../hooks/useAddToCart';
 import { useAuthStore } from '../../store/useAuthStore';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import useToggleWishlist from '../../hooks/wishlist/useToggleWishlist';
+import useWishlist from '../../hooks/wishlist/useWishlist';
 
 export default function ProductCard({ product }) {
   const token = useAuthStore((state) => state.token);
   const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
+  const { mutate: toggleWishlist, isPending: wishlistPending } = useToggleWishlist();
+  const { data: wishlistData } = useWishlist();
   const { t } = useTranslation();
-  const hasDiscount = Number(product.discount) > 0;
+
+  const wishlistIds = wishlistData?.map((item) => item.productId) ?? [];
+  const isInWishlist = product.isInWishlist || wishlistIds.includes(product.id);
+  const hasDiscount = product.discount > 0;
 
   const handeleAddToCart = () => {
     if (!token) {
@@ -25,6 +34,28 @@ export default function ProductCard({ product }) {
       },
       onError: () => {
         toast.error(t('products.addError'));
+      },
+    });
+  };
+
+  const handleToggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!token) {
+      toast.warning(t('products.loginRequired'));
+      return;
+    }
+
+    toggleWishlist(product.id, {
+      onSuccess: () => {
+        toast.success(
+          isInWishlist ? t('wishlist.removedSuccess') : t('wishlist.addedSuccess')
+        );
+      },
+      onError: (err) => {
+        console.log('toggleWishlist error:', err?.response?.status, err?.response?.data, err);
+        toast.error(err?.response?.data?.message || t('wishlist.toggleError'));
       },
     });
   };
@@ -43,12 +74,8 @@ export default function ProductCard({ product }) {
         backgroundColor: 'navBackground.main',
       }}
     >
-      <CardActionArea
-        component={Link}
-        to={`/Products/${product.id}`}
-        sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
-      >
-        <Box sx={{ position: 'relative' }}>
+      <Box sx={{ position: 'relative' }}>
+        <Box component={Link} to={`/Products/${product.id}`} sx={{ display: 'block' }}>
           <CardMedia
             component="img"
             image={product.image}
@@ -60,22 +87,56 @@ export default function ProductCard({ product }) {
               filter: theme.palette.mode === 'dark' ? 'brightness(0.7)' : 'none',
             })}
           />
-          {product.discount > 0 && (
-            <Chip
-              label={`-${product.discount}%`}
-              size="small"
-              sx={{
-                position: 'absolute',
-                top: 8,
-                right: 8,
-                fontWeight: 'bold',
-                bgcolor: 'warning.light',
-                color: 'warning.dark',
-              }}
-            />
-          )}
         </Box>
 
+        <IconButton
+          onClick={handleToggleWishlist}
+          disabled={wishlistPending}
+          aria-label="toggle wishlist"
+          size="small"
+          sx={{
+            position: 'absolute',
+            top: 8,
+            insetInlineStart: 8,
+            bgcolor: 'white.light',
+            color: isInWishlist ? 'primary.main' : 'text.primary',
+            backdropFilter: 'blur(6px)',
+            transition: 'transform 0.2s ease, background-color 0.2s ease, color 0.2s ease',
+            '&:hover': {
+              bgcolor: 'white.main',
+              transform: 'scale(1.1)',
+              color: 'primary.main',
+            },
+          }}
+        >
+          {isInWishlist ? (
+            <FavoriteIcon fontSize="small" />
+          ) : (
+            <FavoriteBorderIcon fontSize="small" />
+          )}
+        </IconButton>
+
+        {product.discount > 0 && (
+          <Chip
+            label={`-${product.discount}%`}
+            size="small"
+            sx={{
+              position: 'absolute',
+              top: 8,
+              right: 8,
+              fontWeight: 'bold',
+              bgcolor: 'warning.light',
+              color: 'warning.dark',
+            }}
+          />
+        )}
+      </Box>
+
+      <CardActionArea
+        component={Link}
+        to={`/Products/${product.id}`}
+        sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
+      >
         <CardContent
           sx={{
             flexGrow: 1,
@@ -103,7 +164,7 @@ export default function ProductCard({ product }) {
               emptyIcon={<StarIcon style={{ opacity: 0.35 }} fontSize="inherit" />}
             />
             <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-              {product.rate.toFixed(1)}
+              {Number(product.rate || 0).toFixed(1)}
             </Typography>
           </Box>
         </CardContent>
@@ -119,14 +180,7 @@ export default function ProductCard({ product }) {
           pt: 0.5,
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            minWidth: 0,
-            gap: 0.3,
-          }}
-        >
+        <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, gap: 0.3 }}>
           <Typography
             variant="h6"
             sx={{

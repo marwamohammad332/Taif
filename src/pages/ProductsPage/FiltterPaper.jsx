@@ -13,6 +13,11 @@ const filterFieldSx = {
   },
   '& .MuiOutlinedInput-input': {
     fontSize: '0.75rem',
+    '&::-webkit-outer-spin-button, &::-webkit-inner-spin-button': {
+      WebkitAppearance: 'none',
+      margin: 0,
+    },
+    MozAppearance: 'textfield',
   },
   '& .MuiInputLabel-root': {
     fontSize: '0.75rem',

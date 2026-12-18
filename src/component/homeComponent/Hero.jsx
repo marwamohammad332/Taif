@@ -10,7 +10,8 @@ import HeroBar from './HeroBar';
 export default function Hero() {
     return (
         <>
-        <Container>
+        <Container sx={{pt: { xs: 3, sm: 4 },
+                    px: { xs: 2, sm: 3 }}}>
            <SwiperHero />
         </Container>
         <HeroBar />

@@ -96,6 +96,7 @@
       "failedToLoad": "تعذر تحميل العروض"
     },
     "home": {
+      "welcomeBack": "أهلاً بعودتك!",
       "categories": {
         "FailedtoloadCategories": "تعذر تحميل الفئات",
         "title": "تسوق حسب الفئات",
@@ -242,6 +243,17 @@
       "NewArrivals": "وصل حديثاً",
       "Deals": "العروض",
       "ShopAllProducts": "تسوق كافة المنتجات"
+    },
+    "wishlist": {
+      "title": "قائمة المفضلة",
+      "savedItems": "العناصر المحفوظة",
+      "item": "عنصر",
+      "items": "عناصر",
+      "empty": "قائمة المفضلة فارغة.",
+      "loadError": "تعذر تحميل قائمة المفضلة",
+      "addedSuccess": "تمت الإضافة إلى المفضلة",
+      "removedSuccess": "تمت الإزالة من المفضلة",
+      "toggleError": "تعذر تحديث المفضلة"
     },
     "slideOne": {
       "badge": "عروض لفترة محدودة",
@@ -657,6 +669,14 @@
       "customerReviews": "تقييمات العملاء",
       "save": "وفّر {{discount}}%",
       "addToCart": "أضف إلى السلة",
+      "addReview": "أضف تقييمك",
+      "ratingLabel": "تقييمك:",
+      "reviewPlaceholder": "اكتب تعليقك عن المنتج...",
+      "submitReview": "إرسال التقييم",
+      "submittingReview": "جاري الإرسال...",
+      "reviewAdded": "تم إضافة التقييم بنجاح!",
+      "reviewError": "تعذر إضافة التقييم",
+      "reviewValidationError": "يرجى اختيار التقييم وكتابة تعليق",
       "features": {
         "express": {
           "title": "توصيل سريع 48 ساعة",
@@ -671,5 +691,107 @@
           "subTitle": "استيراد مباشر"
         }
       }
+    },
+    "login": {
+      "brand": "طيف",
+      "tagline": "كل ما تحتاجه عائلتك",
+      "welcomeBack": "مرحباً بعودتك",
+      "subtitle": "سجّل الدخول لإدارة طلباتك والعناصر المحفوظة",
+      "loginFailed": "فشل تسجيل الدخول",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "مثال: layla@example.com",
+      "passwordLabel": "كلمة المرور",
+      "rememberMe": "تذكرني",
+      "forgotPassword": "هل نسيت كلمة المرور؟",
+      "signIn": "تسجيل الدخول",
+      "loading": "جارٍ التحميل...",
+      "continueAsGuest": "المتابعة كضيف",
+      "noAccount": "ليس لديك حساب؟",
+      "createOne": "أنشئ حساباً",
+      "switchToEnglish": "Switch to English",
+      "switchToArabic": "التبديل إلى العربية"
+    },
+    "register": {
+      "brand": "طيف",
+      "tagline": "كل ما تحتاجه عائلتك",
+      "title": "أنشئ حسابك",
+      "subtitle": "انضم إلى طيف للحصول على عروض عائلية حصرية، إتمام طلب سريع، وتتبع الطلبات",
+      "registerFailed": "فشل إنشاء الحساب",
+      "fullNameLabel": "الاسم الكامل",
+      "fullNamePlaceholder": "مثال: ليلى منصور",
+      "userNameLabel": "اسم المستخدم",
+      "userNamePlaceholder": "مثال: LaylaMansour",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "مثال: layla@example.com",
+      "emailHint": "سيتم إرسال التأكيد والإيصالات الرقمية إلى هنا",
+      "mobileLabel": "رقم الجوال",
+      "mobilePlaceholder": "5xx-xxx-xxx",
+      "phoneHint": "الصيغة الإقليمية المعتمدة (+970 / +972)",
+      "smsHint": "لتتبع الطلب عبر الرسائل النصية",
+      "looksGood": "يبدو جيداً",
+      "passwordLabel": "كلمة المرور",
+      "securityStrength": "قوة الأمان",
+      "strength": {
+        "weak": "ضعيفة",
+        "fair": "متوسطة",
+        "good": "جيدة",
+        "strong": "كلمة مرور قوية"
+      },
+      "agreePrefix": "أوافق على",
+      "termsOfService": "شروط الخدمة",
+      "and": "و",
+      "privacyPolicy": "سياسة الخصوصية",
+      "agreeSuffix": "لـ TAIF، بما في ذلك قواعد أمان الشراء للعائلة.",
+      "termsRequired": "يجب الموافقة على الشروط للمتابعة",
+      "createAccount": "إنشاء حساب",
+      "loading": "جارٍ التحميل...",
+      "alreadyHaveAccount": "لديك حساب بالفعل؟",
+      "signIn": "تسجيل الدخول",
+      "switchToEnglish": "Switch to English",
+      "switchToArabic": "التبديل إلى العربية"
+    },
+    "authNavBar": {
+      "backToStore": "العودة إلى المتجر"
+    },
+    "resetPassword": {
+      "brand": "طيف",
+      "tagline": "كل ما تحتاجه عائلتك",
+      "title": "إعادة تعيين كلمة المرور",
+      "subtitle": "أدخل رمز التحقق المرسل إلى بريدك الإلكتروني واختر كلمة مرور جديدة.",
+      "stepVerification": "الخطوة 2 • التحقق",
+      "encrypted": "مشفر",
+      "codeLabel": "أدخل رمز التأكيد المكوّن من 4 أرقام",
+      "newPasswordLabel": "كلمة المرور الجديدة",
+      "securityStrength": "قوة الأمان",
+      "strength": {
+        "weak": "ضعيفة",
+        "fair": "متوسطة",
+        "good": "جيدة",
+        "strong": "كلمة مرور قوية"
+      },
+      "confirmPasswordLabel": "تأكيد كلمة المرور",
+      "passwordsMatch": "كلمتا المرور متطابقتان",
+      "updatePassword": "تحديث كلمة المرور",
+      "loading": "جارٍ التحميل...",
+      "invalidCode": "رمز غير صالح، يرجى المحاولة مرة أخرى",
+      "backToSignIn": "العودة إلى تسجيل الدخول",
+      "switchToEnglish": "Switch to English",
+      "switchToArabic": "التبديل إلى العربية"
+    },
+    "sendCode": {
+      "brand": "طيف",
+      "tagline": "كل ما تحتاجه عائلتك",
+      "title": "التحقق والأمان",
+      "subtitle": "أدخل بريدك الإلكتروني المسجل لاستلام رمز التحقق.",
+      "stepIdentification": "الخطوة 1 • تحديد الهوية",
+      "encrypted": "مشفر",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "مثال: name@domain.com",
+      "sendCodeButton": "إرسال الرمز",
+      "loading": "جارٍ التحميل...",
+      "failed": "فشل الإرسال",
+      "backToSignIn": "العودة إلى تسجيل الدخول",
+      "switchToEnglish": "Switch to English",
+      "switchToArabic": "التبديل إلى العربية"
     }
   }

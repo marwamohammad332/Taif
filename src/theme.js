@@ -22,13 +22,13 @@ const lightPalette = {
     tertiary: {
         main: '#42474D',
         dark: '#18232c',
-        light:'#73777E'
+        light: '#73777E'
     },
     navBackground: {
         main: '#F7F9FFED'
     },
-    footerbg:{
-        main:'#EDF4FF'
+    footerbg: {
+        main: '#EDF4FF'
     },
     white: {
         main: '#ffffff',
@@ -40,20 +40,20 @@ const lightPalette = {
         main: '#B34045',
         dark: '#291715',
         light: '#FEDAD7',
-        clear:'#573F3D',
+        clear: '#573F3D',
         hover: '#b45358'
     },
     success: {
         main: '#506761',
         light: '#CBE5DC',
-        dark:'#4C635C26'
+        dark: '#4C635C26'
     },
     background: {
         default: '#ffffff'
     },
     text: {
         primary: '#42474D',
-        dark:'#0E1D29'
+        dark: '#0E1D29'
     }
 }
 const darkPalette = {
@@ -61,7 +61,7 @@ const darkPalette = {
     primary: {
         main: '#7B9BB8',
         light: '#A5BFD6',
-        lighter: '#2A3F54',  
+        lighter: '#2A3F54',
         dark: '#5A7C9A',
         darker: '#3F5F7D',
         contrastText: '#0F172A',
@@ -77,7 +77,7 @@ const darkPalette = {
     tertiary: {
         main: '#8FA3B8',
         dark: '#0B141C',
-        light:'#acafb2'
+        light: '#acafb2'
     },
     navBackground: {
         main: '#141E27',
@@ -86,25 +86,25 @@ const darkPalette = {
         main: '#101A23',
     },
     white: {
-        main: '#ffffff',
-        dark: '#ffffff33',
-        light: '#ffffffe6',
-        hover: '#d6d0d0',
+        main: '#A5BFD6',
+        dark: '#7B9BB8',
+        light: '#A5BFD6E6',
+        hover: '#C5D8E8',
     },
     warning: {
         main: '#E0686D',
-        light: '#3A1F20',     
+        light: '#3A1F20',
         dark: '#B34045',
-        clear:'#D4B5B2',
+        clear: '#D4B5B2',
         hover: '#E98388',
     },
     error: {
         main: '#F28B82',
     },
     success: {
-        main: '#6EE7B7',      
+        main: '#6EE7B7',
         light: '#132E25',
-        dark:'#6E948833'
+        dark: '#6E948833'
     },
     background: {
         default: '#141E27',
@@ -115,12 +115,12 @@ const darkPalette = {
         dark: '#F2F6FA',
     }
 };
-export const getTheme = (mode,direction) => {
+export const getTheme = (mode, direction) => {
     return createTheme({
-        direction :direction,
+        direction: direction,
         palette: mode === 'light' ? lightPalette : darkPalette,
         typography: {
-            fontFamily:direction== "rtl"? 'Cairo Variable':'Roboto',
+            fontFamily: direction == "rtl" ? 'Cairo Variable' : 'Roboto',
             h1: {
                 fontSize: '3.5rem',
                 lineHeight: '3.5rem',
@@ -134,22 +134,22 @@ export const getTheme = (mode,direction) => {
                 lineHeight: '2.5rem',
                 fontWeight: '700'
             },
-            h4:{
-                fontSize:'1.75rem', //28px
-                lineHeight:'2rem', 
+            h4: {
+                fontSize: '1.75rem', //28px
+                lineHeight: '2rem',
                 fontWeight: '600'
             },
-             h5:{
-                fontSize:'1.5rem', //24px
-                lineHeight:'1.5rem',
-                fontWeight:'600'
+            h5: {
+                fontSize: '1.5rem', //24px
+                lineHeight: '1.5rem',
+                fontWeight: '600'
             },
-            h6:{
+            h6: {
                 fontSize: '1rem',
                 lineHeight: '1.5rem',
                 fontWeight: '600'
             },
-            h7:{
+            h7: {
                 fontSize: '0.875rem',//14px
                 lineHeight: '1.25rem',
                 fontWeight: '600'
@@ -171,27 +171,37 @@ export const getTheme = (mode,direction) => {
 
             }
         },
-        shape:{
-            borderRadius:4
+        shape: {
+            borderRadius: 4
         },
-        components:{
-            MuiTextField:{
-                defaultProps:{
-                    fullWidth:true,
-                    margin:'normal',
+        components: {
+            MuiTextField: {
+                defaultProps: {
+                    fullWidth: true,
+                    margin: 'normal',
                 }
+            }, MuiOutlinedInput: {
+                styleOverrides: {
+                    input: ({ theme }) => ({
+                        '&:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus': {
+                            WebkitBoxShadow: `0 0 0 100px ${theme.palette.secondary.main} inset`,
+                            WebkitTextFillColor: theme.palette.text.primary,
+                            caretColor: theme.palette.text.primary,
+                        },
+                    }),
+                },
             },
-            MuiPaper:{
-                styleOverrides:{
-                    root:{
-                        borderRadius:12
+            MuiPaper: {
+                styleOverrides: {
+                    root: {
+                        borderRadius: 12
                     }
                 }
             },
-            MuiButton:{
-                styleOverrides:{
-                    root:{
-                        borderRadius:900
+            MuiButton: {
+                styleOverrides: {
+                    root: {
+                        borderRadius: 900
                     }
                 }
             }
@@ -199,4 +209,3 @@ export const getTheme = (mode,direction) => {
     });
 }
 
- 

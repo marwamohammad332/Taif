@@ -96,6 +96,7 @@
     "failedToLoad": "Failed to load deals"
   },
   "home": {
+    "welcomeBack": "Welcome back!",
     "categories": {
       "FailedtoloadCategories": "Failed to load Categories",
       "title": "Shop by Categories",
@@ -242,6 +243,17 @@
     "NewArrivals": "New Arrivals",
     "Deals": "Deals",
     "ShopAllProducts": "Shop All Products"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "savedItems": "My Saved Items",
+    "item": "item",
+    "items": "items",
+    "empty": "Your wishlist is empty.",
+    "loadError": "Failed to load wishlist",
+    "addedSuccess": "Added to wishlist",
+    "removedSuccess": "Removed from wishlist",
+    "toggleError": "Failed to update wishlist"
   },
   "slideOne": {
     "badge": "LIMITED TIME OFFERS",
@@ -653,6 +665,13 @@
     "customerReviews": "Customer Reviews",
     "save": "Save {{discount}}% OFF",
     "addToCart": "Add to cart",
+    "ratingLabel": "Your rating:",
+    "reviewPlaceholder": "Write your review...",
+    "submitReview": "Submit Review",
+    "submittingReview": "Submitting...",
+    "reviewAdded": "Review added!",
+    "reviewError": "Failed to add review",
+    "reviewValidationError": "Please select a rating and write a comment",
     "features": {
       "express": {
         "title": "Express 48h",
@@ -667,5 +686,107 @@
         "subTitle": "Direct batch import"
       }
     }
+  },
+  "login": {
+    "brand": "TAIF",
+    "tagline": "Everything for your family",
+    "welcomeBack": "Welcome back",
+    "subtitle": "Sign in to manage your orders and saved items",
+    "loginFailed": "Login Failed",
+    "emailLabel": "Email",
+    "emailPlaceholder": "e.g. layla@example.com",
+    "passwordLabel": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign in",
+    "loading": "Loading...",
+    "continueAsGuest": "Continue as guest",
+    "noAccount": "Don't have an account?",
+    "createOne": "Create one",
+    "switchToEnglish": "Switch to English",
+    "switchToArabic": "التبديل إلى العربية"
+  },
+  "register": {
+    "brand": "TAIF",
+    "tagline": "Everything for your family",
+    "title": "Create your account",
+    "subtitle": "Join TAIF for exclusive family offers, fast checkout, and order tracking",
+    "registerFailed": "Registration Failed",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "e.g. Layla Mansour",
+    "userNameLabel": "User Name",
+    "userNamePlaceholder": "e.g. LaylaMansour",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "e.g. layla@example.com",
+    "emailHint": "Confirmation and digital receipts will be sent here",
+    "mobileLabel": "Mobile Number",
+    "mobilePlaceholder": "5xx-xxx-xxx",
+    "phoneHint": "Standard regional format (+970 / +972)",
+    "smsHint": "For SMS tracking",
+    "looksGood": "Looks good",
+    "passwordLabel": "Password",
+    "securityStrength": "Security strength",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong password"
+    },
+    "agreePrefix": "I agree to TAIF's",
+    "termsOfService": "Terms of Service",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy",
+    "agreeSuffix": ", including family purchase safety rules.",
+    "termsRequired": "You must agree to the terms to continue",
+    "createAccount": "Create account",
+    "loading": "Loading...",
+    "alreadyHaveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "switchToEnglish": "Switch to English",
+    "switchToArabic": "التبديل إلى العربية"
+  },
+  "authNavBar": {
+    "backToStore": "Back to store"
+  },
+  "resetPassword": {
+    "brand": "TAIF",
+    "tagline": "Everything for your family",
+    "title": "Reset Password",
+    "subtitle": "Enter the verification code we sent to your email and choose a new password.",
+    "stepVerification": "STEP 2 • VERIFICATION",
+    "encrypted": "Encrypted",
+    "codeLabel": "Enter 4-digit confirmation code",
+    "newPasswordLabel": "New Password",
+    "securityStrength": "Security strength",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong password"
+    },
+    "confirmPasswordLabel": "Confirm Password",
+    "passwordsMatch": "Passwords match",
+    "updatePassword": "Update Password",
+    "loading": "Loading...",
+    "invalidCode": "Invalid code, please try again",
+    "backToSignIn": "Back to Sign in",
+    "switchToEnglish": "Switch to English",
+    "switchToArabic": "التبديل إلى العربية"
+  },
+  "sendCode": {
+    "brand": "TAIF",
+    "tagline": "Everything for your family",
+    "title": "Verification & Security",
+    "subtitle": "Enter your registered email to receive a 6-digit verification code.",
+    "stepIdentification": "STEP 1 • IDENTIFICATION",
+    "encrypted": "Encrypted",
+    "emailLabel": "Email",
+    "emailPlaceholder": "e.g. name@domain.com",
+    "sendCodeButton": "Send code",
+    "loading": "Loading...",
+    "failed": "Failed",
+    "backToSignIn": "Back to Sign in",
+    "switchToEnglish": "Switch to English",
+    "switchToArabic": "التبديل إلى العربية"
   }
 }

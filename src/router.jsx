@@ -9,7 +9,6 @@ import ProfileInfo from "./pages/Profile/ProfileInfo";
 import ProfileMyOrder from "./pages/Profile/ProfileMyOrder";
 import Register from "./pages/Register/Register";
 import ResetPassword from "./pages/ResetPassword/ResetPassword";
-import SearchResult from "./pages/SearchResult/SearchResult";
 import SendCode from "./pages/SendCode/SendCode";
 import Mainlayout from "./layOuts/MainLayOut";
 import AuthLayout from "./layOuts/AuthLayout";
@@ -55,10 +54,7 @@ const router = createBrowserRouter([
             }, {
                 path: 'Products/:id',
                 element: <ProductDetails />
-            }, {
-                path: 'SearchResult',
-                element: <SearchResult />
-            }, {
+            },  {
                 element: <ProtectedRouter />,
                 children: [
                     {

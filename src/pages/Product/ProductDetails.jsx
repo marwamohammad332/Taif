@@ -12,8 +12,7 @@ import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
 import ProductGrid from '../../component/ProductsDet/ProductGrid';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import Reviwes from '../../component/ProductsDet/Reviews';
 
 
 const itemSx = {
@@ -23,17 +22,20 @@ const itemSx = {
   whiteSpace: 'nowrap',
 };
 export default function ProductDetails() {
+   const { id } = useParams();
   const token = useAuthStore((state) => state.token);
   const navigate = useNavigate();
+  const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
+  const { data, isPending, isError } = useProduct(id);
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
   const isRtl = language === 'ar';
-  const { id } = useParams();
+ 
   const [showReviews, setShowReviews] = useState(false);
-  const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
-  const { data, isPending, isError } = useProduct(id);
-  console.log(data)
-
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState('');
+  
+ 
 
   if (isPending) return <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
     <CircularProgress />
@@ -101,7 +103,7 @@ export default function ProductDetails() {
             color="text.primary"
             sx={{ ...itemSx, fontWeight: 500 }}
           >
-           {t('navbar.links.categories')}
+            {t('navbar.links.categories')}
           </Link>
           <Typography sx={{ ...itemSx, fontWeight: 500, color: 'text.secondary', whiteSpace: 'normal' }}>
             {data.name}
@@ -116,38 +118,7 @@ export default function ProductDetails() {
           borderBottomWidth: 3
         }} />
 
-        <Box id="reviews" sx={{ scrollMarginTop: 100 }}>
-          <Button
-            fullWidth
-            color="inherit"
-            onClick={() => setShowReviews((prev) => !prev)}
-            endIcon={showReviews ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-            aria-expanded={showReviews}
-            sx={{
-              justifyContent: 'space-between',
-              textTransform: 'none',
-              px: { xs: 1, md: 4 },
-            }}
-          >
-            <Typography variant="h5" sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}>
-              {t('productDetails.customerReviews')} ({reviewsCount})
-            </Typography>
-          </Button>
-
-          <Collapse in={showReviews} unmountOnExit>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 2 }}>
-              {reviewsCount === 0 ? (
-                <Typography sx={{ color: 'text.dark' }}>
-                  {t('productDetails.noReviews')}
-                </Typography>
-              ) : (
-                data.reviews.map((review, index) => (
-                  <ReviewItem key={review.id ?? index} review={review} />
-                ))
-              )}
-            </Box>
-          </Collapse>
-        </Box>
+        <Reviwes data={data} reviewsCount={reviewsCount} showReviews={showReviews} setShowReviews={setShowReviews} t={t} />
       </Container>
 
     </>

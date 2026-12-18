@@ -1,9 +1,7 @@
-
-import { Box, Container, IconButton, Button, InputAdornment, TextField, Typography, Checkbox, Link, Alert, Paper } from '@mui/material'
+import { Box, Container, Button, InputAdornment, InputLabel, FormControl, TextField, Typography, Checkbox, Link, Alert, Paper, Divider } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { Link as RouterLink, useNavigate } from 'react-router';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import Divider from '@mui/material/Divider';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import LanguageIcon from '@mui/icons-material/Language';
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
@@ -14,16 +12,46 @@ import { loginSchema } from "../../Validation/authSchemas";
 import axios from 'axios';
 import { useState } from 'react';
 import { useAuthStore } from '../../store/useAuthStore';
+import AuthNavBar from '../../component/AuthNavBar';
+import { useLanguageStore } from '../../store/languageStore';
+import { useTranslation } from 'react-i18next';
 
+const fieldInputSx = {
+  '& .MuiOutlinedInput-root': {
+    backgroundColor: 'secondary.main',
+    borderRadius: 2,
+    p: { xs: '0.75rem', sm: '0.875rem' },
+    fontSize: { xs: '0.8125rem', sm: '0.875rem' },
+    '& fieldset': { border: 'none' },
+  },
+  '& .MuiFormHelperText-root': {
+    mx: 0.5,
+    mt: 0.75,
+    lineHeight: 1.5,
+    fontSize: '0.75rem',
+  },
+};
+
+const primaryButtonSx = {
+  mb: { xs: 1.75, sm: 2.5 },
+  py: { xs: 1.35, md: 1.75 },
+  fontSize: { xs: '0.8125rem', md: '0.875rem' },
+  fontWeight: 500,
+  letterSpacing: '0.02rem',
+  lineHeight: 1.4,
+  textTransform: 'none',
+};
 
 export default function Login() {
-  const login = useAuthStore ((state)=> state.login);
-  const navigate = useNavigate()
+  const { t } = useTranslation();
+  const language = useLanguageStore((state) => state.language);
+  const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
+  const login = useAuthStore((state) => state.login);
+  const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);
   const [success, setSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-
 
   const {
     register,
@@ -35,15 +63,12 @@ export default function Login() {
     mode: "onChange",
   });
 
-
-
   const onSubmit = async (data) => {
     console.log(data);
     try {
       const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Login', data);
-       const token = response.data.accessToken;
-       login(token);
-; 
+      const token = response.data.accessToken;
+      login(token);
       console.log(response.data);
 
       if (rememberMe) {
@@ -56,172 +81,259 @@ export default function Login() {
     } catch (err) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       console.log(err.response);
-      setServerError('Login Failed');
+      setServerError(t('login.loginFailed'));
     }
   };
 
-
-
-
   return (
-    <>
-      <Box component={'main'} sx={{  minHeight: '100vh', py: { xs: '16px', sm: '32px' } }}>
-        <Container maxWidth='sm' sx={{ textAlign: 'center', px: { xs: 2, sm: 3 } }}>
-          <Paper sx={{
+    <Box
+      sx={{
+        minHeight: '100vh',
+        overflowX: 'clip',
+        bgcolor: 'background.default',
+        py: { xs: 1.5, sm: 3, md: 4 },
+        backgroundImage:
+          'radial-gradient(circle at 20% 25%, rgba(104, 138, 168, 0.22), rgba(126, 144, 171, 0.45) 45%, transparent 75%)',
+      }}
+    >
+      <Container maxWidth='sm' sx={{ textAlign: 'center', px: { xs: 1.5, sm: 3 } }}>
+        <AuthNavBar />
+        <Paper
+          sx={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'center', width: '100%',
+            justifyContent: 'center',
+            width: '100%',
             maxWidth: 480,
             boxSizing: 'border-box',
             mx: 'auto',
-            p: { xs: 2.5, sm: 4 }, mt: '16px', borderRadius: '12px',
-            boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)'
-          }}>
-            <Box sx={{ mb: '16px', textAlign: 'center' }}>
-              <Typography variant='h2' component="h1" sx={{ fontWeight: 'bold', mt: { xs: 1, sm: 5 }, fontSize: '24px' }} >
-                TAIF
-              </Typography>
-              <Typography sx={{ fontWeight: 'medium', mt: '2px', fontSize: '12px' }}>
-                Everything for your family
-              </Typography>
-            </Box>
-            <Box sx={{ textAlign: 'center', mb: '24px', width: '100%' }}>
-              <Typography variant='h4' component={'h2'} sx={{ fontWeight: 'semibold', fontSize: '24px' }}>
-                Welcome back
-              </Typography>
-              <Typography sx={{ fontSize: '12px', maxWidth: 360, mx: 'auto', textAlign: 'center' }}>
-                Sign in to manage your orders and saved items
-              </Typography>
-            </Box>
-            {serverError ? <Alert severity="error" sx={{ mb: 2, width: '100%' }}>{serverError}</Alert> : null}
-
-            <Box component={'form'}
-              onSubmit={handleSubmit(onSubmit)}
-              sx={{ width: '100%' }}>
-
-
-              <Box sx={{ width: '100%', mb: '16px' }}>
-
-                <Typography variant='body2' sx={{ textAlign: 'left', mb: '4px', color: '#42474D' }} >
-                  Email
-                </Typography>
-                <TextField fullWidth placeholder='e.g. layla@example.com' variant='outlined' size='small'
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position='start'>
-                          <MailOutlinedIcon sx={{ fontSize: '14px' }} />
-                        </InputAdornment>
-                      ),
-                      endAdornment: dirtyFields.email && !errors.email ? (
-                        <InputAdornment position="end">
-                          <VerifiedOutlinedIcon sx={{ fontSize: 16, color: '#2e7d32' }} />
-                        </InputAdornment>
-                      ) : null,
-                    }
-                  }}
-                  sx={{
-                    '& .MuiOutlinedInput-root': {
-                      backgroundColor: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
-                      '& fieldset': {
-                        border: 'none',
-                      }
-                    }
-                  }}
-                  {...register('email')}
-                  error={errors.email}
-                  helperText={errors.email?.message} />
-              </Box>
-
-              <Box sx={{ width: '100%', mb: '16px' }}>
-
-                <Typography variant='body2' sx={{ textAlign: 'left', mb: '4px', color: '#42474D' }} >
-                  Password
-                </Typography>
-                <TextField fullWidth type='password' placeholder={'\u2022'.repeat(8)} variant='outlined' size='small'
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position='start'>
-                          <LockOutlinedIcon sx={{ fontSize: '14px' }} />
-                        </InputAdornment>
-                      )
-                    }
-                  }}
-                  sx={{
-                    '& .MuiOutlinedInput-root': {
-                      background: '#EDF4FF', borderRadius: '8px', p: '12px', fontSize: '14px',
-                      '& fieldset': {
-                        border: 'none',
-                      }
-                    }
-                  }}
-                  {...register('password')}
-                  error={errors.password}
-                  helperText={errors.password?.message} />
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px',mt:'16px',mb:'16px' }}>
-                  <FormControlLabel sx={{ mx: 0, display: 'flex', gap: '12px' }}
-                    control={<Checkbox size='small' color='#264764' checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)} sx={{ p: 0, color: '#264764' }} />} label={
-                        <Typography style={{ color: '#42474D', display: 'block', fontSize: '12px', lineHeight: '16px', textAlign: 'left' }}>
-                          Remember me
-                        </Typography>
-                      }
-                  />
-                  <Link
-                    component={RouterLink}
-                    to="/SendCode"
-                    sx={{ whiteSpace: 'nowrap', fontFamily: 'inherit', fontSize: '12px',
-                       textDecoration: 'none', color: '#264764', lineHeight: '16px' }}
-                  >
-                    Forgot password?
-                  </Link>
-                </Box>
-
-
-              </Box>
-
-
-
-              <Button type="submit" variant="contained" fullWidth sx={{
-                mb: '20px', backgroundColor: '#3F5F7D', color: 'white', borderRadius: '9999px', py: '14px', fontSize: '14px'
-                , fontWeight: 'medium', letterSpacing: '0.35px', textTransform: 'none'
+            mt: { xs: 1.5, sm: 2.5 },
+            p: { xs: 2, sm: 3.5, md: 4 },
+            boxShadow: 1,
+          }}
+        >
+          <Box sx={{ mb: { xs: 2, sm: 2.5 }, textAlign: 'center' }}>
+            <Typography
+              variant='h4'
+              component='h1'
+              sx={{
+                mt: { xs: 0.5, sm: 2 },
+                mb: 0.75,
+                color: 'primary.main',
+                fontSize: { xs: '1.35rem', sm: '1.5rem', md: '1.75rem' },
+                lineHeight: 1.35,
               }}
-                endIcon={!isSubmitting && <ArrowForwardIcon sx={{ fontSize: '14px', ml: '8px' }} />}
-                disabled={isSubmitting} >
-                {isSubmitting ? 'Loading...' : 'Sign in'}
-              </Button>
-              <Button type="button" variant="contained"
-                onClick={() => navigate('/')}
+            >
+              {t('login.brand')}
+            </Typography>
+            <Typography variant='body2' sx={{ color: 'text.primary', lineHeight: 1.55 }}>
+              {t('login.tagline')}
+            </Typography>
+          </Box>
+
+          <Box sx={{ textAlign: 'center', mb: { xs: 2, sm: 2.5 }, width: '100%' }}>
+            <Typography
+              variant='h4'
+              component='h2'
+              sx={{
+                mb: 0.75,
+                color: 'text.dark',
+                fontSize: { xs: '1.2rem', sm: '1.4rem', md: '1.65rem' },
+                lineHeight: 1.35,
+              }}
+            >
+              {t('login.welcomeBack')}
+            </Typography>
+            <Typography
+              variant='body2'
+              sx={{
+                maxWidth: 360,
+                mx: 'auto',
+                px: { xs: 0.5, sm: 0 },
+                textAlign: 'center',
+                color: 'text.primary',
+                lineHeight: 1.6,
+              }}
+            >
+              {t('login.subtitle')}
+            </Typography>
+          </Box>
+
+          {serverError ? <Alert severity="error" sx={{ mb: 2, width: '100%' }}>{serverError}</Alert> : null}
+
+          <Box
+            component={'form'}
+            onSubmit={handleSubmit(onSubmit)}
+            sx={{ width: '100%', textAlign: 'start' }}
+          >
+            <FormControl fullWidth sx={{ mt: 1.5, mb: 2 }}>
+              <InputLabel shrink htmlFor="email">
+                {t('login.emailLabel')}
+              </InputLabel>
+              <TextField
+                id="email"
+                fullWidth
+                placeholder={t('login.emailPlaceholder')}
+                variant='outlined'
+                size='small'
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position='start'>
+                        <MailOutlinedIcon sx={{ fontSize: '0.875rem', color: 'tertiary.light' }} />
+                      </InputAdornment>
+                    ),
+                    endAdornment: dirtyFields.email && !errors.email ? (
+                      <InputAdornment position="end">
+                        <VerifiedOutlinedIcon sx={{ fontSize: '1rem', color: 'success.main' }} />
+                      </InputAdornment>
+                    ) : null,
+                  }
+                }}
+                sx={fieldInputSx}
+                {...register('email')}
+                error={!!errors.email}
+                helperText={errors.email?.message ? t(errors.email.message) : ''}
+              />
+            </FormControl>
+
+            <FormControl fullWidth sx={{ mt: 2.5 }}>
+              <InputLabel shrink htmlFor="password">
+                {t('login.passwordLabel')}
+              </InputLabel>
+              <TextField
+                id="password"
+                fullWidth
+                type='password'
+                placeholder={'\u2022'.repeat(8)}
+                variant='outlined'
+                size='small'
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position='start'>
+                        <LockOutlinedIcon sx={{ fontSize: '0.875rem', color: 'tertiary.light' }} />
+                      </InputAdornment>
+                    )
+                  }
+                }}
+                sx={fieldInputSx}
+                {...register('password')}
+                error={!!errors.password}
+                helperText={errors.password?.message ? t(errors.password.message) : ''}
+              />
+            </FormControl>
+
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 1,
+                my: 2,
+              }}
+            >
+              <FormControlLabel
+                sx={{ mx: 0, gap: 1 }}
+                control={
+                  <Checkbox
+                    size='small'
+                    color='primary'
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    sx={{ p: 0 }}
+                  />
+                }
+                label={
+                  <Typography variant='body2' sx={{ color: 'text.primary', lineHeight: 1.5 }}>
+                    {t('login.rememberMe')}
+                  </Typography>
+                }
+              />
+              <Link
+                component={RouterLink}
+                to="/SendCode"
                 sx={{
-                  mb: '20px', backgroundColor: '#CBE5DC', color: '#506761', borderRadius: '9999px', py: '14px', fontSize: '14px'
-                  , fontWeight: 'medium', letterSpacing: '0.35px', textTransform: 'none'
+                  fontSize: '0.75rem',
+                  lineHeight: 1.5,
+                  textDecoration: 'none',
+                  color: 'primary.main',
                 }}
               >
-                {isSubmitting ? 'Loading...' : 'Continue as guest'}
-              </Button>
-              <Typography sx={{ fontSize: '12px', letterSpacing: '0.24px' }}>
-                Don't have an account?
-                <Link component={RouterLink} to='/Register' sx={{
-                  ml: '4px', textDecoration: 'none',
-                  fontWeight: '500', cursor: 'pointer', color: '#264764'
-                }}>
-                  Create one
-                </Link>
-              </Typography>
+                {t('login.forgotPassword')}
+              </Link>
             </Box>
 
-            <Divider sx={{ my: '16px', borderColor: '#DBEAFB', alignSelf: 'stretch' }} />
-            <Button startIcon={<LanguageIcon sx={{ fontSize: '12px', color: '#42474D' }} />}
-              sx={{ display: 'flex', mx: 'auto', textTransform: 'none', color: '#42474D', fontSize: '12px' }}>
-              العربية | English
+            <Button
+              type="submit"
+              variant="contained"
+              fullWidth
+              sx={primaryButtonSx}
+              endIcon={
+                !isSubmitting && (
+                  <ArrowForwardIcon
+                    sx={{
+                      fontSize: '0.875rem',
+                      ms: 1,
+                      transform: language === 'ar' ? 'scaleX(-1)' : 'none',
+                    }}
+                  />
+                )
+              }
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? t('login.loading') : t('login.signIn')}
             </Button>
 
-          </Paper>
-        </Container >
-      </Box >
+            <Button
+              type="button"
+              fullWidth
+              onClick={() => navigate('/')}
+              sx={{
+                ...primaryButtonSx,
+                mb: 2,
+                bgcolor: 'success.light',
+                color: 'success.main',
+                '&:hover': {
+                  bgcolor: 'success.dark',
+                },
+              }}
+            >
+              {isSubmitting ? t('login.loading') : t('login.continueAsGuest')}
+            </Button>
 
-    </>
-  )
+            <Typography variant='body2' sx={{ lineHeight: 1.55, textAlign: 'center', color: 'text.primary' }}>
+              {t('login.noAccount')}
+              <Link
+                component={RouterLink}
+                to='/Register'
+                sx={{
+                  ms: 0.5,
+                  textDecoration: 'none',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  color: 'primary.main',
+                }}
+              >
+                {t('login.createOne')}
+              </Link>
+            </Typography>
+          </Box>
+
+          <Divider sx={{ my: 2, alignSelf: 'stretch' }} />
+
+          <Button
+            title={language === 'ar' ? t('login.switchToEnglish') : t('login.switchToArabic')}
+            onClick={toggleLanguage}
+            startIcon={<LanguageIcon sx={{ fontSize: '0.875rem' }} />}
+            sx={{ mx: 'auto', textTransform: 'none', color: 'text.primary', fontSize: '0.75rem' }}
+          >
+            {language === 'ar' ? 'EN' : 'AR'}
+          </Button>
+        </Paper>
+      </Container>
+    </Box>
+  );
 }

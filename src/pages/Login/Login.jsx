@@ -1,4 +1,4 @@
-import { Box, Container, Button, InputAdornment, InputLabel, FormControl, TextField, Typography, Checkbox, Link, Alert, Paper, Divider } from '@mui/material';
+import { Box, Container, Button, InputAdornment, InputLabel, FormControl, TextField, Typography, Checkbox, Link, Alert, Paper, Divider, IconButton } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { Link as RouterLink, useNavigate } from 'react-router';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
@@ -6,6 +6,8 @@ import LanguageIcon from '@mui/icons-material/Language';
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { loginSchema } from "../../Validation/authSchemas";
@@ -49,14 +51,12 @@ export default function Login() {
   const login = useAuthStore((state) => state.login);
   const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);
-  const [success, setSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors, isSubmitting, dirtyFields },
   } = useForm({
     resolver: yupResolver(loginSchema),
@@ -64,19 +64,17 @@ export default function Login() {
   });
 
   const onSubmit = async (data) => {
-    console.log(data);
     try {
+      setServerError(null);
       const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Login', data);
       const token = response.data.accessToken;
       login(token);
-      console.log(response.data);
 
       if (rememberMe) {
         localStorage.setItem('token', token);
       } else {
         sessionStorage.setItem('token', token);
       }
-      setSuccess(true);
       navigate('/');
     } catch (err) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -160,7 +158,7 @@ export default function Login() {
             </Typography>
           </Box>
 
-          {serverError ? <Alert severity="error" sx={{ mb: 2, width: '100%' }}>{serverError}</Alert> : null}
+          {serverError && <Alert severity="error" sx={{ mb: 2, width: '100%' }}>{serverError}</Alert>}
 
           <Box
             component={'form'}
@@ -205,7 +203,7 @@ export default function Login() {
               <TextField
                 id="password"
                 fullWidth
-                type='password'
+                type={showPassword ? 'text' : 'password'}
                 placeholder={'\u2022'.repeat(8)}
                 variant='outlined'
                 size='small'
@@ -215,7 +213,19 @@ export default function Login() {
                       <InputAdornment position='start'>
                         <LockOutlinedIcon sx={{ fontSize: '0.875rem', color: 'tertiary.light' }} />
                       </InputAdornment>
-                    )
+                    ),
+                    endAdornment: (
+                      <InputAdornment position='end'>
+                        <IconButton
+                          size='small'
+                          edge='end'
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label="toggle password visibility"
+                        >
+                          {showPassword ? <VisibilityOff fontSize='small' /> : <Visibility fontSize='small' />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
                   }
                 }}
                 sx={fieldInputSx}
@@ -301,7 +311,7 @@ export default function Login() {
                 },
               }}
             >
-              {isSubmitting ? t('login.loading') : t('login.continueAsGuest')}
+              {t('login.continueAsGuest')}
             </Button>
 
             <Typography variant='body2' sx={{ lineHeight: 1.55, textAlign: 'center', color: 'text.primary' }}>

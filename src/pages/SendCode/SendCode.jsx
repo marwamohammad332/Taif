@@ -50,7 +50,6 @@ export default function SendCode() {
   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
   const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);
-  const [success, setSuccess] = useState(false);
 
   const {
     register,
@@ -66,7 +65,6 @@ export default function SendCode() {
     setServerError(null);
     try {
       await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/SendCode', data);
-      setSuccess(true);
       navigate('/ResetPassword', { state: { email: data.email } });
     } catch (err) {
       window.scrollTo({ top: 0, behavior: 'smooth' });

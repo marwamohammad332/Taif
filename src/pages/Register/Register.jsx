@@ -1,4 +1,4 @@
-import { Box, Container, Button, InputAdornment, InputLabel, FormControl, TextField, Typography, Checkbox, Link, Alert, Paper, Divider } from '@mui/material';
+import { Box, Container, Button, InputAdornment, InputLabel, FormControl, TextField, Typography, Checkbox, Link, Alert, Paper, Divider, IconButton } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { Link as RouterLink, useNavigate } from 'react-router';
 import { useState } from 'react';
@@ -11,6 +11,8 @@ import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
 import PhoneIphoneOutlinedIcon from '@mui/icons-material/PhoneIphoneOutlined';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { registerSchema } from "../../Validation/authSchemas";
@@ -51,7 +53,6 @@ export default function Register() {
   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
   const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);
-  const [success, setSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -74,7 +75,6 @@ export default function Register() {
     console.log(data);
     try {
       const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Register', data);
-      setSuccess(true);
       navigate('/Login');
     } catch (err) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -334,7 +334,7 @@ export default function Register() {
               <TextField
                 id="password"
                 fullWidth
-                type='password'
+                type={showPassword ? 'text' : 'password'}
                 placeholder={'\u2022'.repeat(8)}
                 variant='outlined'
                 size='small'
@@ -344,7 +344,19 @@ export default function Register() {
                       <InputAdornment position='start'>
                         <LockOutlinedIcon sx={{ fontSize: '0.875rem', color: 'tertiary.light' }} />
                       </InputAdornment>
-                    )
+                    ),
+                    endAdornment: (
+                      <InputAdornment position='end'>
+                        <IconButton
+                          size='small'
+                          edge='end'
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label="toggle password visibility"
+                        >
+                          {showPassword ? <VisibilityOff fontSize='small' /> : <Visibility fontSize='small' />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
                   }
                 }}
                 sx={fieldInputSx}

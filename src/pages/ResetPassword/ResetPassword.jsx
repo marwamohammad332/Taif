@@ -1,4 +1,4 @@
-import { Box, Container, Button, InputAdornment, InputLabel, FormControl, TextField, Typography, Link, Alert, Paper, Divider } from '@mui/material';
+import { Box, Container, Button, InputAdornment, InputLabel, FormControl, TextField, Typography, Link, Alert, Paper, Divider, IconButton } from '@mui/material';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router';
 import { useState } from 'react';
 import LanguageIcon from '@mui/icons-material/Language';
@@ -8,6 +8,8 @@ import CheckIcon from '@mui/icons-material/Check';
 import CircleIcon from '@mui/icons-material/Circle';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { resetPasswordSchema } from "../../Validation/authSchemas";
@@ -65,8 +67,9 @@ export default function ResetPassword() {
   const email = state?.email;
   const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);
-  const [success, setSuccess] = useState(false);
   const [code, setCode] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const {
     register,
@@ -86,7 +89,6 @@ export default function ResetPassword() {
         code,
         newPassword: data.password,
       });
-      setSuccess(true);
       navigate('/login', { replace: true });
     } catch (err) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -303,7 +305,7 @@ export default function ResetPassword() {
                 <TextField
                   id="newPassword"
                   fullWidth
-                  type='password'
+                  type={showPassword ? 'text' : 'password'}
                   placeholder={'\u2022'.repeat(8)}
                   variant='outlined'
                   size='small'
@@ -312,6 +314,18 @@ export default function ResetPassword() {
                       startAdornment: (
                         <InputAdornment position='start'>
                           <LockOutlinedIcon sx={{ fontSize: '0.875rem', color: 'tertiary.light' }} />
+                        </InputAdornment>
+                      ),
+                      endAdornment: (
+                        <InputAdornment position='end'>
+                          <IconButton
+                            size='small'
+                            edge='end'
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            aria-label="toggle password visibility"
+                          >
+                            {showPassword ? <VisibilityOff fontSize='small' /> : <Visibility fontSize='small' />}
+                          </IconButton>
                         </InputAdornment>
                       ),
                     },
@@ -344,36 +358,31 @@ export default function ResetPassword() {
                 </Box>
               </FormControl>
 
-             
-                <Box sx={{mt: 1, p: { xs: '0.5rem', sm: '0.875rem' }, display: 'flex', justifyContent:'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
-                  <InputLabel
-                    shrink
-                    htmlFor="confirmPassword"
-                    sx={ labelSx }
+              <Box sx={{ mt: 1, p: { xs: '0.5rem', sm: '0.875rem' }, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
+                <InputLabel shrink htmlFor="confirmPassword" sx={labelSx}>
+                  {t('resetPassword.confirmPasswordLabel')}
+                </InputLabel>
+                {match && (
+                  <Typography
+                    variant='body2'
+                    sx={{
+                      color: 'success.main',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 0.5,
+                      lineHeight: 1.4,
+                    }}
                   >
-                    {t('resetPassword.confirmPasswordLabel')}
-                  </InputLabel>
-                  {match && (
-                    <Typography
-                      variant='body2'
-                      sx={{
-                        color: 'success.main',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 0.5,
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      {t('resetPassword.passwordsMatch')}
-                      <CheckIcon sx={{ fontSize: '0.875rem' }} />
-                    </Typography>
-                  )}
-                </Box>
-                 <FormControl fullWidth sx={{  }}>
+                    {t('resetPassword.passwordsMatch')}
+                    <CheckIcon sx={{ fontSize: '0.875rem' }} />
+                  </Typography>
+                )}
+              </Box>
+              <FormControl fullWidth>
                 <TextField
                   id="confirmPassword"
                   fullWidth
-                  type='password'
+                  type={showConfirmPassword ? 'text' : 'password'}
                   size='small'
                   placeholder={'\u2022'.repeat(8)}
                   variant='outlined'
@@ -384,9 +393,21 @@ export default function ResetPassword() {
                           <LockResetIcon sx={{ fontSize: '0.875rem', color: 'tertiary.light' }} />
                         </InputAdornment>
                       ),
+                      endAdornment: (
+                        <InputAdornment position='end'>
+                          <IconButton
+                            size='small'
+                            edge='end'
+                            onClick={() => setShowConfirmPassword((prev) => !prev)}
+                            aria-label="toggle confirm password visibility"
+                          >
+                            {showConfirmPassword ? <VisibilityOff fontSize='small' /> : <Visibility fontSize='small' />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
                     },
                   }}
-                  sx={{...fieldInputSx,mt:0}}
+                  sx={{ ...fieldInputSx, mt: 0 }}
                   {...register('confirmPassword')}
                   error={!!errors.confirmPassword}
                   helperText={errors.confirmPassword?.message ? t(errors.confirmPassword.message) : ''}

@@ -244,6 +244,14 @@
     "Deals": "Deals",
     "ShopAllProducts": "Shop All Products"
   },
+  "common": {
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "retry": "Try again",
+    "currency": "₪"
+  },
   "wishlist": {
     "title": "Wishlist",
     "savedItems": "My Saved Items",
@@ -253,8 +261,11 @@
     "loadError": "Failed to load wishlist",
     "addedSuccess": "Added to wishlist",
     "removedSuccess": "Removed from wishlist",
-    "toggleError": "Failed to update wishlist"
-  },
+    "toggleError": "Failed to update wishlist",
+    "clear": "Clear Wishlist",
+    "cleared": "Wishlist cleared successfully",
+    "clearError": "Failed to clear wishlist"
+    },
   "slideOne": {
     "badge": "LIMITED TIME OFFERS",
     "title": "Seasonal Family Savings",

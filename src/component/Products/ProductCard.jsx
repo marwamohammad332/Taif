@@ -54,8 +54,7 @@ export default function ProductCard({ product }) {
         );
       },
       onError: (err) => {
-        console.log('toggleWishlist error:', err?.response?.status, err?.response?.data, err);
-        toast.error(err?.response?.data?.message || t('wishlist.toggleError'));
+        toast.error( t('wishlist.toggleError'));
       },
     });
   };
@@ -173,6 +172,7 @@ export default function ProductCard({ product }) {
       <Box
         sx={{
           display: 'flex',
+          
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 1,
@@ -180,7 +180,7 @@ export default function ProductCard({ product }) {
           pt: 0.5,
         }}
       >
-        <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, gap: 0.3 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, gap: 0.1,height:50 }}>
           <Typography
             variant="h6"
             sx={{

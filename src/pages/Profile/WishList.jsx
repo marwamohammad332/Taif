@@ -1,9 +1,11 @@
 import React from 'react';
 import useWishlist from '../../hooks/wishlist/useWishlist';
-import { Alert, Badge, Box, CircularProgress, Paper, Typography } from '@mui/material';
+import { Alert, Badge, Box, Button, CircularProgress, Paper, Typography } from '@mui/material';
 import ProductCard from '../../component/Products/ProductCard';
 import { useTranslation } from 'react-i18next';
 import styled from '@emotion/styled';
+import useClearWishlist from '../../hooks/wishlist/useClearWishlist';
+import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
   '& .MuiBadge-badge': {
@@ -37,6 +39,7 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
 export default function WishList() {
   const { t } = useTranslation();
   const { data, isPending, isError } = useWishlist();
+  const { mutate: clearWishlist, isPending: isClearing } = useClearWishlist();
 
   if (isPending) {
     return (
@@ -48,8 +51,17 @@ export default function WishList() {
 
   if (isError) return <Alert severity="error">{t('wishlist.loadError')}</Alert>;
 
-  const count = Array.isArray(data) ? data.length : 0;
-
+  const count = data.length ;
+const handleClear = () => {
+    clearWishlist(undefined, {
+      onSuccess: () => {
+       toast.success(t('wishlist.cleared'));
+      },
+      onError: () => {
+       toast.error(t('wishlist.clearError'));
+      },
+    });
+  };
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2, md: 3.5 }, minWidth: 0 }}>
       <Paper
@@ -101,7 +113,20 @@ export default function WishList() {
           />
         </Box>
       </Paper>
-
+      <Button
+        startIcon={<DeleteOutlinedIcon />}
+        disabled={count === 0 || isClearing}
+        onClick={handleClear}
+        sx={{
+          alignSelf: 'flex-end',
+          borderRadius: 999,
+          textTransform: 'none',
+          px: 2.5,
+          color:'warning.clear'
+        }}
+      >
+        {isClearing ? t('common.loading') : t('wishlist.clear')}
+      </Button>
       {count === 0 ? (
         <Alert severity="info">{t('wishlist.empty')}</Alert>
       ) : (
@@ -109,16 +134,15 @@ export default function WishList() {
           sx={{
             display: 'grid',
             gridTemplateColumns: {
-              xs: 'repeat(1, 1fr)',
-              sm: 'repeat(2, 1fr)',
+              xs: 'repeat(2, 1fr)',
               md: 'repeat(3, 1fr)',
             },
             gap: { xs: 1.5, sm: 2, md: 2.5 },
           }}
         >
-          {data.map((item, idx) => (
+          {data.map((item, indx) => (
             <ProductCard
-              key={item.productId ?? idx}
+              key={item.productId ?? indx}
               product={{ ...item, id: item.productId, isInWishlist: true }}
             />
           ))}

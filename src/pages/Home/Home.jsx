@@ -10,8 +10,21 @@ import AllProducts from '../../component/homeComponent/AllProducts';
 import OurStory from '../../component/homeComponent/OurStory';
 import GetInTouch from '../../component/homeComponent/getInTouch/GetInTouch';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'motion/react';
 import { useLanguageStore } from '../../store/languageStore';
 
+function ScrollSection({ children }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 export default function Home() {
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
@@ -19,14 +32,18 @@ export default function Home() {
 
   return (
     <>
-      {token ? <Alert severity='success'>{t('home.welcomeBack')}</Alert> : ''}
+      <div dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      {token ? <Alert severity="success">{t('home.welcomeBack')}</Alert> : ''}
+
       <Hero />
-      <CategoriesSection />
-      <AllProducts />
-      <ProductSection />
-      <CuratedCollections />
-      <OurStory />
-      <GetInTouch />
+
+      <ScrollSection><CategoriesSection /></ScrollSection>
+      <ScrollSection><AllProducts /></ScrollSection>
+      <ScrollSection><ProductSection /></ScrollSection>
+      <ScrollSection><CuratedCollections /></ScrollSection>
+      <ScrollSection><OurStory /></ScrollSection>
+      <ScrollSection><GetInTouch /></ScrollSection>
+    </div>
     </>
   );
 }

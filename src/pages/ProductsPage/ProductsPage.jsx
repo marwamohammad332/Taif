@@ -11,7 +11,7 @@ import FiltterPaper from './FiltterPaper';
 
 export default function ProductsPage() {
     const [page, setPage] = useState(1);
-    const [limit, setLimit] = useState(6);
+    const [limit, setLimit] = useState(9);
     const [sort, setSort] = useState('');
     const [sortBy, setSortBy] = useState(undefined);
     const [ascending, setAscending] = useState(undefined);

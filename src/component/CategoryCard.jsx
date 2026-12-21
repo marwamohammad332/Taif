@@ -67,9 +67,9 @@ export default function CategoryCard({ category }) {
           filter: theme.palette.mode === 'dark' ? 'brightness(0.7)' : 'none'
         })} />
       <Typography variant='h6' sx={{
-        mt: 1.5, fontWeight: 600, fontSize: { xs: '0.875rem', sm: '0.95rem', md: '1rem' },
+        mt: 3, fontWeight: 600, fontSize: { xs: '0.875rem', sm: '0.95rem', md: '1rem' },
         color: 'primary.darker', position: 'absolute', zIndex: 90, inset: 0, display: 'flex',
-        alignItems: 'flex-end', p: { xs: 1.25, sm: 1.75, md: 3 },
+        alignItems: 'flex-end', px:2,width:200,py:2
       }}>
         {category.name}
       </Typography>

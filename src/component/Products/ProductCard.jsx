@@ -1,4 +1,4 @@
-import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Chip, Rating, Typography, IconButton } from '@mui/material';
+import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Chip, Rating, Typography, IconButton, Skeleton } from '@mui/material';
 import React from 'react';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import StarIcon from '@mui/icons-material/Star';
@@ -19,6 +19,33 @@ export default function ProductCard({ product }) {
   const { data: wishlistData } = useWishlist();
   const { t } = useTranslation();
 
+  
+  if (!product) {
+    return (
+      <Card
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          borderRadius: 3,
+          p: { xs: 1, sm: 1.5, md: 2 },
+          boxShadow: 1,
+          backgroundColor: 'navBackground.main',
+        }}
+      >
+        <Skeleton
+          variant="rectangular"
+          animation="wave"
+          sx={{
+            width: '100%',
+            height:350,
+            aspectRatio: '1 / 1',
+            borderRadius: 2,
+          }}
+        />
+      </Card>
+    );
+  }
   const wishlistIds = wishlistData?.map((item) => item.productId) ?? [];
   const isInWishlist = product.isInWishlist || wishlistIds.includes(product.id);
   const hasDiscount = product.discount > 0;

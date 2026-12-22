@@ -1,4 +1,4 @@
-import { Alert, Box, CircularProgress, Container, Typography } from '@mui/material';
+import { Alert, Box, Container, Typography } from '@mui/material';
 import StarsOutlinedIcon from '@mui/icons-material/StarsOutlined';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -10,21 +10,11 @@ export default function AllProducts() {
   const { data, isPending, isError } = useDeals();
   const limit = 4;
 
-  if (isPending) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-        <CircularProgress />
-      </Box>
-    );
-  }
-
-  if (isError) {
-    return (
-      <Container sx={{ py: 3 }}>
-        <Alert severity="error">{t('products.loadError')}</Alert>
-      </Container>
-    );
-  }
+  const items = isPending
+    ? Array.from({ length: limit })
+    : Array.isArray(data)
+      ? data.slice(0, limit)
+      : [];
 
   return (
     <Box sx={{ bgcolor: 'secondary.main' }}>
@@ -44,14 +34,10 @@ export default function AllProducts() {
             mb: { xs: 2, sm: 2.5, md: 3 },
           }}
         >
-          <Box >
+          <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.25 }}>
               <StarsOutlinedIcon sx={{ fontSize: { xs: '0.85rem', sm: '1rem' } }} />
-              <Typography
-                variant="body2"
-                sx={{
-                }}
-              >
+              <Typography variant="body2">
                 {t('products.HANDPICKEDFAVORITES')}
               </Typography>
             </Box>
@@ -62,7 +48,7 @@ export default function AllProducts() {
                 fontSize: { xs: '1.35rem', sm: '1.6rem', md: '2rem' },
                 fontWeight: 700,
                 lineHeight: 1.25,
-                color: 'primary.main'
+                color: 'primary.main',
               }}
             >
               {t('products.FeaturedProducts')}
@@ -145,22 +131,27 @@ export default function AllProducts() {
             </Typography>
           </Box>
         </Box>
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: {
-              xs: 'repeat(2, minmax(0, 1fr))',
-              sm: 'repeat(2, minmax(0, 1fr))',
-              md: 'repeat(4, minmax(0, 1fr))',
-            },
-            gap: { xs: 1.25, sm: 2, md: 3 },
-          }}
-        >
-          {Array.isArray(data) &&
-            data.slice(0, limit).map((product) => (
-              <ProductCard key={product.id} product={product} />
+
+        {isError ? (
+          <Alert severity="error">{t('products.loadError')}</Alert>
+        ) : (
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {
+                xs: 'repeat(2, minmax(0, 1fr))',
+                sm: 'repeat(2, minmax(0, 1fr))',
+                md: 'repeat(4, minmax(0, 1fr))',
+              },
+              gap: { xs: 1.25, sm: 2, md: 3 },
+            }}
+          >
+            {items.map((product, index) => (
+              <ProductCard key={index} product={product} />
             ))}
-        </Box>
+          </Box>
+        )}
+
         <Box sx={{ mt: { xs: 2.5, sm: 3, md: 4 }, display: 'flex', justifyContent: 'end' }}>
           <Typography
             variant="body2"

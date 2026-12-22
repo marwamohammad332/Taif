@@ -16,8 +16,13 @@ export default function CategoriesPage() {
             {t('home.categories.title')}
           </Typography>
         </Box>
-        <Categories>
-          {(category) => <CategoryCard key={category.id} category={category} />}
+        <Categories layout="grid" skeletonCount={14}>
+          {(category, index) => (
+            <CategoryCard
+              key={index}
+              category={category}
+            />
+          )}
         </Categories>
       </Container >
     </>

@@ -5,7 +5,7 @@ import useProducts from '../../hooks/useProducts'
 import ProductCard from '../../component/Products/ProductCard';
 import SearchIcon from '@mui/icons-material/Search';
 import TuneIcon from '@mui/icons-material/Tune';
-import CloseIcon from '@mui/icons-material/Close'; 
+import CloseIcon from '@mui/icons-material/Close';
 import FiltterPaper from './FiltterPaper';
 
 
@@ -77,7 +77,7 @@ export default function ProductsPage() {
                     {t('productsPage.title')}
                 </Typography>
                 <Paper
-                   
+
                     sx={{ display: 'flex', alignItems: 'center', px: 1.5, mt: { xs: 2, sm: 0 }, mt: 2, width: { xs: '100%', sm: 320 } }}
                 >
                     <SearchIcon color="action" />
@@ -99,7 +99,7 @@ export default function ProductsPage() {
                 gap: { xs: 2, md: 3 },
                 alignItems: 'start'
             }} >
-                 <Box sx={{
+                <Box sx={{
                     display: { xs: filtersOpen ? 'block' : 'none', md: 'block' },
                     position: { xs: 'fixed', md: 'static' },
                     top: 50, left: 0, right: 0, bottom: 0,
@@ -143,7 +143,7 @@ export default function ProductsPage() {
                     />
                 </Box>
                 <Box>
-                   <Box sx={{ display: 'flex', justifyContent: { xs: 'space-between', md: 'flex-end' }, mb: 2 }}>
+                    <Box sx={{ display: 'flex', justifyContent: { xs: 'space-between', md: 'flex-end' }, mb: 2 }}>
                         <Button
                             variant="outlined"
                             startIcon={<TuneIcon />}
@@ -152,8 +152,8 @@ export default function ProductsPage() {
                         >
                             {t('productsPage.filter.title')}
                         </Button>
-                        
-                         <Select size="small" displayEmpty value={sort} onChange={handleSortChange} sx={{ borderRadius: 90 }}>
+
+                        <Select size="small" displayEmpty value={sort} onChange={handleSortChange} sx={{ borderRadius: 90 }}>
                             <MenuItem value="" disabled>{t('productsPage.sortPlaceholder')}</MenuItem>
                             <MenuItem value="priceAsc">{t('productsPage.sort.priceAsc')}</MenuItem>
                             <MenuItem value="priceDesc">{t('productsPage.sort.priceDesc')}</MenuItem>
@@ -164,25 +164,23 @@ export default function ProductsPage() {
                         </Select>
                     </Box>
                     <Box>
-                        {isPending ? (
-                            <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-                                <CircularProgress />
-                            </Box>
-                        ) : isError ? (
+                        {isError ? (
                             <Alert severity="error">{t('products.loadError')}</Alert>
-                        ) : data.data.length === 0 ? (
-                            <Typography>
-                                {t('productsPage.noProducts')}
-                            </Typography>
+                        ) : !isPending && data?.data?.length === 0 ? (
+                            <Typography>{t('productsPage.noProducts')}</Typography>
                         ) : (
-                            <Box sx={{
-                                display: 'grid',
-                                gridTemplateColumns: { xs: 'repeat(2,1fr)', sm: 'repeat(3,1fr)' },
-                                gap: { xs: 1, sm: 2, md: 3 },
-                            }}>
-                                {data.data.map((product) => (
-                                    <ProductCard key={product.id} product={product} />
-                                ))}
+                            <Box
+                                sx={{
+                                    display: 'grid',
+                                    gridTemplateColumns: { xs: 'repeat(2,1fr)', sm: 'repeat(3,1fr)' },
+                                    gap: { xs: 1, sm: 2, md: 3 },
+                                }}
+                            >
+                                {(isPending ? Array.from({ length: limit }) : data?.data ?? []).map(
+                                    (product, index) => (
+                                        <ProductCard key={index} product={product} />
+                                    )
+                                )}
                             </Box>
                         )}
 

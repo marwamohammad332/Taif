@@ -13,12 +13,17 @@ export default function ProductsByCategoriy() {
   const { t } = useTranslation();
   const { id } = useParams();
   
-  if (isPending) return <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
-    <CircularProgress />
-  </Box>
+ 
   if (isError) return <Alert severity='error' >{t('products.loadError')}</Alert>
-  const currentCategory = data.find((cat) => cat.id == id);
-console.log(currentCategory)
+ const categoriesList = Array.isArray(data)
+    ? data
+    : Array.isArray(data?.data)
+      ? data.data
+      : [];
+
+  const currentCategory = isPending
+    ? undefined
+    : categoriesList.find((cat) => String(cat.id) === String(id));
   return (
     <>
       <Container sx={{ py: { xs: 2.5, sm: 3, md: 5 }, px: { xs: 1.5, sm: 3 } }}>

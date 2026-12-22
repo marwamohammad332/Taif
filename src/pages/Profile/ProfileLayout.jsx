@@ -1,16 +1,4 @@
-import { Avatar, Badge, Box, CircularProgress, Container, Divider, List, ListItemButton, ListItemText, Paper, Typography } from '@mui/material'
-import React from 'react'
-import { Navigate, NavLink, Outlet, useNavigate } from 'react-router'
-import { useAuthStore } from '../../store/useAuthStore'
-import useProfile from '../../hooks/useProfile'
-import ProfileNav from '../../component/ProfileComponent/ProfileNav'
-import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
-import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
-import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
-import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
-import styled from '@emotion/styled'
-import { useTranslation } from 'react-i18next'
+import { Avatar, Badge, Box, Container, Divider, List, ListItemButton, ListItemText, Paper, Skeleton, Typography } from '@mui/material'; import React from 'react'; import { Navigate, NavLink, Outlet, useNavigate } from 'react-router'; import { useAuthStore } from '../../store/useAuthStore'; import useProfile from '../../hooks/useProfile'; import ProfileNav from '../../component/ProfileComponent/ProfileNav'; import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined'; import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'; import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined'; import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined'; import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'; import styled from '@emotion/styled'; import { useTranslation } from 'react-i18next';
 
 function getInitials(name = '') {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -18,6 +6,7 @@ function getInitials(name = '') {
   if (parts.length === 1) return parts[0][0].toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
+
 const StyledBadge = styled(Badge)(({ theme }) => ({
   '& .MuiBadge-badge': {
     backgroundColor: '#44b700',
@@ -46,6 +35,7 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
     },
   },
 }));
+
 const navItemSx = {
   display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 2 }, borderRadius: { xs: 99, md: 2 },
   width: { xs: 'auto', md: '100%' },
@@ -63,25 +53,54 @@ const navItemSx = {
     },
   },
 };
+
 export default function ProfileLayout() {
   const { t } = useTranslation();
   const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
   const token = useAuthStore((state) => state.token);
   const { data, isPending } = useProfile();
+
   const handleLogout = () => {
-    logout()
-    navigate('/')
+    logout();
+    navigate('/');
+  };
+
+  if (!token) return <Navigate to="/" replace />;
+
+  if (isPending) {
+    return (
+      <Container sx={{ pb: 10 }}>
+        <ProfileNav />
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0,1fr) minmax(0, 2fr)' },
+            gap: 3,
+            alignItems: 'start',
+          }}
+        >
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Paper sx={{ p: { xs: 2, md: 3 }, display: 'flex', alignItems: 'center', gap: 2 }}>
+              <Skeleton variant="circular" width={64} height={64} />
+              <Box sx={{ flex: 1 }}>
+                <Skeleton variant="text" width="70%" height={28} />
+                <Skeleton variant="text" width="90%" height={20} />
+              </Box>
+            </Paper>
+            <Paper sx={{ p: 1.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
+              <Skeleton variant="rounded" height={40} />
+              <Skeleton variant="rounded" height={40} />
+              <Skeleton variant="rounded" height={40} />
+            </Paper>
+          </Box>
+          <Paper sx={{ p: 3 }}>
+            <Skeleton variant="rounded" height={260} />
+          </Paper>
+        </Box>
+      </Container>
+    );
   }
-
-  if (!token) return <Navigate to="/" replace />
-  if (isPending) {return( 
-    <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-      <CircularProgress />
-    </Box>
-    )}
-  console.log(data);
-
 
   return (
     <Container sx={{ pb: 10 }}>
@@ -242,6 +261,5 @@ export default function ProfileLayout() {
         <Outlet />
       </Box>
     </Container>
-
-  )
+  );
 }

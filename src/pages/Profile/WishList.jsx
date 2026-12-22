@@ -1,11 +1,12 @@
 import React from 'react';
 import useWishlist from '../../hooks/wishlist/useWishlist';
-import { Alert, Badge, Box, Button, CircularProgress, Paper, Typography } from '@mui/material';
+import { Alert, Badge, Box, Button, Paper, Typography } from '@mui/material';
 import ProductCard from '../../component/Products/ProductCard';
 import { useTranslation } from 'react-i18next';
 import styled from '@emotion/styled';
 import useClearWishlist from '../../hooks/wishlist/useClearWishlist';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import { toast } from 'sonner';
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
   '& .MuiBadge-badge': {
@@ -40,28 +41,24 @@ export default function WishList() {
   const { t } = useTranslation();
   const { data, isPending, isError } = useWishlist();
   const { mutate: clearWishlist, isPending: isClearing } = useClearWishlist();
-
-  if (isPending) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-        <CircularProgress />
-      </Box>
-    );
-  }
+  const skeletonCount = 3;
 
   if (isError) return <Alert severity="error">{t('wishlist.loadError')}</Alert>;
 
-  const count = data.length ;
-const handleClear = () => {
+  const list = Array.isArray(data) ? data : [];
+  const count = list.length;
+
+  const handleClear = () => {
     clearWishlist(undefined, {
       onSuccess: () => {
-       toast.success(t('wishlist.cleared'));
+        toast.success(t('wishlist.cleared'));
       },
       onError: () => {
-       toast.error(t('wishlist.clearError'));
+        toast.error(t('wishlist.clearError'));
       },
     });
   };
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2, md: 3.5 }, minWidth: 0 }}>
       <Paper
@@ -113,21 +110,23 @@ const handleClear = () => {
           />
         </Box>
       </Paper>
+
       <Button
         startIcon={<DeleteOutlinedIcon />}
-        disabled={count === 0 || isClearing}
+        disabled={isPending || count === 0 || isClearing}
         onClick={handleClear}
         sx={{
           alignSelf: 'flex-end',
           borderRadius: 999,
           textTransform: 'none',
           px: 2.5,
-          color:'warning.clear'
+          color: 'warning.clear',
         }}
       >
         {isClearing ? t('common.loading') : t('wishlist.clear')}
       </Button>
-      {count === 0 ? (
+
+      {!isPending && count === 0 ? (
         <Alert severity="info">{t('wishlist.empty')}</Alert>
       ) : (
         <Box
@@ -140,10 +139,14 @@ const handleClear = () => {
             gap: { xs: 1.5, sm: 2, md: 2.5 },
           }}
         >
-          {data.map((item, indx) => (
+          {(isPending ? Array.from({ length: skeletonCount }) : list).map((item, index) => (
             <ProductCard
-              key={item.productId ?? indx}
-              product={{ ...item, id: item.productId, isInWishlist: true }}
+              key={index}
+              product={
+                item
+                  ? { ...item, id: item.productId, isInWishlist: true }
+                  : undefined
+              }
             />
           ))}
         </Box>

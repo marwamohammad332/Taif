@@ -1,64 +1,79 @@
 import { Box, Container, Typography } from '@mui/material';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import CategoryCard from '../CategoryCard';
 import Categories from '../Categories';
 import { useTranslation } from 'react-i18next';
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-} from 'motion/react';
+import { useLanguageStore } from '../../store/languageStore';
+import { animate, motion, useMotionValue } from 'motion/react';
 
 const transparent = '#0000';
 const opaque = '#000';
 
-function useScrollOverflowMask(scrollXProgress, isRtl) {
-  const dir = isRtl ? '270deg' : '90deg';
-  const maskImage = useMotionValue(
-    `linear-gradient(${dir}, ${opaque} 0%, ${opaque} 88%, ${transparent} 100%)`
-  );
+function getMask(isRtl, state) {
+  const leftFade = `linear-gradient(90deg, ${transparent}, ${opaque} 20%, ${opaque} 100%)`;
+  const rightFade = `linear-gradient(90deg, ${opaque}, ${opaque} 80%, ${transparent})`;
+  const bothFade = `linear-gradient(90deg, ${transparent}, ${opaque} 20%, ${opaque} 80%, ${transparent})`;
 
-  useMotionValueEvent(scrollXProgress, 'change', (value) => {
-    const progress = Math.abs(value);
-
-    if (progress <= 0.01) {
-      animate(
-        maskImage,
-        `linear-gradient(${dir}, ${opaque} 0%, ${opaque} 88%, ${transparent} 100%)`
-      );
-    } else if (progress >= 0.99) {
-      animate(
-        maskImage,
-        `linear-gradient(${dir}, ${transparent} 0%, ${opaque} 12%, ${opaque} 100%)`
-      );
-    } else {
-      animate(
-        maskImage,
-        `linear-gradient(${dir}, ${transparent} 0%, ${opaque} 12%, ${opaque} 88%, ${transparent} 100%)`
-      );
-    }
-  });
-
-  return maskImage;
+  if (state === 'start') return isRtl ? leftFade : rightFade;
+  if (state === 'end') return isRtl ? rightFade : leftFade;
+  return bothFade;
 }
 
 export default function CategoriesSection() {
-  const { t, i18n } = useTranslation();
-  const isRtl = i18n.dir() === 'rtl';
+  const language = useLanguageStore((state) => state.language);
+  const { t } = useTranslation();
+  const isRtl = language === 'ar';
+
   const scrollRef = useRef(null);
-  const { scrollXProgress } = useScroll({ container: scrollRef });
-  const maskImage = useScrollOverflowMask(scrollXProgress, isRtl);
+  const maskImage = useMotionValue(getMask(isRtl, 'start'));
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const target =
+      container.scrollWidth > container.clientWidth + 2
+        ? container
+        : container.firstElementChild || container;
+
+    let prev = '';
+
+    const update = () => {
+      const max = target.scrollWidth - target.clientWidth;
+      if (max <= 2) {
+        if (prev !== 'start') {
+          prev = 'start';
+          maskImage.set(getMask(isRtl, 'start'));
+        }
+        return;
+      }
+
+      const raw = isRtl ? -target.scrollLeft : target.scrollLeft;
+      const current = Math.max(0, raw);
+      const progress = Math.min(1, current / max);
+
+      const next =
+        progress <= 0.03 ? 'start' : progress >= 0.97 ? 'end' : 'middle';
+
+      if (next !== prev) {
+        prev = next;
+        animate(maskImage, getMask(isRtl, next), { duration: 0.18 });
+      }
+    };
+
+    update();
+    target.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    return () => {
+      target.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [isRtl, maskImage]);
 
   return (
-    <Container
-      sx={{
-        py: { xs: 3, sm: 4 },
-        px: { xs: 2, sm: 3 },
-      }}
-    >
+    <Container sx={{ py: { xs: 3, sm: 4 }, px: { xs: 2, sm: 3 } }}>
       <Box
         sx={{
           display: 'flex',
@@ -72,9 +87,7 @@ export default function CategoriesSection() {
         <Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             <CategoryOutlinedIcon sx={{ fontSize: { xs: '0.75rem' } }} />
-            <Typography variant="body2">
-              {t('home.categories.badge')}
-            </Typography>
+            <Typography variant="body2">{t('home.categories.badge')}</Typography>
           </Box>
           <Typography
             variant="h3"
@@ -88,9 +101,7 @@ export default function CategoriesSection() {
         </Box>
 
         <Box sx={{ width: { xs: '100%', md: '40%' } }}>
-          <Typography variant="body2">
-            {t('home.categories.description')}
-          </Typography>
+          <Typography variant="body2">{t('home.categories.description')}</Typography>
         </Box>
       </Box>
 
@@ -103,10 +114,10 @@ export default function CategoriesSection() {
           paddingBottom: 8,
         }}
       >
-        <Categories layout="flex">
-          {(category) => (
+        <Categories layout="flex" skeletonCount={14}>
+          {(category, index) => (
             <Box
-              key={category.id}
+              key={index }
               sx={{
                 flexShrink: 0,
                 width: { xs: 170, sm: 210, md: 240 },

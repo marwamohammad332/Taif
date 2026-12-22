@@ -1,26 +1,43 @@
-import React from 'react';
-import useCart from '../../hooks/useCart';
-import { Alert, Box, CircularProgress, Paper, Typography , Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from '@mui/material';
-import CartItem from './CartItem';
-import CartSummary from './CartSummary';
-import PinDropOutlinedIcon from '@mui/icons-material/PinDropOutlined';
-import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined';
-import { useTranslation } from 'react-i18next';
+import React from 'react'; import useCart from '../../hooks/useCart'; import { Alert, Box, Paper, Skeleton, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material'; import CartItem from './CartItem'; import CartSummary from './CartSummary'; import PinDropOutlinedIcon from '@mui/icons-material/PinDropOutlined'; import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined'; import { useTranslation } from 'react-i18next';
 
 export default function CartLayout() {
   const { t } = useTranslation();
   const { data, isPending, isError } = useCart();
-console.log(data)
- if (isPending) {
+
+  if (isPending) {
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-        <CircularProgress />
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' },
+          gap: { xs: 2, sm: 2.5, md: 3 },
+          alignItems: 'start',
+          width: '100%',
+        }}
+      >
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2, md: 3 }, minWidth: 0 }}>
+          <Paper sx={{ p: { xs: 1.5, sm: 2, md: 3 }, borderRadius: 3 }}>
+            {Array.from({ length: 3 }).map((_, i) => (
+              <Skeleton key={i} variant="rounded" height={72} sx={{ mb: i < 2 ? 1.5 : 0, borderRadius: 2 }} />
+            ))}
+          </Paper>
+          <Paper sx={{ p: { xs: 2, sm: 2.5, md: 3 }, borderRadius: 3 }}>
+            <Skeleton variant="text" width="40%" height={28} />
+            <Skeleton variant="text" width="85%" height={20} />
+            <Skeleton variant="rounded" height={44} sx={{ mt: 2, borderRadius: 2 }} />
+          </Paper>
+        </Box>
+        <Paper sx={{ p: { xs: 2, sm: 2.5, md: 3 }, borderRadius: 3 }}>
+          <Skeleton variant="rounded" height={220} sx={{ borderRadius: 2 }} />
+        </Paper>
       </Box>
     );
   }
+
   if (isError) {
     return <Alert severity="error">{t('cart.layout.failedToLoad')}</Alert>;
   }
+
   if (!data?.items?.length) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
@@ -30,7 +47,7 @@ console.log(data)
   }
 
   return (
-   <Box
+    <Box
       sx={{
         display: 'grid',
         gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' },

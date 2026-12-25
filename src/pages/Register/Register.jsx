@@ -52,7 +52,7 @@ export default function Register() {
   const language = useLanguageStore((state) => state.language);
   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
   const navigate = useNavigate();
-  const [serverError, setServerError] = useState(null);
+  const [serverError, setServerError] = useState([]);
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -76,10 +76,11 @@ export default function Register() {
     try {
       const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Register', data);
       navigate('/Login');
-    } catch (err) {
+    } catch (error) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      console.log(err.response);
-      setServerError(t('register.registerFailed'));
+      const err = error?.response?.data?.errors;
+      console.log(err);
+      setServerError(Array.isArray(err) ? err : [t('register.registerFailed')]);
     }
   };
 
@@ -175,9 +176,13 @@ export default function Register() {
               {t('register.subtitle')}
             </Typography>
           </Box>
-
-          {serverError ? <Alert severity="error" sx={{ mb: 2, width: '100%' }}>{serverError}</Alert> : null}
-
+          {serverError.length > 0 && (
+            <Alert severity="error" sx={{ mb: 2, width: '100%', textAlign: 'start' }}>
+              {serverError.map((msg, i) => (
+                <div key={i}>{msg}</div>
+              ))}
+            </Alert>
+          )}
           <Box
             component={'form'}
             onSubmit={handleSubmit(onSubmit)}

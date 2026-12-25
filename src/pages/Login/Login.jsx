@@ -78,8 +78,9 @@ export default function Login() {
       navigate('/');
     } catch (err) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      console.log(err.response);
-      setServerError(t('login.loginFailed'));
+      console.log(err.response?.data?.message);
+      setServerError(err.response?.data?.message || t('login.loginFailed'));
+    
     }
   };
 

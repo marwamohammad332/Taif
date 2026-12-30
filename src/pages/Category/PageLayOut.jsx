@@ -27,10 +27,10 @@ export default function PageLayOut({ currentCategory, categoryId  }) {
         </Paper>
         <Products
           categoryId={categoryId}
-          limit={9}
+          limit={6}
           arrows
           columns={{
-            xs: 'repeat(1, minmax(0, 1fr))',
+            xs: 'repeat(2, minmax(0, 1fr))',
             md: 'repeat(3, minmax(0, 1fr))',
           }}
         />

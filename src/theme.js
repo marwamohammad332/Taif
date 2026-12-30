@@ -1,4 +1,4 @@
-import { createTheme, Paper } from "@mui/material";
+import { createTheme } from "@mui/material";
 
 
 const lightPalette = {

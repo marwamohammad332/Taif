@@ -13,13 +13,13 @@ export default function ProductsPage() {
     const [page, setPage] = useState(1);
     const [limit, setLimit] = useState(9);
     const [sort, setSort] = useState('');
-    const [sortBy, setSortBy] = useState(undefined);
-    const [ascending, setAscending] = useState(undefined);
+    const [sortBy, setSortBy] = useState();
+    const [ascending, setAscending] = useState();
     const [categoryId, setCategoryId] = useState('');
     const [search, setSearch] = useState('');
     const [searchInput, setSearchInput] = useState('');
-    const [minPrice, setMinPrice] = useState(undefined);
-    const [maxPrice, setMaxPrice] = useState(undefined);
+    const [minPrice, setMinPrice] = useState();
+    const [maxPrice, setMaxPrice] = useState();
     const [minRate, setMinRate] = useState('');
     const [maxRate, setMaxRate] = useState('');
     const [filtersOpen, setFiltersOpen] = useState(false);
@@ -37,7 +37,7 @@ export default function ProductsPage() {
     useEffect(() => {
         const timer = setTimeout(() => {
             setSearch(searchInput.trim());
-
+            setPage(1);
         }, 500);
         return () => clearTimeout(timer);
     }, [searchInput]);
@@ -45,8 +45,6 @@ export default function ProductsPage() {
     const handleSortChange = (e) => {
         const value = e.target.value;
         setSort(value);
-
-
         if (value === 'priceAsc') {
             setSortBy('price');
             setAscending(true);
@@ -78,7 +76,7 @@ export default function ProductsPage() {
                 </Typography>
                 <Paper
 
-                    sx={{ display: 'flex', alignItems: 'center', px: 1.5, mt: { xs: 2, sm: 0 }, mt: 2, width: { xs: '100%', sm: 320 } }}
+                    sx={{ display: 'flex', alignItems: 'center', px: 1.5, mt: { xs: 2, sm: 0 }, width: { xs: '100%', sm: 320 } }}
                 >
                     <SearchIcon color="action" />
                     <InputBase

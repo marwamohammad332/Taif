@@ -26,12 +26,14 @@ export default function CheckoutLayout() {
     checkout(paymentMethod, {
       onSuccess: (data) => {
         if (paymentMethod === 'visa') {
-          window.location.href = data.url
-          return
+          sessionStorage.setItem('pendingVisaOrder', 'true');
+          window.location.replace(data.url);
+          return;
         }
         toast.success(t('checkout.summary.orderSuccess'))
         console.log(data)
         navigate('/OrderConfermation', {
+          replace: true,
           state:
           {
             orderSuccess: true,
@@ -123,17 +125,17 @@ export default function CheckoutLayout() {
               sx={{ display: 'flex', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}
             >
               <Box
-                  component="img"
-                  src={item.productImage}
-                  alt={item.productName}
-                  sx={{
-                    width: { xs: 56, md: 80 },
-                    height: { xs: 56, md: 80 },
-                    objectFit: 'cover',
-                    borderRadius: 2,
-                    display: 'block',
-                  }}
-                />
+                component="img"
+                src={item.productImage}
+                alt={item.productName}
+                sx={{
+                  width: { xs: 56, md: 80 },
+                  height: { xs: 56, md: 80 },
+                  objectFit: 'cover',
+                  borderRadius: 2,
+                  display: 'block',
+                }}
+              />
               <Typography variant="body1" sx={{ flex: 2, fontWeight: 500, minWidth: 0 }}>
                 {item.productName}
               </Typography>

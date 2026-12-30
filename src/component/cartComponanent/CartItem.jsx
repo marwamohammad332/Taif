@@ -1,4 +1,4 @@
-import { Box, IconButton, Typography,TableCell, TableRow, } from '@mui/material';
+import { Box, IconButton, Typography, TableCell, TableRow, } from '@mui/material';
 import React from 'react';
 import useUpdateCartItem from '../../hooks/useUpdateCartItem';
 import useRemoveCartItem from '../../hooks/useRemoveCartItem ';
@@ -22,7 +22,7 @@ export default function CartItem({ item }) {
 
   const handleRemove = () => {
     removeCartItem(item.productId, {
-     onSuccess: () => {
+      onSuccess: () => {
         toast.success(t('cart.item.removedSuccess'));
       },
       onError: () => {
@@ -32,20 +32,20 @@ export default function CartItem({ item }) {
   };
 
   return (
-    <TableRow component={Link} to={`/Products/${item.productId}`} hover sx={{textDecoration:'none'}} >
+    <TableRow component={Link} to={`/Products/${item.productId}`} hover sx={{ textDecoration: 'none' }} >
       <TableCell sx={{ py: { xs: 1.5, md: 3 } }}>
         <Box
-    component="img"
-    src={item.productImage}
-    alt={item.productName}
-    sx={{
-      width: { xs: 56, md: 80 },
-      height: { xs: 56, md: 80 },
-      objectFit: 'cover',
-      borderRadius: 2,
-      display: 'block',
-    }}
-  />
+          component="img"
+          src={item.productImage}
+          alt={item.productName}
+          sx={{
+            width: { xs: 56, md: 80 },
+            height: { xs: 56, md: 80 },
+            objectFit: 'cover',
+            borderRadius: 2,
+            display: 'block',
+          }}
+        />
       </TableCell>
 
       <TableCell sx={{ py: { xs: 1.5, md: 3 } }}>
@@ -79,7 +79,7 @@ export default function CartItem({ item }) {
           <IconButton
             size="small"
             onClick={handleDecrease}
-            disabled={ item.count <= 1}
+            disabled={item.count <= 1}
             aria-label={t('cart.item.decreaseQuantity')}
             sx={{ width: 24, height: 24, fontSize: '0.875rem' }}
           >

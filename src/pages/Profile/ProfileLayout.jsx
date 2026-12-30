@@ -1,4 +1,5 @@
 import { Avatar, Badge, Box, Container, Divider, List, ListItemButton, ListItemText, Paper, Skeleton, Typography } from '@mui/material'; import React from 'react'; import { Navigate, NavLink, Outlet, useNavigate } from 'react-router'; import { useAuthStore } from '../../store/useAuthStore'; import useProfile from '../../hooks/useProfile'; import ProfileNav from '../../component/ProfileComponent/ProfileNav'; import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined'; import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'; import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined'; import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined'; import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'; import styled from '@emotion/styled'; import { useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 
 function getInitials(name = '') {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -60,10 +61,11 @@ export default function ProfileLayout() {
   const navigate = useNavigate();
   const token = useAuthStore((state) => state.token);
   const { data, isPending } = useProfile();
-
+  const queryClient = useQueryClient();
   const handleLogout = () => {
     logout();
-    navigate('/');
+    queryClient.clear();
+    navigate('/', { replace: true });
   };
 
   if (!token) return <Navigate to="/" replace />;

@@ -1,3 +1,4 @@
+import {  useQueryClient } from '@tanstack/react-query';
 import { create } from 'zustand'
 
 export const useAuthStore = create( (set)=>({
@@ -11,5 +12,6 @@ export const useAuthStore = create( (set)=>({
     logout:()=>{
         localStorage.removeItem('token');
         set({token:null});
+
     }
 }));

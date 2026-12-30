@@ -18,9 +18,9 @@ i18n
     resources,
     lng: useLanguageStore.getState().language,
     interpolation: {
-      
       escapeValue: false
-    }
+    },
+    fallbackLng:"en",
   });
 
 export default i18n;

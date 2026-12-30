@@ -42,7 +42,7 @@ export default function Navbar() {
   const accountTo = token ? '/Profile' : '/Login'
   const accountLabel = token ? t('navbar.actions.profile') : t('navbar.actions.signIn')
   const themeLabel = mode === 'light' ? t('navbar.actions.darkMode') : t('navbar.actions.lightMode')
-  const closeMenu = () => setMenu(null)
+  const closeMenu = ()=> setMenu(null)
 
   return (
     <AppBar
@@ -127,7 +127,7 @@ export default function Navbar() {
                         : 'primary.main'
                       : 'transparent',
                     color: active
-                      ? 'common.white'
+                      ? 'white.main'
                       : link.isSale
                         ? 'warning.main'
                         : 'text.primary',
@@ -238,12 +238,6 @@ export default function Navbar() {
 
               <Divider sx={{ display: { md: 'none' } }} />
 
-              <MenuItem component={Link} to={accountTo} onClick={closeMenu} sx={{ display: { lg: 'none' } }}>
-                <ListItemIcon><AccountCircle fontSize="small" /></ListItemIcon>
-                {accountLabel}
-              </MenuItem>
-
-
               <MenuItem
                 onClick={() => { toggleMode(); closeMenu() }}
                 sx={{ display: { sm: 'none' } }}
@@ -252,6 +246,10 @@ export default function Navbar() {
                   {mode === 'light' ? <DarkModeOutlinedIcon fontSize="small" /> : <LightModeOutlinedIcon fontSize="small" />}
                 </ListItemIcon>
                 {themeLabel}
+              </MenuItem>
+              <MenuItem component={Link} to={accountTo} onClick={closeMenu} sx={{ display: { lg: 'none' } }}>
+                <ListItemIcon><AccountCircle fontSize="small" /></ListItemIcon>
+                {accountLabel}
               </MenuItem>
             </Menu>
           </Box>

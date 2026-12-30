@@ -20,6 +20,7 @@ export default function Delivery({ zone, setZone }) {
       </FormLabel>
 
       <RadioGroup
+        aria-labelledby={`${id}-label`}
         value={zone}
         onChange={(e) => setZone(e.target.value)}
         sx={{

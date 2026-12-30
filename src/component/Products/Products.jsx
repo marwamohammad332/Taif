@@ -42,8 +42,7 @@ export default function Products({ categoryId, limit = 4, columns, arrows }) {
                 }}
             >
                 {visible.map((product, index) => (
-                    <ProductCard key={index} product={product} />
-                ))}
+                    <ProductCard key={isPending ? `skeleton-${index}` : product.id ?? index} product={product} />))}
             </Box>
 
             {!isPending && arrows && totalPages > 1 && (

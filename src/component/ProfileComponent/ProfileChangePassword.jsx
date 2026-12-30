@@ -139,7 +139,7 @@ export default function ProfileChangePassword({ form }) {
                 }}>
                     <Button
                         type="button"
-                        onClick={() => navigate('/ResetPassword')} variant="text" size="small"
+                        onClick={() => navigate('/SendCode')} variant="text" size="small"
                         sx={{ textTransform: 'none' }}
                     >
                         {t('profile.password.forgotPassword')}

@@ -31,42 +31,42 @@ export default function FiltterPaper({ categoryId, onRateApply, onCategoryChange
   const [maxInput, setMaxInput] = useState('');
   const [minRateInput, setMinRateInput] = useState('');
   const [maxRateInput, setMaxRateInput] = useState('');
-  
-
- useEffect(() => {
-  if (minInput === '' && maxInput === '') return;
-
-  const timer = setTimeout(() => {
-    const Min = minInput === '' ? '' : Math.max(0, Number(minInput));
-    const Max = maxInput === '' ? '' : Math.max(0, Number(maxInput));
-
-    if (Min !== '' && Max !== '' && Min > Max) {
-      onApply({ minPrice: Max, maxPrice: Min });
-      return;
-    }
-    onApply({
-      minPrice: Min,
-      maxPrice: Max,
-    });
-  }, 500);
-  return () => clearTimeout(timer);
-}, [minInput, maxInput, onApply]);
 
 
-useEffect(() => {
-  if (minRateInput === '' && maxRateInput === '') return;
+  useEffect(() => {
+    if (minInput === '' && maxInput === '') return;
 
-  const timer = setTimeout(() => {
-    const MinRate = minRateInput === '' ? '' : Math.min(5, Math.max(0, Number(minRateInput)));
-    const MaxRate = maxRateInput === '' ? '' : Math.min(5, Math.max(0, Number(maxRateInput)));
+    const timer = setTimeout(() => {
+      const Min = minInput === '' ? '' : Math.max(0, Number(minInput));
+      const Max = maxInput === '' ? '' : Math.max(0, Number(maxInput));
 
-    onRateApply?.({
-      minRate: MinRate,
-      maxRate: MaxRate,
-    });
-  }, 500);
-  return () => clearTimeout(timer);
-}, [minRateInput, maxRateInput, onRateApply]);
+      if (Min !== '' && Max !== '' && Min > Max) {
+        onApply({ minPrice: Max, maxPrice: Min });
+        return;
+      }
+      onApply({
+        minPrice: Min,
+        maxPrice: Max,
+      });
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [minInput, maxInput, onApply]);
+
+
+  useEffect(() => {
+    if (minRateInput === '' && maxRateInput === '') return;
+
+    const timer = setTimeout(() => {
+      const MinRate = minRateInput === '' ? '' : Math.min(5, Math.max(0, Number(minRateInput)));
+      const MaxRate = maxRateInput === '' ? '' : Math.min(5, Math.max(0, Number(maxRateInput)));
+
+      onRateApply?.({
+        minRate: MinRate,
+        maxRate: MaxRate,
+      });
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [minRateInput, maxRateInput, onRateApply]);
 
   const handleChipClick = (id) => {
     const nextId = categoryId === id ? '' : id;

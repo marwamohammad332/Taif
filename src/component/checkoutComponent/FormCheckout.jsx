@@ -210,7 +210,8 @@ export default function FormCheckout({ paymentMethod, setPaymentMethod, zone, se
                   }
                 }} />
             </FormControl>
-            <FormControlLabel control={<Checkbox  {...register("saveAsDefault") } />} label={<Typography sx={{fontSize: '0.875rem'}}>
+            <FormControlLabel control={<Checkbox  {...register("saveAsDefault") } />}
+             label={<Typography sx={{fontSize: '0.875rem'}}>
               {t('checkout.form.saveAsDefault')}
             </Typography>}
              />

@@ -265,7 +265,7 @@
     "clear": "Clear Wishlist",
     "cleared": "Wishlist cleared successfully",
     "clearError": "Failed to clear wishlist"
-    },
+  },
   "slideOne": {
     "badge": "LIMITED TIME OFFERS",
     "title": "Seasonal Family Savings",
@@ -715,7 +715,15 @@
     "noAccount": "Don't have an account?",
     "createOne": "Create one",
     "switchToEnglish": "Switch to English",
-    "switchToArabic": "التبديل إلى العربية"
+    "switchToArabic": "التبديل إلى العربية",
+    "errors": {
+      "invalidEmail": "Invalid email",
+      "invalidPassword": "Invalid password",
+      "invalidCredentials": "Invalid email or password",
+      "emailNotConfirmed": "Please confirm your email first",
+      "network": "Couldn't reach the server, check your connection",
+      "accountLocked": "Account locked due to multiple failed attempts, try again later"
+    }
   },
   "register": {
     "brand": "TAIF",
@@ -742,6 +750,15 @@
       "fair": "Fair",
       "good": "Good",
       "strong": "Strong password"
+    },
+    "errors": {
+      "userNameTaken": "This user name is already taken",
+      "invalidUserName": "Invalid user name",
+      "emailTaken": "This email is already registered",
+      "invalidEmail": "Invalid email",
+      "invalidPassword": "Password doesn't meet the requirements",
+      "invalidPhone": "Invalid mobile number",
+      "network": "Couldn't reach the server, check your connection"
     },
     "agreePrefix": "I agree to TAIF's",
     "termsOfService": "Terms of Service",
@@ -799,5 +816,12 @@
     "backToSignIn": "Back to Sign in",
     "switchToEnglish": "Switch to English",
     "switchToArabic": "التبديل إلى العربية"
+  },
+  "errors": {
+    "invalidEmail": "Invalid email",
+    "invalidPassword": "Invalid password",
+    "invalidCredentials": "Invalid email or password",
+    "emailNotConfirmed": "Please confirm your email first",
+    "network": "Couldn't reach the server, check your connection"
   }
 }

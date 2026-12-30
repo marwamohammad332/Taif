@@ -265,7 +265,7 @@
       "clear": "تفريغ المفضلة",
       "cleared": "تم تفريغ المفضلة بنجاح",
       "clearError": "تعذّر تفريغ المفضلة"
-     },
+    },
     "slideOne": {
       "badge": "عروض لفترة محدودة",
       "title": "توفير الموسم لعائلتك",
@@ -720,7 +720,15 @@
       "noAccount": "ليس لديك حساب؟",
       "createOne": "أنشئ حساباً",
       "switchToEnglish": "Switch to English",
-      "switchToArabic": "التبديل إلى العربية"
+      "switchToArabic": "التبديل إلى العربية",
+      "errors": {
+        "invalidEmail": "البريد الإلكتروني غير صحيح",
+        "invalidPassword": "كلمة المرور غير صحيحة",
+        "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+        "emailNotConfirmed": "يرجى تأكيد بريدك الإلكتروني أولاً",
+        "network": "تعذر الاتصال بالخادم، تأكد من الإنترنت",
+        "accountLocked": "تم قفل الحساب بسبب محاولات فاشلة متكررة، حاول لاحقاً"
+      }
     },
     "register": {
       "brand": "طيف",
@@ -747,6 +755,15 @@
         "fair": "متوسطة",
         "good": "جيدة",
         "strong": "كلمة مرور قوية"
+      },
+      "errors": {
+        "userNameTaken": "اسم المستخدم مستخدم من قبل",
+        "invalidUserName": "اسم المستخدم غير صالح",
+        "emailTaken": "البريد الإلكتروني مسجل من قبل",
+        "invalidEmail": "البريد الإلكتروني غير صحيح",
+        "invalidPassword": "كلمة المرور لا تحقق الشروط المطلوبة",
+        "invalidPhone": "رقم الجوال غير صالح",
+        "network": "تعذر الاتصال بالخادم، تأكد من الإنترنت"
       },
       "agreePrefix": "أوافق على",
       "termsOfService": "شروط الخدمة",
@@ -804,5 +821,12 @@
       "backToSignIn": "العودة إلى تسجيل الدخول",
       "switchToEnglish": "Switch to English",
       "switchToArabic": "التبديل إلى العربية"
+    },
+    "errors": {
+      "invalidEmail": "البريد الإلكتروني غير صحيح",
+      "invalidPassword": "كلمة المرور غير صحيحة",
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+      "emailNotConfirmed": "يرجى تأكيد بريدك الإلكتروني أولاً",
+      "network": "تعذر الاتصال بالخادم، تأكد من الإنترنت"
     }
   }

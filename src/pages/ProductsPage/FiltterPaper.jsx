@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react';
 import TuneIcon from '@mui/icons-material/Tune';
-import { Alert, Box, Button, Chip, CircularProgress, Divider, Paper, Tab, Tabs, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, CircularProgress, Divider, Paper, TextField, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
 import useCategories from '../../hooks/useCategories';
-
 
 const filterFieldSx = {
   '& .MuiOutlinedInput-root': {
@@ -23,64 +22,30 @@ const filterFieldSx = {
     fontSize: '0.75rem',
   },
 };
-export default function FiltterPaper({ categoryId, onRateApply, onCategoryChange, onApply }) {
+
+export default function FiltterPaper() {
   const { t } = useTranslation();
   const { data, isPending, isError } = useCategories();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [minInput, setMinInput] = useState('');
-  const [maxInput, setMaxInput] = useState('');
-  const [minRateInput, setMinRateInput] = useState('');
-  const [maxRateInput, setMaxRateInput] = useState('');
-
-
-  useEffect(() => {
-    if (minInput === '' && maxInput === '') return;
-
-    const timer = setTimeout(() => {
-      const Min = minInput === '' ? '' : Math.max(0, Number(minInput));
-      const Max = maxInput === '' ? '' : Math.max(0, Number(maxInput));
-
-      if (Min !== '' && Max !== '' && Min > Max) {
-        onApply({ minPrice: Max, maxPrice: Min });
-        return;
-      }
-      onApply({
-        minPrice: Min,
-        maxPrice: Max,
-      });
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [minInput, maxInput, onApply]);
-
-
-  useEffect(() => {
-    if (minRateInput === '' && maxRateInput === '') return;
-
-    const timer = setTimeout(() => {
-      const MinRate = minRateInput === '' ? '' : Math.min(5, Math.max(0, Number(minRateInput)));
-      const MaxRate = maxRateInput === '' ? '' : Math.min(5, Math.max(0, Number(maxRateInput)));
-
-      onRateApply?.({
-        minRate: MinRate,
-        maxRate: MaxRate,
-      });
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [minRateInput, maxRateInput, onRateApply]);
-
-  const handleChipClick = (id) => {
-    const nextId = categoryId === id ? '' : id;
-    onCategoryChange(nextId);
+  const updateParams = (updates) => {
+    const next = Object.fromEntries(
+      Object.entries({ ...Object.fromEntries(searchParams), page: '', ...updates }).filter(([, v]) => v !== '' && v != null)
+    );
+    setSearchParams(next, { replace: true });
   };
 
   const handleReset = () => {
-    setMinInput('');
-    setMaxInput('');
-    onCategoryChange('');
-    setMinRateInput('');
-    setMaxRateInput('');
-    onRateApply?.({ minRate: '', maxRate: '' });
+    updateParams({
+      categoryId: '',
+      minPrice: '',
+      maxPrice: '',
+      minRate: '',
+      maxRate: '',
+    });
   };
+
+  const categoryId = searchParams.get('categoryId') ?? '';
 
   return (
     <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 2, bgcolor: 'secondary.main' }}>
@@ -105,25 +70,29 @@ export default function FiltterPaper({ categoryId, onRateApply, onCategoryChange
         <Divider sx={{ borderBottomWidth: 5, borderColor: 'secondary.dark', borderRadius: 90 }} />
 
         <Box sx={{ display: 'flex', gap: 1 }}>
-          <TextField sx={filterFieldSx}
+          <TextField
+            sx={filterFieldSx}
             size="small"
             type="number"
             label={t('productsPage.filter.min')}
-            value={minInput}
-            onChange={(e) => setMinInput(e.target.value)}
-            inputProps={{ min: 0 }}
+            value={searchParams.get('minPrice') ?? ''}
+            onChange={(e) => updateParams({ minPrice: e.target.value })}
+            slotProps={{ htmlInput: { min: 0 } }}
           />
-          <TextField sx={filterFieldSx}
+          <TextField
+            sx={filterFieldSx}
             size="small"
             type="number"
             label={t('productsPage.filter.max')}
-            value={maxInput}
-            onChange={(e) => setMaxInput(e.target.value)}
-            inputProps={{ min: 0 }}
+            value={searchParams.get('maxPrice') ?? ''}
+            onChange={(e) => updateParams({ maxPrice: e.target.value })}
+            slotProps={{ htmlInput: { min: 0 } }}
           />
         </Box>
       </Box>
+
       <Divider />
+
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <Typography variant="h7">
           {t('productsPage.filter.category')}
@@ -138,7 +107,8 @@ export default function FiltterPaper({ categoryId, onRateApply, onCategoryChange
         ) : (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
             {data?.map((category) => {
-              const isSelected = categoryId === category.id;
+              const id = String(category.id);
+              const isSelected = categoryId === id;
               return (
                 <Chip
                   key={category.id}
@@ -146,18 +116,17 @@ export default function FiltterPaper({ categoryId, onRateApply, onCategoryChange
                   clickable
                   color={isSelected ? 'primary' : 'default'}
                   variant={isSelected ? 'filled' : 'outlined'}
-                  onClick={() => handleChipClick(category.id)}
-                  sx={{
-                    borderRadius: 2,
-                    fontSize: '0.8rem',
-                  }}
+                  onClick={() => updateParams({ categoryId: isSelected ? '' : id })}
+                  sx={{ borderRadius: 2, fontSize: '0.8rem' }}
                 />
               );
             })}
           </Box>
         )}
       </Box>
+
       <Divider />
+
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <Typography variant="subtitle2">
           {t('productsPage.filter.rating')}
@@ -170,23 +139,21 @@ export default function FiltterPaper({ categoryId, onRateApply, onCategoryChange
             size="small"
             type="number"
             label={t('productsPage.filter.min')}
-            value={minRateInput}
-            onChange={(e) => setMinRateInput(e.target.value)}
-            inputProps={{ min: 0, max: 5, step: 0.5 }}
+            value={searchParams.get('minRate') ?? ''}
+            onChange={(e) => updateParams({ minRate: e.target.value })}
+            slotProps={{ htmlInput: { min: 0, max: 5, step: 0.5 } }}
           />
           <TextField
             sx={filterFieldSx}
             size="small"
             type="number"
             label={t('productsPage.filter.max')}
-            value={maxRateInput}
-            onChange={(e) => setMaxRateInput(e.target.value)}
-            inputProps={{ min: 0, max: 5, step: 0.5 }}
+            value={searchParams.get('maxRate') ?? ''}
+            onChange={(e) => updateParams({ maxRate: e.target.value })}
+            slotProps={{ htmlInput: { min: 0, max: 5, step: 0.5 } }}
           />
         </Box>
       </Box>
-
-
     </Paper>
   );
 }

@@ -47,6 +47,29 @@ const primaryButtonSx = {
   textTransform: 'none',
 };
 
+const getRegisterErrorKeys = (err) => {
+  if (!err.response) return ['register.errors.network'];
+
+  const messages = Object.values(err.response.data?.errors || {}).flat();
+
+  const keys = messages.map((msg) => {
+    const text = String(msg).toLowerCase();
+    const taken = text.includes('taken') || text.includes('already');
+
+    if (/user ?name/.test(text)) {
+      return taken ? 'register.errors.userNameTaken' : 'register.errors.invalidUserName';
+    }
+    if (text.includes('email')) {
+      return taken ? 'register.errors.emailTaken' : 'register.errors.invalidEmail';
+    }
+    if (text.includes('password')) return 'register.errors.invalidPassword';
+    if (text.includes('phone')) return 'register.errors.invalidPhone';
+
+    return 'register.registerFailed';
+  });
+
+  return keys.length ? [...new Set(keys)] : ['register.registerFailed'];
+};
 export default function Register() {
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
@@ -73,6 +96,7 @@ export default function Register() {
 
   const onSubmit = async (data) => {
     console.log(data);
+    setServerError([]);
     try {
       const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Register', data);
       navigate('/Login');
@@ -80,7 +104,7 @@ export default function Register() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       const err = error?.response?.data?.errors;
       console.log(err);
-      setServerError(Array.isArray(err) ? err : [t('register.registerFailed')]);
+      setServerError(getRegisterErrorKeys(error));
     }
   };
 
@@ -177,9 +201,9 @@ export default function Register() {
             </Typography>
           </Box>
           {serverError.length > 0 && (
-            <Alert severity="error" sx={{ mb: 2, width: '100%', textAlign: 'start' }}>
-              {serverError.map((msg, i) => (
-                <div key={i}>{msg}</div>
+            <Alert severity="error" sx={{ mb: 2, width: '100%' }}>
+              {serverError.map((key) => (
+                <div key={key}>{t(key)}</div>
               ))}
             </Alert>
           )}

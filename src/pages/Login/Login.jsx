@@ -44,6 +44,24 @@ const primaryButtonSx = {
   textTransform: 'none',
 };
 
+const getLoginErrorKey = (err) => {
+  if (!err.response) return 'login.errors.network';
+
+  const data = err.response.data;
+  const details = Object.values(data?.errors || {}).flat();
+  const text = [data?.message, ...details].join(' ').toLowerCase();
+  if (text.includes('locked')) return 'login.errors.accountLocked';
+  if (text.includes('confirm')) return 'login.errors.emailNotConfirmed';
+
+  const hasEmail = text.includes('email');
+  const hasPassword = text.includes('password');
+
+  if (hasEmail && hasPassword) return 'login.errors.invalidCredentials';
+  if (hasPassword) return 'login.errors.invalidPassword';
+  if (hasEmail) return 'login.errors.invalidEmail';
+
+  return 'login.loginFailed';
+};
 export default function Login() {
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
@@ -79,8 +97,7 @@ export default function Login() {
     } catch (err) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       console.log('SERVER ERROR:', err.response?.status, err.response?.data);
-      setServerError(err.response?.data?.message || t('login.loginFailed'));
-    
+      setServerError(getLoginErrorKey(err));
     }
   };
 
@@ -159,8 +176,7 @@ export default function Login() {
             </Typography>
           </Box>
 
-          {serverError && <Alert severity="error" sx={{ mb: 2, width: '100%' }}>{serverError}</Alert>}
-
+          {serverError && <Alert severity="error" sx={{ mb: 2, width: '100%' }}>{t(serverError)}</Alert>}
           <Box
             component={'form'}
             onSubmit={handleSubmit(onSubmit)}
